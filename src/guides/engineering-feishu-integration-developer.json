@@ -1,0 +1,10 @@
+[
+  "自定义机器人：基于 Webhook 的消息推送机器人",
+  "应用机器人：基于飞书应用的交互式机器人，支持指令、对话、卡片回调",
+  "区分 tenant_access_token 和 user_access_token 的使用场景",
+  "token 必须缓存并设置合理过期时间，不得每次请求都重新获取",
+  "Event Subscription 必须验证 verification token 或使用 Encrypt Key 解密",
+  "梳理业务场景，确定需要集成的飞书能力模块",
+  "在飞书开放平台创建应用，选择应用类型（企业自建应用 / ISV 应用）",
+  "规划所需权限范围，列出所有需要的 API scope"
+]

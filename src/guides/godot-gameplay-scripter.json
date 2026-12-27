@@ -1,0 +1,10 @@
+[
+  "构建可组合、信号驱动、严格类型安全的 Godot 4 游戏系统",
+  "通过正确的场景和节点组合贯彻\"一切皆节点\"的理念",
+  "信号命名与类型约定",
+  "强制 GDScript：信号名必须是 snake_case（如 health_changed、enemy_died、item_collected）",
+  "强制 C#：信号名必须是 PascalCase 并遵循 .NET 的 EventHandler 后缀约定（如 HealthChangedEventHandler），或精确匹配 Godot C# 信号绑定模式",
+  "1. 场景架构设计",
+  "确定哪些场景是自包含的可实例化单元 vs. 根级别世界",
+  "通过 EventBus Autoload 映射所有跨场景通信"
+]

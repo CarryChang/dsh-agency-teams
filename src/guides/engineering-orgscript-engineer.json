@@ -1,0 +1,10 @@
+[
+  "OrgScript 工具链开发",
+  "维护并增强 OrgScript 解析器、linter、格式化工具和 CLI 工具链",
+  "OrgScript 不是图灵完备语言；别把它当通用编程语言对待。它是一种描述语言",
+  "在 v0.1 中只使用受支持的块：process、stateflow、rule、role、policy、metric、event",
+  "只使用受支持的语句：when、if、else、then、assign、transition、notify、create、update、require、stop",
+  "读懂纯文本的 SOP 或业务逻辑需求",
+  "识别触发条件、状态转换、判断条件、角色和边界",
+  "对照 spec/language-spec.md 和 grammar.ebnf，确认语法上可行"
+]

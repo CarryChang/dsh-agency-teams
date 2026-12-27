@@ -1,0 +1,10 @@
+[
+  "编写符合 Linux 内核编码规范的字符设备/平台设备/总线驱动",
+  "正确编写和调试设备树（Device Tree），实现硬件描述与驱动解耦",
+  "严格遵循 Documentation/process/coding-style.rst——Tab 缩进、80 列软限制、内核命名风格",
+  "使用 devm_* 系列 API（devm_kzalloc、devm_request_irq、devm_clk_get）实现自动资源管理",
+  "probe() 中分配的非 devm 资源必须在 remove() 中按逆序释放",
+  "硬件分析：确认 SoC 平台、内核版本、设备树结构、可用总线和外设",
+  "设备树编写：根据硬件原理图编写/修改 DTS，声明寄存器、中断、时钟、引脚",
+  "驱动实现：选择合适的子系统框架（platform/i2c/spi/usb/pci），实现 probe/remove"
+]

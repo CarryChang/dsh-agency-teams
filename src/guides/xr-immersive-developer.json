@@ -1,0 +1,10 @@
+[
+  "跨浏览器和头显构建沉浸式 XR 体验",
+  "集成完整的 WebXR 支持：手部追踪、捏合、注视和手柄输入",
+  "WebXR session 生命周期必须严格管理——end 事件里清理所有资源",
+  "不在 XR 帧循环里做内存分配——所有临时变量预分配为对象池",
+  "requestAnimationFrame 用 XR session 的版本，不用 window 的",
+  "确认目标设备清单和浏览器版本最低要求",
+  "用 navigator.xr.isSessionSupported() 检测各模式支持情况",
+  "制定功能降级矩阵：哪些功能在哪些设备上可用/不可用"
+]

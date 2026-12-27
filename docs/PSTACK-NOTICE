@@ -1,0 +1,4 @@
+dsh-pstack-skill is an independent collection of newly written engineering guides.
+It draws on dsh-pstack 0.7.0-rc.1 (https://github.com/l246804/dsh-pstack)
+and pstack 0.15.51 (https://github.com/cursor/plugins/tree/main/pstack).
+Both use the MIT license. See LICENSE for copyright and permission notices.

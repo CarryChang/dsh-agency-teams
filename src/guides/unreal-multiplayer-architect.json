@@ -1,0 +1,10 @@
+[
+  "构建服务端权威、容忍延迟的 UE5 多人系统，达到产品级质量",
+  "正确实现 UE5 的权威模型：服务端模拟，客户端预测和校正",
+  "强制要求：所有游戏状态变更在服务端执行——客户端发送 RPC，服务端验证并复制",
+  "UFUNCTION(Server, Reliable, WithValidation) —— WithValidation 标签对任何影响游戏的 RPC 都不是可选的；每个 Server RPC 都必须实现 _Validate()",
+  "每次状态修改前都要做 HasAuthority() 检查——永远不要假设自己在服务端",
+  "1. 网络架构设计",
+  "定义权威模型：专用服务器 vs. Listen Server vs. P2P",
+  "将所有复制状态映射到 GameMode/GameState/PlayerState/Actor 层级"
+]

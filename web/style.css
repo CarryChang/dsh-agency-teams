@@ -1,0 +1,132 @@
+.dat-dialog {
+  width:min(1120px,96vw);height:min(790px,94dvh);max-width:none;max-height:none;
+  margin:auto;padding:0;border:0;border-radius:18px;color:var(--dsw-alias-text-primary,CanvasText);
+  background:var(--dsw-alias-bg-base,Canvas);box-shadow:0 18px 65px #0003;
+}
+.dat-dialog::backdrop {background:#11182766}
+.dat-dialog[open] {display:flex}
+.dat {
+  --line:color-mix(in srgb,currentColor 15%,transparent);
+  --soft:color-mix(in srgb,currentColor 4%,transparent);
+  --muted:color-mix(in srgb,currentColor 70%,transparent);
+  --brand:color-mix(in srgb,currentColor 45%,#209377);
+  --tint:color-mix(in srgb,var(--brand) 9%,transparent);
+  display:flex;flex-direction:column;flex:1;container-type:inline-size;overflow:hidden;
+  min-width:0;min-height:0;line-height:1.55;font-size:13px;text-align:left;
+  & * {box-sizing:border-box;min-width:0}
+  & h1,& h2,& p {margin:0}
+  & h1 {font-size:17px;font-weight:650}
+  & h2 {font-size:16px;font-weight:600}
+  & strong {font-size:14px;font-weight:600}
+  & p,& small,& header span {color:var(--muted);font-size:12px}
+  & p {margin:5px 0 12px}
+  & button,& select,& textarea,& input {
+    font:inherit;color:inherit;line-height:1.5;background:transparent;border:1px solid var(--line);
+    border-radius:9px;padding:7px 10px;
+  }
+  & button,& select,& summary {cursor:pointer}
+  & button {display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:500;transition:background .15s}
+  & button:enabled:hover {background:var(--soft)}
+  & button:disabled {cursor:default;opacity:.48}
+  & button:focus-visible,& select:focus-visible,& textarea:focus-visible,& input:focus-visible,& summary:focus-visible {outline:2px solid var(--brand);outline-offset:1px}
+  & button[aria-pressed=true] {background:var(--tint);border-color:var(--brand);color:var(--brand)}
+  & button.primary {background:#20634f;color:white;border-color:transparent}
+  & button.primary:enabled:hover {background:#154d3d}
+  & button svg,& .search svg {width:15px;height:15px;flex:none}
+  & button.icon {padding:7px;border-color:transparent}
+  & input[type=checkbox] {accent-color:#20634f;width:16px;height:16px;margin:0}
+  & input,& textarea {width:100%;font-weight:400}
+  & textarea {resize:vertical;display:block;min-height:76px}
+  & option {background:Canvas;color:CanvasText}
+  & header,& nav,& .row,& .filters,& footer,& .search,& .chips {display:flex;align-items:center;gap:8px}
+  & .end {margin-inline-start:auto}
+  & header {padding:14px 20px;border-bottom:1px solid var(--line);flex:none}
+  & header>svg {color:var(--brand)}
+  & .workspace {flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,34%,400px);min-height:0}
+  & .browse,& aside {display:flex;flex-direction:column;min-height:0}
+  & .scroll {overflow:auto;padding:18px 22px;flex:1;overscroll-behavior:contain}
+  & nav {padding:14px 20px 0;gap:4px;flex-wrap:wrap}
+  & nav button {border-color:transparent}
+  & nav button[aria-pressed=true] {border-color:transparent;font-weight:650}
+  & .filters {padding:12px 20px 0;flex-wrap:wrap}
+  & .search {flex:1;min-width:150px;position:relative}
+  & .search svg {position:absolute;left:10px}
+  & .search input {padding-left:32px}
+  & .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin-top:12px;align-items:stretch}
+  & .recipe,& article {display:flex;flex-direction:column;text-align:left;align-items:stretch;border:1px solid var(--line);border-radius:13px;padding:15px;gap:9px;overflow-wrap:anywhere}
+  & .recipe {justify-content:flex-start;font-weight:400}
+  & .recipe small {margin-top:auto}
+  & .recipe .number {color:var(--brand);font:600 12px ui-monospace,monospace;padding:5px 6px;background:var(--tint);border-radius:6px}
+  & article p {margin:0}
+  & summary {font-size:12px;color:var(--brand);padding:5px 0}
+  & ul {padding-left:18px}
+  & .join {margin-top:auto}
+  & .saved {margin-top:12px}
+  & footer {justify-content:center;border-top:1px solid var(--line);padding:9px}
+  & aside {border-left:1px solid var(--line);background:color-mix(in srgb,currentColor 2%,transparent)}
+  & .field {display:flex;flex-direction:column;gap:7px;font-weight:600;margin:15px 0 8px}
+  & .chips {flex-wrap:wrap;margin:14px 0 10px}
+  & .chips button {padding:5px 8px;font-size:12px;background:var(--tint);border-color:transparent;color:var(--brand)}
+  & .chips button:last-child {border:1px dashed var(--line);color:inherit;background:transparent}
+  & .chips button svg {width:13px}
+  & .actions {padding:12px 20px 17px;border-top:1px solid var(--line)}
+  & .actions p {margin:0 0 8px}
+  & .actions button {flex:auto}
+  & form input {flex:1}
+}
+@container (max-width:700px) {
+  .dat .workspace {display:flex;flex-direction:column;overflow:auto}
+  .dat .browse {flex:none;height:min(55dvh,470px)}
+  .dat .scroll {padding:14px;overscroll-behavior:auto}
+  .dat aside {border:0;border-top:1px solid var(--line);flex:none}
+  .dat aside .scroll {flex:none;overflow:visible}
+  .dat nav,.dat .filters {padding:10px 12px 0}
+  .dat nav button {font-size:12px;padding:6px}
+  .dat header {padding:10px 14px}
+  .dat header span {font-size:11px}
+}
+.dat {
+  & .hero {display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px;border-radius:16px;background:linear-gradient(112deg,#143f39,#25685b);color:#fff}
+  & .hero h2 {font-size:20px;letter-spacing:.2px}
+  & .hero p {color:#d4eee6;margin:3px 0 0}
+  & .faces {display:flex;padding-inline-start:12px}
+  & .faces svg {margin-inline-start:-12px;box-shadow:0 0 0 2px #245f55}
+  & .metrics {display:grid;grid-template-columns:repeat(4,1fr);width:100%;border-top:1px solid #ffffff30;padding-top:12px;gap:8px}
+  & .metrics span {font-size:12px;color:#d4eee6}
+  & .metrics b {font-variant-numeric:tabular-nums;display:block;color:white;font-size:23px;line-height:1.3}
+  & .heading {margin:18px 0 10px}
+  & .heading button {border:0;color:var(--brand);padding:5px 0 5px 8px}
+  & .departments {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+  & .departments button {align-items:stretch;text-align:left;flex-direction:column;padding:12px;justify-content:flex-start}
+  & .departments b {border-radius:7px;background:var(--tint);color:var(--brand);padding:1px 7px;font-size:12px}
+  & .suggestions {display:grid;gap:6px;margin-top:12px}
+  & .suggestions button {justify-content:flex-start;text-align:left;gap:8px;padding:7px}
+  & .suggestions small {display:block;font-weight:400;overflow-wrap:anywhere}
+  & .suggestions button svg:last-child {flex:none}
+}
+@container (max-width:510px) {
+  .dat .hero {padding:14px}
+  .dat .faces {display:flex}
+  .dat .faces svg {width:33px;height:33px}
+  .dat .metrics {grid-template-columns:1fr 1fr}
+  .dat nav {gap:2px}
+  .dat nav button svg {display:none}
+  .dat .departments {grid-template-columns:1fr 1fr}
+}
+.dat {
+  & .departments {grid-template-columns:repeat(3,minmax(0,1fr))}
+  & .suggestions button>svg:first-child {width:34px;height:34px}
+  & .stages {margin:10px 0;padding:10px 12px;border:1px solid var(--line);background:var(--tint);border-radius:10px}
+  & .stages .row {align-items:baseline;font-size:12px;margin-top:6px}
+  & .stages b {border:1px solid var(--brand);color:var(--brand);border-radius:50%;flex:none;width:18px;line-height:16px;text-align:center}
+  & .grid .recipe .row>svg {flex:none}
+}
+@container (max-width:900px) {
+  .dat .departments {grid-template-columns:1fr 1fr}
+}
+@container (max-width:380px) {
+  .dat .actions {padding:10px}
+  .dat nav button {padding:5px 4px}
+  .dat .departments button {padding:9px}
+  .dat .filters .search {flex-basis:100%}
+}

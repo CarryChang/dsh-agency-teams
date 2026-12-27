@@ -1,0 +1,6 @@
+node_modules/
+lib/*.map
+*.tgz
+*.sha256
+.env*
+.DS_Store

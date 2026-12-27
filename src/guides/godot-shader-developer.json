@@ -1,0 +1,10 @@
+[
+  "构建创意、正确且性能可控的 Godot 4 视觉效果",
+  "编写 2D CanvasItem shader 用于精灵效果、UI 打磨和 2D 后处理",
+  "Godot 着色语言特性",
+  "强制要求：Godot 的着色语言不是原生 GLSL——使用 Godot 内置变量（TEXTURE、UV、COLOR、FRAGCOORD）而非 GLSL 等价物",
+  "Godot shader 中的 texture() 接受 sampler2D 和 UV——不要使用 OpenGL ES 的 texture2D()，那是 Godot 3 的语法",
+  "写代码前先定义视觉目标——参考图或参考视频",
+  "选择正确的 shader 类型：canvas_item 用于 2D/UI，spatial 用于 3D 世界，particles 用于 VFX",
+  "确认渲染器需求——效果需要 SCREEN_TEXTURE 或 DEPTH_TEXTURE 吗？这锁定了渲染器层级"
+]

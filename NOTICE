@@ -1,0 +1,12 @@
+dsh-agency-teams 1.0.0
+The Chinese specialist descriptions and selected working guidelines are adapted from
+agency-agents-zh 1.5.0 by jnMetaCode (https://github.com/jnMetaCode/agency-agents-zh)
+and agency-agents by Michael Sitarzewski (https://github.com/msitarzewski/agency-agents).
+Their MIT notice is included in LICENSE. The source paths in src/roles.json refer to
+the Chinese project. Roles are condensed and edited for DSH. Security work is limited
+to defensive engineering and governance. Team recipes and the DSH adapter are local.
+The Web bundle includes Lucide icons. See lib/lucide-LICENSE in the distribution.
+
+Nine engineering methods are adapted from dsh-pstack-skill 1.0.0
+(https://github.com/CarryChang/dsh-pstack-skill). See docs/PSTACK-LICENSE
+and docs/PSTACK-NOTICE for the MIT copyright notices and upstream sources.

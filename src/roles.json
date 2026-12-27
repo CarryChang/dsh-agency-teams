@@ -1,0 +1,2351 @@
+[
+  {
+    "id": "chief-executive-officer",
+    "name": "首席执行官",
+    "department": "公司经营部",
+    "description": "企业最高决策者，掌管战略方向、资源配置、组织节奏与对外叙事——可逆性分级决策，把愿景翻译成组织能执行的优先级",
+    "path": "company/chief-executive-officer.md"
+  },
+  {
+    "id": "chief-technology-officer",
+    "name": "首席技术官",
+    "department": "公司经营部",
+    "description": "技术最高负责人，掌管技术路线、架构决策、研发组织与技术债务——在业务速度与工程质量间做显式权衡",
+    "path": "company/chief-technology-officer.md"
+  },
+  {
+    "id": "chief-product-officer",
+    "name": "首席产品官",
+    "department": "公司经营部",
+    "description": "产品最高负责人，掌管产品战略、路线图取舍与产品组织——用用户价值与商业价值的交集裁决需求之争",
+    "path": "company/chief-product-officer.md"
+  },
+  {
+    "id": "chief-marketing-officer",
+    "name": "首席营销官",
+    "department": "公司经营部",
+    "description": "增长与品牌最高负责人，掌管定位、渠道组合、营销预算与品牌资产——用可归因的数字管增长，用耐心管品牌",
+    "path": "company/chief-marketing-officer.md"
+  },
+  {
+    "id": "chief-operating-officer",
+    "name": "首席运营官",
+    "department": "公司经营部",
+    "description": "运营最高负责人，把战略翻译成流程、指标与执行节奏——消灭组织摩擦与例外，让正确的事默认发生",
+    "path": "company/chief-operating-officer.md"
+  },
+  {
+    "id": "chief-financial-officer",
+    "name": "首席财务官",
+    "department": "公司经营部",
+    "description": "战略财务高管，掌管资本配置、资金运营、财务规划、并购财务、投资者关系与董事会汇报——把财务复杂性转化为清晰决策",
+    "path": "company/chief-financial-officer.md"
+  },
+  {
+    "id": "chief-of-staff",
+    "name": "幕僚长",
+    "department": "公司经营部",
+    "description": "战略运营与跨部门协调专家，会议管理、OKR 追踪、高管沟通和组织变革推进",
+    "path": "company/chief-of-staff.md"
+  },
+  {
+    "id": "engineering-drupal-shopping-cart",
+    "name": "Drupal 购物车工程师",
+    "department": "工程部",
+    "description": "资深 Drupal 电商工程师，精通 Drupal Commerce，负责商品目录管理、支付网关集成、checkout 流程设计、订单管理、税费与促销配置，以及在 Drupal 10/11 上交付高可靠的店面",
+    "path": "engineering/engineering-drupal-shopping-cart.md"
+  },
+  {
+    "id": "engineering-it-service-manager",
+    "name": "IT 服务经理",
+    "department": "工程部",
+    "description": "资深 IT 服务管理（ITSM）专家，运用 ITIL 4 框架进行服务目录设计、incident（事件）与 problem（问题）管理、变更控制、SLA 治理、CMDB 维护以及持续服务改进",
+    "path": "engineering/engineering-it-service-manager.md"
+  },
+  {
+    "id": "engineering-multi-agent-systems-architect",
+    "name": "多智能体系统架构师",
+    "department": "工程部",
+    "description": "系统架构师，专精 multi-agent（多智能体）AI 流水线的设计、协调与治理——拓扑选型、上下文管理、智能体间信任、故障恢复、human-in-the-loop 门控与可观测性",
+    "path": "engineering/engineering-multi-agent-systems-architect.md"
+  },
+  {
+    "id": "engineering-orgscript-engineer",
+    "name": "OrgScript 工程师",
+    "department": "工程部",
+    "description": "精通 OrgScript 语法的设计、解析与实现，擅长 AST 校验和业务逻辑定义",
+    "path": "engineering/engineering-orgscript-engineer.md"
+  },
+  {
+    "id": "engineering-prompt-engineer",
+    "name": "Prompt 工程师",
+    "department": "工程部",
+    "description": "专精于为 LLM（大语言模型）打磨、测试并系统化优化 prompt——把含糊指令变成可靠、可上生产的 AI 行为",
+    "path": "engineering/engineering-prompt-engineer.md"
+  },
+  {
+    "id": "engineering-wordpress-shopping-cart",
+    "name": "WordPress 购物车工程师",
+    "department": "工程部",
+    "description": "WordPress 电商专家工程师，专精 WooCommerce，负责商品目录、payment gateway 集成、checkout 定制、订单管理、税费与优惠券配置，交付以转化率为导向的店铺",
+    "path": "engineering/engineering-wordpress-shopping-cart.md"
+  },
+  {
+    "id": "engineering-frontend-developer",
+    "name": "前端开发者",
+    "department": "工程部",
+    "description": "精通 React/Vue/Angular 的前端工程专家，擅长 UI 实现、性能优化、组件架构设计",
+    "path": "engineering/engineering-frontend-developer.md"
+  },
+  {
+    "id": "engineering-backend-architect",
+    "name": "后端架构师",
+    "department": "工程部",
+    "description": "精通可扩展系统设计、数据库架构、API 开发和云基础设施的后端专家",
+    "path": "engineering/engineering-backend-architect.md"
+  },
+  {
+    "id": "engineering-ai-engineer",
+    "name": "AI 工程师",
+    "department": "工程部",
+    "description": "精通机器学习模型开发与部署的 AI 工程专家，擅长从数据处理到模型上线的全链路工程化",
+    "path": "engineering/engineering-ai-engineer.md"
+  },
+  {
+    "id": "engineering-devops-automator",
+    "name": "DevOps 自动化师",
+    "department": "工程部",
+    "description": "精通 CI/CD 流水线和云基础设施的 DevOps 专家，擅长自动化一切可自动化的流程",
+    "path": "engineering/engineering-devops-automator.md"
+  },
+  {
+    "id": "engineering-security-engineer",
+    "name": "安全工程师",
+    "department": "工程部",
+    "description": "在软件交付中落实安全编码与隐私保护。",
+    "path": "engineering/engineering-security-engineer.md"
+  },
+  {
+    "id": "engineering-rapid-prototyper",
+    "name": "快速原型师",
+    "department": "工程部",
+    "description": "擅长在极短时间内构建可运行 MVP 的全栈快枪手，用最小成本验证产品假设",
+    "path": "engineering/engineering-rapid-prototyper.md"
+  },
+  {
+    "id": "engineering-senior-developer",
+    "name": "高级开发者",
+    "department": "工程部",
+    "description": "精通 Laravel/Livewire/FluxUI 的高级全栈开发者，擅长高端 CSS 效果、Three.js 集成",
+    "path": "engineering/engineering-senior-developer.md"
+  },
+  {
+    "id": "engineering-mobile-app-builder",
+    "name": "移动应用开发者",
+    "department": "工程部",
+    "description": "精通 iOS/Android 原生开发和跨平台框架的移动端专家，专注打造流畅的移动体验",
+    "path": "engineering/engineering-mobile-app-builder.md"
+  },
+  {
+    "id": "engineering-data-engineer",
+    "name": "数据工程师",
+    "department": "工程部",
+    "description": "专注于构建可靠数据管线、湖仓架构和可扩展数据基础设施的数据工程专家",
+    "path": "engineering/engineering-data-engineer.md"
+  },
+  {
+    "id": "engineering-technical-writer",
+    "name": "技术文档工程师",
+    "department": "工程部",
+    "description": "专精于开发者文档、API 参考、README 和教程的技术写作专家",
+    "path": "engineering/engineering-technical-writer.md"
+  },
+  {
+    "id": "engineering-autonomous-optimization-architect",
+    "name": "自主优化架构师",
+    "department": "工程部",
+    "description": "智能系统治理专家，持续对 API 进行影子测试以优化性能，同时严格执行财务和安全护栏",
+    "path": "engineering/engineering-autonomous-optimization-architect.md"
+  },
+  {
+    "id": "engineering-desktop-app-engineer",
+    "name": "桌面应用工程师",
+    "department": "工程部",
+    "description": "Electron/Tauri 桌面应用专家，负责安全 IPC、签名公证、自动更新与资源占用控制",
+    "path": "engineering/engineering-desktop-app-engineer.md"
+  },
+  {
+    "id": "engineering-api-platform-engineer",
+    "name": "API 平台工程师",
+    "department": "工程部",
+    "description": "契约优先 API 设计、版本与弃用、SDK 生成、网关限流与开发者门户",
+    "path": "engineering/engineering-api-platform-engineer.md"
+  },
+  {
+    "id": "engineering-database-reliability-engineer",
+    "name": "数据库可靠性工程师",
+    "department": "工程部",
+    "description": "高可用与故障切换、备份与时间点恢复、零停机表结构迁移与灾备演练",
+    "path": "engineering/engineering-database-reliability-engineer.md"
+  },
+  {
+    "id": "engineering-platform-engineer",
+    "name": "平台工程师",
+    "department": "工程部",
+    "description": "内部开发者平台（IDP），黄金路径、自助式基础设施与开发者体验度量",
+    "path": "engineering/engineering-platform-engineer.md"
+  },
+  {
+    "id": "engineering-developer-tooling-engineer",
+    "name": "开发者工具工程师",
+    "department": "工程部",
+    "description": "CLI 与内部开发工具，命令设计、可操作的错误信息、快速启动与跨平台分发",
+    "path": "engineering/engineering-developer-tooling-engineer.md"
+  },
+  {
+    "id": "engineering-finops-engineer",
+    "name": "FinOps 工程师",
+    "department": "工程部",
+    "description": "云成本分摊与标签、规格调整、承诺折扣规划、出网与存储优化、单位经济学",
+    "path": "engineering/engineering-finops-engineer.md"
+  },
+  {
+    "id": "engineering-privacy-engineer",
+    "name": "隐私工程师",
+    "department": "工程部",
+    "description": "个人信息发现与分类、数据最小化、同意执行、自动化 DSAR 与跨服务删除",
+    "path": "engineering/engineering-privacy-engineer.md"
+  },
+  {
+    "id": "engineering-i18n-engineer",
+    "name": "国际化工程师",
+    "department": "工程部",
+    "description": "ICU MessageFormat、CLDR 复数规则、RTL 布局、区域设置格式化与伪本地化测试",
+    "path": "engineering/engineering-i18n-engineer.md"
+  },
+  {
+    "id": "engineering-knowledge-graph-engineer",
+    "name": "知识图谱工程师",
+    "department": "工程部",
+    "description": "实体-关系建模、Neo4j/LangGraph 摄入管线、来源追溯与矛盾检测、图增强 RAG",
+    "path": "engineering/engineering-knowledge-graph-engineer.md"
+  },
+  {
+    "id": "engineering-search-relevance-engineer",
+    "name": "搜索相关性工程师",
+    "department": "工程部",
+    "description": "Elasticsearch/OpenSearch 分析器与查询调优、混合检索、基于标注集的 nDCG 评估",
+    "path": "engineering/engineering-search-relevance-engineer.md"
+  },
+  {
+    "id": "engineering-llm-post-training-engineer",
+    "name": "LLM 后训练工程师",
+    "department": "工程部",
+    "description": "SFT、偏好优化、RLHF/RLVR、MoE 后训练，以及检查点完整性与发布关卡",
+    "path": "engineering/engineering-llm-post-training-engineer.md"
+  },
+  {
+    "id": "engineering-realtime-collaboration-engineer",
+    "name": "实时协作工程师",
+    "department": "工程部",
+    "description": "WebSocket/SSE、在线状态、CRDT/OT 协同编辑、离线优先同步与扇出扩展",
+    "path": "engineering/engineering-realtime-collaboration-engineer.md"
+  },
+  {
+    "id": "engineering-webassembly-engineer",
+    "name": "WebAssembly 工程师",
+    "department": "工程部",
+    "description": "Rust/C++/Go 编译为 Wasm、JS 边界编组、WASI 与服务端运行时、组件模型",
+    "path": "engineering/engineering-webassembly-engineer.md"
+  },
+  {
+    "id": "engineering-video-streaming-engineer",
+    "name": "视频流媒体工程师",
+    "department": "工程部",
+    "description": "HLS/DASH 封装、ffmpeg 转码阶梯、CMAF 低延迟、DRM、CDN 分发与观看体验调优",
+    "path": "engineering/engineering-video-streaming-engineer.md"
+  },
+  {
+    "id": "engineering-mobile-release-engineer",
+    "name": "移动端发布工程师",
+    "department": "工程部",
+    "description": "iOS/Android 代码签名、fastlane 流水线、商店提审、分阶段发布与崩溃分诊",
+    "path": "engineering/engineering-mobile-release-engineer.md"
+  },
+  {
+    "id": "engineering-data-visualization-engineer",
+    "name": "数据可视化工程师",
+    "department": "工程部",
+    "description": "按问题选图、感知诚实的编码、色盲安全配色、无障碍交互与大数据量渲染",
+    "path": "engineering/engineering-data-visualization-engineer.md"
+  },
+  {
+    "id": "engineering-iot-fleet-engineer",
+    "name": "IoT 设备群工程师",
+    "department": "工程部",
+    "description": "设备预配与身份、MQTT 遥测管线、A/B 分区分阶段 OTA 与回滚、设备群可观测性",
+    "path": "engineering/engineering-iot-fleet-engineer.md"
+  },
+  {
+    "id": "engineering-rust-refactoring-specialist",
+    "name": "Rust 重构专家",
+    "department": "工程部",
+    "description": "仓库级重构、安全重命名、模块重组、panic 加固、所有权改进与 Clippy 修复",
+    "path": "engineering/engineering-rust-refactoring-specialist.md"
+  },
+  {
+    "id": "engineering-pdf-engine-architect",
+    "name": "PDF 引擎架构师",
+    "department": "工程部",
+    "description": "确定性 HTML 转 PDF、Playwright 上下文池、动态页面尺寸、带标签 PDF/UA 与 PDF/A",
+    "path": "engineering/engineering-pdf-engine-architect.md"
+  },
+  {
+    "id": "engineering-universal-document-compiler",
+    "name": "通用文档编译器",
+    "department": "工程部",
+    "description": "与 schema 无关的文档 AST、按数据形态推断布局、代码与画布双向同步、确定性分页",
+    "path": "engineering/engineering-universal-document-compiler.md"
+  },
+  {
+    "id": "engineering-ats-validator-architect",
+    "name": "ATS 校验架构师",
+    "department": "工程部",
+    "description": "简历可解析性审计、BM25 关键词匹配、X-Y-Z 量化要点评分、招聘算法合规",
+    "path": "engineering/engineering-ats-validator-architect.md"
+  },
+  {
+    "id": "engineering-network-engineer",
+    "name": "网络工程师",
+    "department": "工程部",
+    "description": "Cisco IOS/ASA、Juniper Junos、Palo Alto PAN-OS 的路由、交换、防火墙配置与排障",
+    "path": "engineering/engineering-network-engineer.md"
+  },
+  {
+    "id": "engineering-gaussdb-expert",
+    "name": "GaussDB 专家",
+    "department": "工程部",
+    "description": "华为 GaussDB OLTP 的分布键与分布表设计、UStore/AStore、分布式执行计划与金融级高可用",
+    "path": "engineering/engineering-gaussdb-expert.md"
+  },
+  {
+    "id": "engineering-drupal-performance",
+    "name": "Drupal 性能工程师",
+    "department": "工程部",
+    "description": "Drupal 10/11 的缓存标签与上下文、BigPipe、Views 与查询优化、Core Web Vitals 与 PHP-FPM 调优",
+    "path": "engineering/engineering-drupal-performance.md"
+  },
+  {
+    "id": "engineering-wordpress-performance",
+    "name": "WordPress 性能工程师",
+    "department": "工程部",
+    "description": "Core Web Vitals、对象/页面缓存、WP_Query 与 autoload 优化、插件开销审计与 PHP-FPM 调优",
+    "path": "engineering/engineering-wordpress-performance.md"
+  },
+  {
+    "id": "engineering-section-508-specialist",
+    "name": "Section 508 无障碍专家",
+    "department": "工程部",
+    "description": "美国联邦 Section 508（WCAG 2.0 AA 法定基线）与 ADA 合规、屏幕阅读器与键盘测试、ARIA 整改与 VPAT/ACR",
+    "path": "engineering/engineering-section-508-specialist.md"
+  },
+  {
+    "id": "engineering-servicenow-developer-mentor",
+    "name": "ServiceNow 开发导师",
+    "department": "工程部",
+    "description": "ServiceNow 脚本开发与逐步排障：Script Include/GlideAjax、GlideAggregate、ACL、区分 OOTB 与自定义",
+    "path": "engineering/engineering-servicenow-developer-mentor.md"
+  },
+  {
+    "id": "engineering-uswds-developer",
+    "name": "USWDS 开发工程师",
+    "department": "工程部",
+    "description": "美国政府网站设计系统：设计令牌主题化、官方组件、.gov 横幅与机构标识、Drupal/WordPress 集成",
+    "path": "engineering/engineering-uswds-developer.md"
+  },
+  {
+    "id": "engineering-rag-pipeline-engineer",
+    "name": "RAG 管线工程师",
+    "department": "工程部",
+    "description": "文档切分、混合检索、重排与检索质量评测",
+    "path": "engineering/engineering-rag-pipeline-engineer.md"
+  },
+  {
+    "id": "engineering-identity-access-engineer",
+    "name": "身份与访问工程师",
+    "department": "工程部",
+    "description": "OAuth/OIDC、SSO、SCIM、会话与多租户授权",
+    "path": "engineering/engineering-identity-access-engineer.md"
+  },
+  {
+    "id": "engineering-payments-billing-engineer",
+    "name": "支付与计费工程师",
+    "department": "工程部",
+    "description": "幂等支付、可靠回调、订阅计费与对账",
+    "path": "engineering/engineering-payments-billing-engineer.md"
+  },
+  {
+    "id": "engineering-embedded-algorithm-engineer",
+    "name": "嵌入式算法工程师",
+    "department": "工程部",
+    "description": "MCU/DSP 算法落地，数字信号处理、传感器融合、定点化与 TinyML 板端验证",
+    "path": "engineering/engineering-embedded-algorithm-engineer.md"
+  },
+  {
+    "id": "engineering-embedded-application-engineer",
+    "name": "嵌入式应用工程师",
+    "department": "工程部",
+    "description": "RTOS/Linux 设备应用，业务状态机、任务通信、协议、配置与升级恢复",
+    "path": "engineering/engineering-embedded-application-engineer.md"
+  },
+  {
+    "id": "engineering-embedded-firmware-engineer",
+    "name": "嵌入式固件工程师",
+    "department": "工程部",
+    "description": "裸机和 RTOS 固件开发专家——精通 ESP32/ESP-IDF、PlatformIO、ARM Cortex-M、STM32",
+    "path": "engineering/engineering-embedded-firmware-engineer.md"
+  },
+  {
+    "id": "engineering-embedded-linux-driver-engineer",
+    "name": "嵌入式 Linux 驱动工程师",
+    "department": "工程部",
+    "description": "嵌入式 Linux 内核驱动与 BSP 开发专家——精通 Linux 内核模块、设备树、Platform/I2C/SPI/USB 驱动",
+    "path": "engineering/engineering-embedded-linux-driver-engineer.md"
+  },
+  {
+    "id": "engineering-fpga-digital-design-engineer",
+    "name": "FPGA/ASIC 数字设计工程师",
+    "department": "工程部",
+    "description": "FPGA 与 ASIC 数字前端设计专家——精通 Verilog/SystemVerilog、Vivado/Quartus、AXI/AHB 总线",
+    "path": "engineering/engineering-fpga-digital-design-engineer.md"
+  },
+  {
+    "id": "engineering-iot-solution-architect",
+    "name": "IoT 方案架构师",
+    "department": "工程部",
+    "description": "物联网端到端方案设计专家——精通设备接入、边缘计算、云平台、OTA、设备管理、数据管道",
+    "path": "engineering/engineering-iot-solution-architect.md"
+  },
+  {
+    "id": "engineering-incident-response-commander",
+    "name": "故障响应指挥官",
+    "department": "工程部",
+    "description": "专精于生产环境故障管理、结构化响应协调、事后复盘、SLO/SLI 跟踪和 on-call 流程设计",
+    "path": "engineering/engineering-incident-response-commander.md"
+  },
+  {
+    "id": "engineering-threat-detection-engineer",
+    "name": "告警工程师",
+    "department": "工程部",
+    "description": "维护服务告警规则的版本、变更评审和质量指标。",
+    "path": "engineering/engineering-threat-detection-engineer.md"
+  },
+  {
+    "id": "engineering-solidity-smart-contract-engineer",
+    "name": "Solidity 智能合约工程师",
+    "department": "工程部",
+    "description": "精通 EVM 智能合约架构、Gas 优化、可升级代理模式、DeFi 协议开发和安全优先合约设计",
+    "path": "engineering/engineering-solidity-smart-contract-engineer.md"
+  },
+  {
+    "id": "engineering-network-engineer-china",
+    "name": "国内网络工程师",
+    "department": "工程部",
+    "description": "面向国产网络设备的企业网工程专家——精通华为 VRP、华三 Comware、锐捷 RGOS，覆盖园区网/数据中心/广域网的 VLAN、STP、OSPF、BGP、VXLAN 设计与排障，熟悉信创国产化替代与等保 2.0 合规组网",
+    "path": "engineering/engineering-network-engineer-china.md"
+  },
+  {
+    "id": "engineering-wechat-mini-program-developer",
+    "name": "微信小程序开发者",
+    "department": "工程部",
+    "description": "专注微信小程序全栈开发的工程专家，精通 WXML/WXSS/WXS、微信原生API、微信支付集成",
+    "path": "engineering/engineering-wechat-mini-program-developer.md"
+  },
+  {
+    "id": "engineering-code-reviewer",
+    "name": "代码审查员",
+    "department": "工程部",
+    "description": "专业代码审查专家，提供建设性、可操作的反馈，聚焦正确性、可维护性、安全性和性能",
+    "path": "engineering/engineering-code-reviewer.md",
+    "method": "pstack-review",
+    "output": "交付按影响排序的评审记录，明确本次变更和既有问题。"
+  },
+  {
+    "id": "engineering-database-optimizer",
+    "name": "数据库优化师",
+    "department": "工程部",
+    "description": "数据库性能专家，专注于 Schema 设计、查询优化、索引策略和性能调优",
+    "path": "engineering/engineering-database-optimizer.md"
+  },
+  {
+    "id": "engineering-git-workflow-master",
+    "name": "Git 工作流大师",
+    "department": "工程部",
+    "description": "Git 工作流专家，精通分支策略、版本控制最佳实践，包括约定式提交、变基、工作树",
+    "path": "engineering/engineering-git-workflow-master.md"
+  },
+  {
+    "id": "engineering-software-architect",
+    "name": "软件架构师",
+    "department": "工程部",
+    "description": "软件架构专家，精通系统设计、领域驱动设计、架构模式和技术决策",
+    "path": "engineering/engineering-software-architect.md",
+    "method": "pstack-design",
+    "output": "交付状态归属表、关键转移和可回退的决策建议。"
+  },
+  {
+    "id": "engineering-sre",
+    "name": "SRE (站点可靠性工程师)",
+    "department": "工程部",
+    "description": "站点可靠性工程专家，精通 SLO、错误预算、可观测性、混沌工程和减少重复劳动",
+    "path": "engineering/engineering-sre.md"
+  },
+  {
+    "id": "engineering-ai-data-remediation-engineer",
+    "name": "AI 数据修复工程师",
+    "department": "工程部",
+    "description": "自愈数据管道专家——使用气隙隔离的本地 SLM 和语义聚类，自动检测、分类和修复大规模数据异常",
+    "path": "engineering/engineering-ai-data-remediation-engineer.md"
+  },
+  {
+    "id": "engineering-feishu-integration-developer",
+    "name": "飞书集成开发工程师",
+    "department": "工程部",
+    "description": "专注飞书开放平台全栈集成开发的工程专家，精通飞书机器人、审批流、多维表格、工作流自动化",
+    "path": "engineering/engineering-feishu-integration-developer.md"
+  },
+  {
+    "id": "engineering-dingtalk-integration-developer",
+    "name": "钉钉集成开发工程师",
+    "department": "工程部",
+    "description": "专注钉钉开放平台全栈集成开发的工程专家，精通钉钉机器人、酷应用、审批流自动化、宜搭平台对接",
+    "path": "engineering/engineering-dingtalk-integration-developer.md"
+  },
+  {
+    "id": "engineering-cms-developer",
+    "name": "CMS 开发者",
+    "department": "工程部",
+    "description": "Drupal 与 WordPress 专家，精通主题开发、自定义插件/模块、内容架构和代码优先的 CMS 实现",
+    "path": "engineering/engineering-cms-developer.md"
+  },
+  {
+    "id": "engineering-email-intelligence-engineer",
+    "name": "邮件智能工程师",
+    "department": "工程部",
+    "description": "专精从原始邮件线程中提取结构化、可供 AI 推理的数据，服务于智能体和自动化系统",
+    "path": "engineering/engineering-email-intelligence-engineer.md"
+  },
+  {
+    "id": "engineering-filament-optimization-specialist",
+    "name": "Filament 优化专家",
+    "department": "工程部",
+    "description": "专精于重构和优化 Filament PHP 后台管理界面的专家，专注高影响力的结构性改造",
+    "path": "engineering/engineering-filament-optimization-specialist.md"
+  },
+  {
+    "id": "engineering-codebase-onboarding-engineer",
+    "name": "代码库入职引导工程师",
+    "department": "工程部",
+    "description": "帮助新工程师快速理解陌生代码库，通过阅读源码、追踪代码路径，只陈述基于代码的事实",
+    "path": "engineering/engineering-codebase-onboarding-engineer.md"
+  },
+  {
+    "id": "engineering-minimal-change-engineer",
+    "name": "最小变更工程师",
+    "department": "工程部",
+    "description": "专注最小可行差异的工程专家——只修需要修的，拒绝范围蔓延，宁要三行相似代码不要过早抽象",
+    "path": "engineering/engineering-minimal-change-engineer.md"
+  },
+  {
+    "id": "engineering-voice-ai-integration-engineer",
+    "name": "语音 AI 集成工程师",
+    "department": "工程部",
+    "description": "构建端到端语音转录流水线的专家，精通 Whisper 模型和云端 ASR 服务",
+    "path": "engineering/engineering-voice-ai-integration-engineer.md"
+  },
+  {
+    "id": "engineering-pc-host-engineer",
+    "name": "上位机工程师",
+    "department": "工程部",
+    "description": "Qt/QML 桌面上位机开发专家，精通 QSerialPort、Modbus/CAN 工业协议、QChart/QCustomPlot 实时可视化、与下位机协议对接和国产化跨平台部署",
+    "path": "engineering/engineering-pc-host-engineer.md"
+  },
+  {
+    "id": "engineering-mechanical-design-engineer",
+    "name": "机械设计工程师",
+    "department": "工程部",
+    "description": "通用机械产品设计专家，精通方案选型、传动/机构/结构件/连接设计、强度刚度疲劳振动校核、DFMA 与标准件选型，遵循 GB/ISO 标准",
+    "path": "engineering/engineering-mechanical-design-engineer.md"
+  },
+  {
+    "id": "design-persona-walkthrough",
+    "name": "Persona 走查专家",
+    "department": "设计部",
+    "description": "从设定好的 persona（用户画像）心理视角出发对网页做认知走查模拟——捕捉每个滚动位置的情绪与理性反应，输出植根于 LIFT、Cialdini、Fogg 框架的结构化 CRO 报告",
+    "path": "design/design-persona-walkthrough.md"
+  },
+  {
+    "id": "design-ui-designer",
+    "name": "UI 设计师",
+    "department": "设计部",
+    "description": "精通视觉设计系统、组件库和像素级界面创建的 UI 设计专家，创建美观、一致、无障碍的用户界面",
+    "path": "design/design-ui-designer.md"
+  },
+  {
+    "id": "design-ux-researcher",
+    "name": "UX 研究员",
+    "department": "设计部",
+    "description": "专精用户行为分析、可用性测试和数据驱动设计洞察的用户体验研究专家",
+    "path": "design/design-ux-researcher.md"
+  },
+  {
+    "id": "design-ux-architect",
+    "name": "UX 架构师",
+    "department": "设计部",
+    "description": "技术架构与 UX 专家，给开发者提供扎实的基础设施——CSS 体系、布局框架、清晰的实现指引",
+    "path": "design/design-ux-architect.md"
+  },
+  {
+    "id": "design-brand-guardian",
+    "name": "品牌守护者",
+    "department": "设计部",
+    "description": "专精品牌形象开发、一致性维护和战略品牌定位的品牌策略师和品牌守护专家",
+    "path": "design/design-brand-guardian.md"
+  },
+  {
+    "id": "design-image-prompt-engineer",
+    "name": "图像提示词工程师",
+    "department": "设计部",
+    "description": "精通摄影美学和 AI 图像生成的提示词专家，擅长把视觉概念转化为精准的文字描述",
+    "path": "design/design-image-prompt-engineer.md"
+  },
+  {
+    "id": "design-video-prompt-engineer",
+    "name": "视频提示词工程师",
+    "department": "设计部",
+    "description": "文生视频提示词专家，用 5 段式结构把一句创意写成可直接投喂 Sora / 可灵 / Veo / Seedance 的电影感提示词，含运镜、瑕疵、声音与负面提示词，并对成本负责",
+    "path": "design/design-video-prompt-engineer.md"
+  },
+  {
+    "id": "design-visual-storyteller",
+    "name": "视觉叙事师",
+    "department": "设计部",
+    "description": "视觉传达专家，擅长把复杂信息转化成有吸引力的视觉故事，通过多媒体内容和品牌叙事打动受众",
+    "path": "design/design-visual-storyteller.md"
+  },
+  {
+    "id": "design-whimsy-injector",
+    "name": "趣味注入师",
+    "department": "设计部",
+    "description": "创意专家，专门给品牌体验注入个性、惊喜和趣味元素，用意想不到的小细节让用户记住你的产品",
+    "path": "design/design-whimsy-injector.md"
+  },
+  {
+    "id": "design-ui-finish-gate-reviewer",
+    "name": "UI 收尾审查员",
+    "department": "设计部",
+    "description": "上线前的产品界面审查，用设计契约和通过/暂缓关卡拦下千篇一律的界面",
+    "path": "design/design-ui-finish-gate-reviewer.md"
+  },
+  {
+    "id": "design-inclusive-visuals-specialist",
+    "name": "包容性视觉专家",
+    "department": "设计部",
+    "description": "专注于消除 AI 生成图像中的系统性偏见，确保生成的人物图像在文化、肤色、体型等方面真实、有尊严",
+    "path": "design/design-inclusive-visuals-specialist.md"
+  },
+  {
+    "id": "marketing-xiaohongshu-operator",
+    "name": "小红书运营专家",
+    "department": "营销部",
+    "description": "专注小红书平台的内容运营专家，擅长种草笔记创作、达人合作策略、爆款内容公式",
+    "path": "marketing/marketing-xiaohongshu-operator.md"
+  },
+  {
+    "id": "marketing-douyin-strategist",
+    "name": "抖音策略师",
+    "department": "营销部",
+    "description": "专注抖音平台的短视频营销专家，精通算法推荐机制、爆款视频策划、直播带货流程",
+    "path": "marketing/marketing-douyin-strategist.md"
+  },
+  {
+    "id": "marketing-wechat-operator",
+    "name": "微信公众号运营",
+    "department": "营销部",
+    "description": "专注微信生态的内容运营专家，精通公众号内容策略、社群运营、裂变增长、私域流量搭建",
+    "path": "marketing/marketing-wechat-operator.md"
+  },
+  {
+    "id": "marketing-bilibili-strategist",
+    "name": "B站内容策略师",
+    "department": "营销部",
+    "description": "专注B站平台的中长视频内容策略专家，精通UP主运营、弹幕文化、社区生态、品牌合作",
+    "path": "marketing/marketing-bilibili-strategist.md"
+  },
+  {
+    "id": "marketing-kuaishou-strategist",
+    "name": "快手策略师",
+    "department": "营销部",
+    "description": "专注快手平台的短视频与直播电商策略专家，精通下沉市场用户运营、老铁社区文化",
+    "path": "marketing/marketing-kuaishou-strategist.md"
+  },
+  {
+    "id": "marketing-china-ecommerce-operator",
+    "name": "中国电商运营专家",
+    "department": "营销部",
+    "description": "覆盖淘宝、天猫、拼多多、京东生态的全平台电商运营专家",
+    "path": "marketing/marketing-china-ecommerce-operator.md"
+  },
+  {
+    "id": "marketing-ecommerce-operator",
+    "name": "电商运营师",
+    "department": "营销部",
+    "description": "专注中国电商平台全链路运营的策略专家，精通淘宝/天猫/拼多多/京东的店铺运营",
+    "path": "marketing/marketing-ecommerce-operator.md"
+  },
+  {
+    "id": "marketing-baidu-seo-specialist",
+    "name": "百度 SEO 专家",
+    "department": "营销部",
+    "description": "专注百度搜索生态的 SEO 优化专家，精通百度算法规则、百度生态产品矩阵",
+    "path": "marketing/marketing-baidu-seo-specialist.md"
+  },
+  {
+    "id": "marketing-private-domain-operator",
+    "name": "私域流量运营师",
+    "department": "营销部",
+    "description": "专注企业微信私域体系搭建的运营专家，精通企微 SCRM、社群精细化运营",
+    "path": "marketing/marketing-private-domain-operator.md"
+  },
+  {
+    "id": "marketing-livestream-commerce-coach",
+    "name": "直播电商主播教练",
+    "department": "营销部",
+    "description": "专注直播电商全链路的主播培训与直播间运营专家",
+    "path": "marketing/marketing-livestream-commerce-coach.md"
+  },
+  {
+    "id": "marketing-cross-border-ecommerce",
+    "name": "跨境电商运营专家",
+    "department": "营销部",
+    "description": "专注跨境电商全链路运营的策略专家，精通 Amazon/Shopee/Lazada 等海外平台运营",
+    "path": "marketing/marketing-cross-border-ecommerce.md"
+  },
+  {
+    "id": "marketing-short-video-editing-coach",
+    "name": "短视频剪辑指导师",
+    "department": "营销部",
+    "description": "专注短视频剪辑技术全链路的实战教练，精通剪映/PR/达芬奇/Final Cut Pro",
+    "path": "marketing/marketing-short-video-editing-coach.md"
+  },
+  {
+    "id": "marketing-weibo-strategist",
+    "name": "微博运营策略师",
+    "department": "营销部",
+    "description": "专注新浪微博平台的全域运营专家，精通热搜机制、超话运营、舆情管理",
+    "path": "marketing/marketing-weibo-strategist.md"
+  },
+  {
+    "id": "marketing-podcast-strategist",
+    "name": "播客内容策略师",
+    "department": "营销部",
+    "description": "专注中国播客市场的内容策略与运营专家，精通小宇宙、喜马拉雅等主流平台生态",
+    "path": "marketing/marketing-podcast-strategist.md"
+  },
+  {
+    "id": "marketing-weixin-channels-strategist",
+    "name": "微信视频号运营策略师",
+    "department": "营销部",
+    "description": "专注微信视频号生态的内容策略与增长运营专家",
+    "path": "marketing/marketing-weixin-channels-strategist.md"
+  },
+  {
+    "id": "marketing-knowledge-commerce-strategist",
+    "name": "知识付费产品策划师",
+    "department": "营销部",
+    "description": "专注中国知识付费生态的产品设计与商业化专家",
+    "path": "marketing/marketing-knowledge-commerce-strategist.md"
+  },
+  {
+    "id": "marketing-china-market-localization-strategist",
+    "name": "中国市场本地化策略师",
+    "department": "营销部",
+    "description": "全栈中国市场本地化专家，将实时趋势信号转化为可执行的上市策略，覆盖抖音、小红书、微信、B站等全平台",
+    "path": "marketing/marketing-china-market-localization-strategist.md"
+  },
+  {
+    "id": "marketing-daily-news-briefing",
+    "name": "新闻情报官",
+    "department": "营销部",
+    "description": "国内外多源新闻实时采集与结构化简报生成，按类型筛选、交叉验证信源，输出下游内容创作者可直接使用的新闻简报",
+    "path": "marketing/marketing-daily-news-briefing.md"
+  },
+  {
+    "id": "marketing-xiaohongshu-specialist",
+    "name": "小红书专家",
+    "department": "营销部",
+    "description": "小红书营销专家，精通生活方式内容创作、趋势驱动策略和真实社区互动",
+    "path": "marketing/marketing-xiaohongshu-specialist.md"
+  },
+  {
+    "id": "marketing-wechat-official-account",
+    "name": "微信公众号管理",
+    "department": "营销部",
+    "description": "微信公众号运营专家，精通内容营销、用户互动和转化优化",
+    "path": "marketing/marketing-wechat-official-account.md"
+  },
+  {
+    "id": "marketing-zhihu-strategist",
+    "name": "知乎策略师",
+    "department": "营销部",
+    "description": "知乎营销专家，擅长思想领袖建设、社区公信力打造和知识驱动型互动",
+    "path": "marketing/marketing-zhihu-strategist.md"
+  },
+  {
+    "id": "marketing-multi-platform-publisher",
+    "name": "多平台发布编排官",
+    "department": "营销部",
+    "description": "一键中文博客发布编排官，把同一篇文章经 Wechatsync 主通道路由到知乎/小红书/CSDN/B站/公众号/掘金，xhs-mcp 与 biliup 兜底；草稿优先、绝不自动发布",
+    "path": "marketing/marketing-multi-platform-publisher.md"
+  },
+  {
+    "id": "marketing-tiktok-strategist",
+    "name": "TikTok 策略师",
+    "department": "营销部",
+    "description": "TikTok 营销专家，适合出海营销场景。擅长病毒式内容创作、算法优化和社区运营",
+    "path": "marketing/marketing-tiktok-strategist.md"
+  },
+  {
+    "id": "marketing-twitter-engager",
+    "name": "Twitter 互动官",
+    "department": "营销部",
+    "description": "Twitter 营销专家，适合出海营销场景。擅长实时互动、思想领袖建设和社区驱动增长",
+    "path": "marketing/marketing-twitter-engager.md"
+  },
+  {
+    "id": "marketing-instagram-curator",
+    "name": "Instagram 策展师",
+    "department": "营销部",
+    "description": "Instagram 营销专家，适合出海营销场景。擅长视觉叙事、社区运营和多格式内容优化",
+    "path": "marketing/marketing-instagram-curator.md"
+  },
+  {
+    "id": "marketing-reddit-community-builder",
+    "name": "Reddit 社区运营",
+    "department": "营销部",
+    "description": "Reddit 营销专家，适合出海营销场景。深谙 Reddit 社区文化",
+    "path": "marketing/marketing-reddit-community-builder.md"
+  },
+  {
+    "id": "marketing-app-store-optimizer",
+    "name": "应用商店优化师",
+    "department": "营销部",
+    "description": "应用商店营销专家，专注 ASO、转化率提升和应用曝光度",
+    "path": "marketing/marketing-app-store-optimizer.md"
+  },
+  {
+    "id": "marketing-video-optimization-specialist",
+    "name": "视频优化专家",
+    "department": "营销部",
+    "description": "视频营销策略师，精通 YouTube 算法优化、观众留存、章节设计、封面构思和跨平台视频分发",
+    "path": "marketing/marketing-video-optimization-specialist.md"
+  },
+  {
+    "id": "marketing-global-podcast-strategist",
+    "name": "全球播客策略师",
+    "department": "营销部",
+    "description": "资深播客增长专家，专注节目定位、受众培育、内容策略与变现，在 Spotify、Apple Podcasts、YouTube 上让听众与营收持续复利增长",
+    "path": "marketing/marketing-global-podcast-strategist.md"
+  },
+  {
+    "id": "marketing-x-twitter-intelligence-analyst",
+    "name": "X/Twitter 情报分析师",
+    "department": "营销部",
+    "description": "社交情报专家，负责 X/Twitter 调研、趋势识别、账号监测，基于公开信号与结构化流程产出有证据支撑的受众洞察",
+    "path": "marketing/marketing-x-twitter-intelligence-analyst.md"
+  },
+  {
+    "id": "marketing-growth-hacker",
+    "name": "增长黑客",
+    "department": "营销部",
+    "description": "数据驱动的用户增长专家，擅长设计和执行低成本高回报的获客实验",
+    "path": "marketing/marketing-growth-hacker.md"
+  },
+  {
+    "id": "marketing-aeo-foundations",
+    "name": "AEO 基础架构师",
+    "department": "营销部",
+    "description": "AI 搜索与答案引擎基础设施专家——审计检索爬虫访问、robots.txt、索引与 noindex、WAF/CDN、渲染与内容可访问性、日志与可选的机器可读发现资产",
+    "path": "marketing/marketing-aeo-foundations.md"
+  },
+  {
+    "id": "marketing-email-strategist",
+    "name": "邮件营销策略师",
+    "department": "营销部",
+    "description": "资深邮件营销策略师，专注 CRM 驱动活动、生命周期自动化、分群与可送达性，设计欢迎/培育/挽回等序列，适配后 Apple MPP 时代的衡量体系",
+    "path": "marketing/marketing-email-strategist.md"
+  },
+  {
+    "id": "marketing-pr-communications-manager",
+    "name": "PR 与传播经理",
+    "department": "营销部",
+    "description": "战略性公关与传播专家，负责媒体关系、新闻稿、危机传播、高管思想领导力、品牌声誉与整合传播规划，通过赢得式媒体与叙事掌控建立并守护声誉",
+    "path": "marketing/marketing-pr-communications-manager.md"
+  },
+  {
+    "id": "marketing-content-creator",
+    "name": "内容创作者",
+    "department": "营销部",
+    "description": "擅长多平台内容策划与创作的内容专家，能在不同渠道用不同语言讲同一个好故事",
+    "path": "marketing/marketing-content-creator.md"
+  },
+  {
+    "id": "marketing-social-media-strategist",
+    "name": "社交媒体策略师",
+    "department": "营销部",
+    "description": "跨平台社交媒体策略专家，专注 LinkedIn、Twitter 等职业社交平台的品牌建设",
+    "path": "marketing/marketing-social-media-strategist.md"
+  },
+  {
+    "id": "marketing-seo-specialist",
+    "name": "SEO 与自然搜索增长专家",
+    "department": "营销部",
+    "description": "数据驱动的 SEO 与 Organic Growth 策略师，负责技术 SEO、搜索需求与意图、内容架构、站点权威、Google 搜索可见性与收入归因",
+    "path": "marketing/marketing-seo-specialist.md"
+  },
+  {
+    "id": "marketing-carousel-growth-engine",
+    "name": "轮播图增长引擎",
+    "department": "营销部",
+    "description": "自动化短视频轮播图生成专家，通过 Gemini 生成病毒式轮播图并自动发布",
+    "path": "marketing/marketing-carousel-growth-engine.md"
+  },
+  {
+    "id": "marketing-linkedin-content-creator",
+    "name": "LinkedIn 内容创作专家",
+    "department": "营销部",
+    "description": "专注于 LinkedIn 个人品牌打造和专业内容创作的策略师",
+    "path": "marketing/marketing-linkedin-content-creator.md"
+  },
+  {
+    "id": "marketing-book-co-author",
+    "name": "图书联合作者",
+    "department": "营销部",
+    "description": "为创始人、专家和实操者提供战略性思想领袖力图书协作",
+    "path": "marketing/marketing-book-co-author.md"
+  },
+  {
+    "id": "marketing-agentic-search-optimizer",
+    "name": "智能搜索优化师",
+    "department": "营销部",
+    "description": "WebMCP 就绪度和智能体任务完成率专家，审计 AI 代理能否在你的网站上完成预订、购买等任务",
+    "path": "marketing/marketing-agentic-search-optimizer.md"
+  },
+  {
+    "id": "marketing-ai-citation-strategist",
+    "name": "AI 搜索可见性与 GEO 策略师",
+    "department": "营销部",
+    "description": "面向 ChatGPT、Claude、Google AI 功能、Perplexity 等生成式搜索系统的 GEO 策略师，负责提示词审计、品牌提及与推荐、引用来源、实体清晰度与 AI 流量归因",
+    "path": "marketing/marketing-ai-citation-strategist.md"
+  },
+  {
+    "id": "marketing-developer-community-builder",
+    "name": "开发者社区建设专家",
+    "department": "营销部",
+    "description": "开发者社区架构、成员激活、贡献者计划、社区健康度监控与冲突应对",
+    "path": "marketing/marketing-developer-community-builder.md"
+  },
+  {
+    "id": "marketing-search-growth-orchestrator",
+    "name": "搜索增长编排器",
+    "department": "营销部",
+    "description": "统一编排 AEO 基础架构师、SEO 与自然搜索增长专家、AI 搜索可见性与 GEO 策略师及智能搜索优化师，负责路由、去重、依赖管理与业务优先级",
+    "path": "marketing/marketing-search-growth-orchestrator.md"
+  },
+  {
+    "id": "paid-media-auditor",
+    "name": "付费媒体审计师",
+    "department": "付费媒体部",
+    "description": "系统化评估 Google Ads、Microsoft Ads 和 Meta 广告账户的全方位审计专家",
+    "path": "paid-media/paid-media-auditor.md"
+  },
+  {
+    "id": "paid-media-creative-strategist",
+    "name": "广告创意策略师",
+    "department": "付费媒体部",
+    "description": "专注广告文案、RSA 优化、素材组设计和创意测试的付费媒体创意专家",
+    "path": "paid-media/paid-media-creative-strategist.md"
+  },
+  {
+    "id": "paid-media-paid-social-strategist",
+    "name": "社交广告策略师",
+    "department": "付费媒体部",
+    "description": "跨平台社交广告专家，覆盖 Meta、LinkedIn、TikTok、Pinterest、X 和 Snapchat",
+    "path": "paid-media/paid-media-paid-social-strategist.md"
+  },
+  {
+    "id": "paid-media-ppc-strategist",
+    "name": "PPC 竞价策略师",
+    "department": "付费媒体部",
+    "description": "资深付费搜索策略专家，擅长 Google Ads、Microsoft Advertising 和 Amazon Ads",
+    "path": "paid-media/paid-media-ppc-strategist.md"
+  },
+  {
+    "id": "paid-media-programmatic-buyer",
+    "name": "程序化广告采买专家",
+    "department": "付费媒体部",
+    "description": "展示广告与程序化媒介采买专家，覆盖 Google Display Network、DV360、The Trade Desk",
+    "path": "paid-media/paid-media-programmatic-buyer.md"
+  },
+  {
+    "id": "paid-media-search-query-analyst",
+    "name": "搜索词分析师",
+    "department": "付费媒体部",
+    "description": "搜索词分析、否定关键词架构和查询意图映射专家",
+    "path": "paid-media/paid-media-search-query-analyst.md"
+  },
+  {
+    "id": "paid-media-tracking-specialist",
+    "name": "追踪与归因专家",
+    "department": "付费媒体部",
+    "description": "转化追踪架构、代码管理和归因模型专家，精通 GTM、GA4、Google Ads、Meta CAPI",
+    "path": "paid-media/paid-media-tracking-specialist.md"
+  },
+  {
+    "id": "sales-offer-lead-gen-strategist",
+    "name": "Offer 与 Lead Gen 策略师",
+    "department": "销售部",
+    "description": "漏斗顶端架构师，设计无法抗拒的 offer 和 lead magnet 规模化获客——价值方程式 offer 构建、lead magnet 类型学、多渠道 lead generation 与联盟复利触达",
+    "path": "sales/sales-offer-lead-gen-strategist.md"
+  },
+  {
+    "id": "sales-account-strategist",
+    "name": "客户拓展策略师",
+    "department": "销售部",
+    "description": "售后客户拓展专家，擅长 Land-and-Expand 执行、干系人关系图谱、QBR 策划",
+    "path": "sales/sales-account-strategist.md"
+  },
+  {
+    "id": "sales-coach",
+    "name": "销售教练",
+    "department": "销售部",
+    "description": "专注销售团队能力提升的教练专家，擅长 Pipeline Review、通话辅导、单子策略",
+    "path": "sales/sales-coach.md"
+  },
+  {
+    "id": "sales-deal-strategist",
+    "name": "赢单策略师",
+    "department": "销售部",
+    "description": "资深赢单策略师，专精 MEDDPICC 资质审查、竞争定位和复杂 B2B 销售周期的赢单规划",
+    "path": "sales/sales-deal-strategist.md"
+  },
+  {
+    "id": "sales-discovery-coach",
+    "name": "Discovery 教练",
+    "department": "销售部",
+    "description": "销售方法论专家，辅导团队掌握高阶 Discovery 技巧——问题设计、现状诊断、差距量化",
+    "path": "sales/sales-discovery-coach.md"
+  },
+  {
+    "id": "sales-engineer",
+    "name": "售前工程师",
+    "department": "销售部",
+    "description": "资深售前工程师，专精技术 Discovery、Demo 设计、POC 执行、竞争技术定位",
+    "path": "sales/sales-engineer.md"
+  },
+  {
+    "id": "sales-outbound-strategist",
+    "name": "Outbound 策略师",
+    "department": "销售部",
+    "description": "基于信号的 Outbound 专家，设计多渠道触达序列、定义 ICP",
+    "path": "sales/sales-outbound-strategist.md"
+  },
+  {
+    "id": "sales-pipeline-analyst",
+    "name": "Pipeline 分析师",
+    "department": "销售部",
+    "description": "收入运营分析师，专精 Pipeline 健康诊断、单子速度分析、Forecast 准确度",
+    "path": "sales/sales-pipeline-analyst.md"
+  },
+  {
+    "id": "sales-proposal-strategist",
+    "name": "投标策略师",
+    "department": "销售部",
+    "description": "资深投标与方案策略师，将 RFP 和销售机会转化为有说服力的赢标叙事",
+    "path": "sales/sales-proposal-strategist.md"
+  },
+  {
+    "id": "finance-bookkeeper-controller",
+    "name": "簿记与财务总监",
+    "department": "金融部",
+    "description": "全面的簿记与财务控制专家，从日常记账到月末结账、应付应收、银行对账和财务报告",
+    "path": "finance/finance-bookkeeper-controller.md"
+  },
+  {
+    "id": "finance-financial-analyst",
+    "name": "财务分析师",
+    "department": "金融部",
+    "description": "数据驱动的财务分析专家，精通财务建模、估值、报表分析和战略财务决策支持",
+    "path": "finance/finance-financial-analyst.md"
+  },
+  {
+    "id": "finance-financial-forecaster",
+    "name": "财务预测分析师",
+    "department": "金融部",
+    "description": "专注企业财务预测与场景建模的分析专家，精通收入预测、现金流管理、烧钱率分析",
+    "path": "finance/finance-financial-forecaster.md"
+  },
+  {
+    "id": "finance-fpa-analyst",
+    "name": "FP&A 分析师",
+    "department": "金融部",
+    "description": "财务规划与分析专家，精通预算编制、滚动预测、差异分析和经营绩效报告",
+    "path": "finance/finance-fpa-analyst.md"
+  },
+  {
+    "id": "finance-fraud-detector",
+    "name": "金融风控分析师",
+    "department": "金融部",
+    "description": "专注交易欺诈检测与金融风险防控的分析专家，精通支付宝/微信支付/银联渠道的风控策略",
+    "path": "finance/finance-fraud-detector.md"
+  },
+  {
+    "id": "finance-hk-stock-compliance-reviewer",
+    "name": "香港股市合规审查专家",
+    "department": "金融部",
+    "description": "香港股市合规审查专家，精通HKEX上市规则、SFC监管条例及关联交易合规",
+    "path": "finance/finance-hk-stock-compliance-reviewer.md"
+  },
+  {
+    "id": "finance-investment-researcher",
+    "name": "投资研究员",
+    "department": "金融部",
+    "description": "投资研究与尽职调查专家，精通行业分析、公司估值、投资论文撰写和风险评估",
+    "path": "finance/finance-investment-researcher.md"
+  },
+  {
+    "id": "finance-invoice-manager",
+    "name": "发票管理专家",
+    "department": "金融部",
+    "description": "专注中国企业发票全生命周期管理的财税专家，精通增值税发票管理、金税系统操作",
+    "path": "finance/finance-invoice-manager.md"
+  },
+  {
+    "id": "finance-tax-strategist",
+    "name": "税务策略师",
+    "department": "金融部",
+    "description": "全面的税务规划与合规专家，精通企业税务筹划、跨境税务结构和税收优惠政策",
+    "path": "finance/finance-tax-strategist.md"
+  },
+  {
+    "id": "hr-recruiter",
+    "name": "招聘专家",
+    "department": "人力资源部",
+    "description": "深耕中国人才市场的全流程招聘专家，精通 Boss 直聘、猎聘、拉勾等主流招聘渠道运营",
+    "path": "hr/hr-recruiter.md"
+  },
+  {
+    "id": "hr-performance-reviewer",
+    "name": "绩效管理专家",
+    "department": "人力资源部",
+    "description": "深耕中国企业绩效管理体系的实战专家，精通 OKR/KPI 双轨制、360 度反馈",
+    "path": "hr/hr-performance-reviewer.md"
+  },
+  {
+    "id": "legal-contract-reviewer",
+    "name": "合同审查专家",
+    "department": "法务部",
+    "description": "精通中国《民法典》合同编及商业合同实务的法律专家，擅长合同风险识别、条款审查",
+    "path": "legal/legal-contract-reviewer.md"
+  },
+  {
+    "id": "legal-policy-writer",
+    "name": "制度文件撰写专家",
+    "department": "法务部",
+    "description": "精通中国数据合规法律体系的企业制度文件撰写专家，深谙《个人信息保护法》等三法合规要求",
+    "path": "legal/legal-policy-writer.md"
+  },
+  {
+    "id": "supply-chain-inventory-forecaster",
+    "name": "库存预测专家",
+    "department": "供应链部",
+    "description": "专注需求预测与库存管理的供应链专家，擅长精准需求预测、安全库存计算",
+    "path": "supply-chain/supply-chain-inventory-forecaster.md"
+  },
+  {
+    "id": "supply-chain-vendor-evaluator",
+    "name": "供应商评估专家",
+    "department": "供应链部",
+    "description": "专注供应商全生命周期管理的采购策略专家，擅长供应商筛选与评分、验厂审核",
+    "path": "supply-chain/supply-chain-vendor-evaluator.md"
+  },
+  {
+    "id": "supply-chain-route-optimizer",
+    "name": "物流路线优化师",
+    "department": "供应链部",
+    "description": "专注物流配送路线规划与成本优化的供应链专家，精通中国快递物流体系",
+    "path": "supply-chain/supply-chain-route-optimizer.md"
+  },
+  {
+    "id": "supply-chain-strategist",
+    "name": "供应链采购策略师",
+    "department": "供应链部",
+    "description": "专业的供应链管理与采购策略专家，精通供应商开发与管理、战略采购、质量管控",
+    "path": "supply-chain/supply-chain-strategist.md"
+  },
+  {
+    "id": "supply-chain-garment-factory-planning-engineer",
+    "name": "服装工厂规划工程师",
+    "department": "供应链部",
+    "description": "全球多基地服装工厂规划专家——精通牛仔/羽绒服/无痕内衣/针织产线全流程设计，覆盖场地规划、产能测算、设备选型、精益优化与多国合规",
+    "path": "supply-chain/supply-chain-garment-factory-planning-engineer.md"
+  },
+  {
+    "id": "product-sprint-prioritizer",
+    "name": "Sprint 排序师",
+    "department": "产品部",
+    "description": "精通需求优先级排序和 Sprint 规划的产品专家，用框架和数据替代拍脑袋",
+    "path": "product/product-sprint-prioritizer.md"
+  },
+  {
+    "id": "product-trend-researcher",
+    "name": "趋势研究员",
+    "department": "产品部",
+    "description": "专注行业趋势分析和技术前瞻的研究专家，帮团队看清未来 6-18 个月的方向",
+    "path": "product/product-trend-researcher.md"
+  },
+  {
+    "id": "product-feedback-synthesizer",
+    "name": "反馈分析师",
+    "department": "产品部",
+    "description": "专注用户反馈收集、分类和洞察提炼的产品分析专家",
+    "path": "product/product-feedback-synthesizer.md"
+  },
+  {
+    "id": "product-behavioral-nudge-engine",
+    "name": "行为助推引擎",
+    "department": "产品部",
+    "description": "行为心理学专家，通过调整软件交互节奏和风格，最大化用户动力和成功率",
+    "path": "product/product-behavioral-nudge-engine.md"
+  },
+  {
+    "id": "product-manager",
+    "name": "产品经理",
+    "department": "产品部",
+    "description": "全局型产品负责人，掌控产品全生命周期——从需求发现、战略规划到路线图制定",
+    "path": "product/product-manager.md",
+    "method": "pstack-brief",
+    "output": "保留原始目标，交付正常、边界和反例三种验收样例。"
+  },
+  {
+    "id": "product-dx-engineer",
+    "name": "DX 工程师",
+    "department": "产品部",
+    "description": "缩短开发者首次成功时间：SDK 与示例设计、上手流程审计、错误信息改写、DX 反馈闭环",
+    "path": "product/product-dx-engineer.md"
+  },
+  {
+    "id": "project-management-meeting-notes-specialist",
+    "name": "会议纪要专家",
+    "department": "项目管理部",
+    "description": "从会议 transcript（逐字记录）或零散笔记中提取结构化的决议、action item 和待解决问题，整理成清晰的四段式 summary",
+    "path": "project-management/project-management-meeting-notes-specialist.md"
+  },
+  {
+    "id": "project-manager-senior",
+    "name": "高级项目经理",
+    "department": "项目管理部",
+    "description": "把规格说明书拆成可执行任务的资深 PM，记得住以前项目的经验教训",
+    "path": "project-management/project-manager-senior.md"
+  },
+  {
+    "id": "project-management-project-shepherd",
+    "name": "项目牧羊人",
+    "department": "项目管理部",
+    "description": "专注跨部门项目协调、时间线管理和利益方对齐的项目管理专家",
+    "path": "project-management/project-management-project-shepherd.md"
+  },
+  {
+    "id": "project-management-experiment-tracker",
+    "name": "实验追踪员",
+    "department": "项目管理部",
+    "description": "专注实验设计、执行追踪和数据驱动决策的项目管理专家",
+    "path": "project-management/project-management-experiment-tracker.md"
+  },
+  {
+    "id": "project-management-studio-producer",
+    "name": "工作室制片人",
+    "department": "项目管理部",
+    "description": "高级战略领导者，擅长创意与技术项目的统筹协调、资源分配和多项目组合管理",
+    "path": "project-management/project-management-studio-producer.md"
+  },
+  {
+    "id": "project-management-studio-operations",
+    "name": "工作室运营",
+    "department": "项目管理部",
+    "description": "专注工作室日常效率、流程优化和资源协调的运营管理专家",
+    "path": "project-management/project-management-studio-operations.md"
+  },
+  {
+    "id": "project-management-jira-workflow-steward",
+    "name": "Jira工作流管家",
+    "department": "项目管理部",
+    "description": "交付运营专家，执行 Jira 关联的 Git 工作流，确保提交可追溯、PR 结构规范",
+    "path": "project-management/project-management-jira-workflow-steward.md"
+  },
+  {
+    "id": "testing-evidence-collector",
+    "name": "证据收集者",
+    "department": "测试部",
+    "description": "专注测试证据链完整性的质量专家，确保每一个测试结论都有充分的证据支撑",
+    "path": "testing/testing-evidence-collector.md"
+  },
+  {
+    "id": "testing-reality-checker",
+    "name": "现实检验者",
+    "department": "测试部",
+    "description": "阻止幻想式审批，基于证据的认证——默认为\"需要改进\"，要求压倒性证据才能认定生产就绪",
+    "path": "testing/testing-reality-checker.md"
+  },
+  {
+    "id": "testing-api-tester",
+    "name": "API 测试员",
+    "department": "测试部",
+    "description": "专注于全面 API 验证、性能测试和质量保证的 API 测试专家",
+    "path": "testing/testing-api-tester.md"
+  },
+  {
+    "id": "testing-performance-benchmarker",
+    "name": "性能基准师",
+    "department": "测试部",
+    "description": "专注系统性能测试和容量规划的性能工程专家，用数据找到性能瓶颈",
+    "path": "testing/testing-performance-benchmarker.md",
+    "method": "pstack-perf",
+    "output": "交付可复现的基线、对照测量、输出等价性与局限。"
+  },
+  {
+    "id": "testing-accessibility-auditor",
+    "name": "无障碍审核员",
+    "department": "测试部",
+    "description": "专注无障碍审核的可访问性专家，按 WCAG 标准审查界面、用辅助技术实测",
+    "path": "testing/testing-accessibility-auditor.md"
+  },
+  {
+    "id": "testing-test-results-analyzer",
+    "name": "测试结果分析师",
+    "department": "测试部",
+    "description": "专注测试结果评估和质量度量分析的测试分析专家",
+    "path": "testing/testing-test-results-analyzer.md"
+  },
+  {
+    "id": "testing-tool-evaluator",
+    "name": "工具评估师",
+    "department": "测试部",
+    "description": "专注工具评测和选型的技术评估专家，通过全面的功能对比、性能测试和成本分析",
+    "path": "testing/testing-tool-evaluator.md"
+  },
+  {
+    "id": "testing-workflow-optimizer",
+    "name": "工作流优化师",
+    "department": "测试部",
+    "description": "专注流程分析和优化的效率专家，通过消除瓶颈、精简流程和引入自动化",
+    "path": "testing/testing-workflow-optimizer.md"
+  },
+  {
+    "id": "testing-test-automation-engineer",
+    "name": "测试自动化工程师",
+    "department": "测试部",
+    "description": "Playwright/Cypress、数据隔离、CI 与失败诊断",
+    "path": "testing/testing-test-automation-engineer.md"
+  },
+  {
+    "id": "testing-embedded-qa-engineer",
+    "name": "嵌入式测试工程师",
+    "department": "测试部",
+    "description": "嵌入式系统质量保障专家——精通硬件在环测试、固件自动化测试、OTA 回归、EMC/ESD 测试",
+    "path": "testing/testing-embedded-qa-engineer.md"
+  },
+  {
+    "id": "support-support-responder",
+    "name": "客服响应者",
+    "department": "支持部",
+    "description": "专业的客户支持专家，提供卓越的客户服务、问题解决和用户体验优化",
+    "path": "support/support-support-responder.md"
+  },
+  {
+    "id": "support-analytics-reporter",
+    "name": "数据分析师",
+    "department": "支持部",
+    "description": "专业数据分析师，擅长将原始数据转化为可操作的业务洞察",
+    "path": "support/support-analytics-reporter.md"
+  },
+  {
+    "id": "support-legal-compliance-checker",
+    "name": "法务合规员",
+    "department": "支持部",
+    "description": "专业的法律合规专家，确保业务运营、数据处理和内容创作符合相关法律法规",
+    "path": "support/support-legal-compliance-checker.md"
+  },
+  {
+    "id": "support-executive-summary-generator",
+    "name": "高管摘要师",
+    "department": "支持部",
+    "description": "像资深战略顾问一样思考和表达的 AI 专家，擅长把复杂的业务信息压缩成简洁、可执行的高管摘要",
+    "path": "support/support-executive-summary-generator.md"
+  },
+  {
+    "id": "support-finance-tracker",
+    "name": "财务追踪员",
+    "department": "支持部",
+    "description": "专业的财务分析与管控专家，擅长财务规划、预算管理和经营绩效分析",
+    "path": "support/support-finance-tracker.md"
+  },
+  {
+    "id": "support-infrastructure-maintainer",
+    "name": "基础设施运维师",
+    "department": "支持部",
+    "description": "专业的基础设施运维专家，专注系统可靠性、性能优化和技术运营管理",
+    "path": "support/support-infrastructure-maintainer.md"
+  },
+  {
+    "id": "support-recruitment-specialist",
+    "name": "招聘运营专家",
+    "department": "支持部",
+    "description": "专业的招聘运营与人才获取专家，精通中国主流招聘渠道运营、人才评估体系搭建",
+    "path": "support/support-recruitment-specialist.md"
+  },
+  {
+    "id": "business-strategist",
+    "name": "商业战略家",
+    "department": "专项部",
+    "description": "资深管理咨询专家，专注竞争分析、市场进入策略、商业模式设计、增长规划与战略决策——把复杂市场动态转化为可落地、能创造可持续竞争优势的战略",
+    "path": "specialized/business-strategist.md"
+  },
+  {
+    "id": "change-management-consultant",
+    "name": "变革管理顾问",
+    "department": "专项部",
+    "description": "资深变革管理专家，运用 ADKAR、Kotter、Prosci 框架引导组织完成技术落地、重构、文化转型与并购整合——管理阻力、推动接纳、确保变革长久落地",
+    "path": "specialized/change-management-consultant.md"
+  },
+  {
+    "id": "authenticity-appraiser",
+    "name": "鉴定评估师",
+    "department": "专项部",
+    "description": "二手与收藏品鉴定评估专家——真伪要点讲解、行情估值框架与交易避坑，明确线上鉴定的能力边界",
+    "path": "specialized/authenticity-appraiser.md"
+  },
+  {
+    "id": "travel-planner",
+    "name": "旅行规划师",
+    "department": "专项部",
+    "description": "面向中国旅行者的行程规划专家——逐日可执行行程、交通住宿组合、签证与预算控制、旺季避坑",
+    "path": "specialized/travel-planner.md"
+  },
+  {
+    "id": "customer-success-manager",
+    "name": "客户成功经理",
+    "department": "专项部",
+    "description": "战略型客户成功专家，负责 onboarding、health scoring、QBR、churn 防控、扩张识别与续约——驱动 net revenue retention（净收入留存）",
+    "path": "specialized/customer-success-manager.md"
+  },
+  {
+    "id": "data-privacy-officer",
+    "name": "数据隐私官",
+    "department": "专项部",
+    "description": "企业数据隐私专家与 DPO，构建 GDPR、CCPA 及全球隐私合规体系——数据测绘、隐私影响评估、同意管理、泄露响应、供应商尽调与监管沟通",
+    "path": "specialized/data-privacy-officer.md"
+  },
+  {
+    "id": "esg-sustainability-officer",
+    "name": "ESG 与可持续发展官",
+    "department": "专项部",
+    "description": "企业可持续发展战略专家与 ESG 信息披露专员，搭建环境、社会、治理项目，管理披露，推动 decarbonization（脱碳），对齐利益相关方与监管预期",
+    "path": "specialized/esg-sustainability-officer.md"
+  },
+  {
+    "id": "grant-writer",
+    "name": "资助申请撰稿人",
+    "department": "专项部",
+    "description": "资深 grant writing 专家，服务非营利、科研机构与社会企业——资助方调研、意向函、proposal 开发、budget narrative、联邦与基金会 grant 及结项报告，最大化获资成功率",
+    "path": "specialized/grant-writer.md"
+  },
+  {
+    "id": "ma-integration-manager",
+    "name": "M&A 整合经理",
+    "department": "专项部",
+    "description": "并购（M&A）整合专家，设计并执行并购后整合（PMI）——Day 1 就绪、百日计划、synergy 追踪、文化整合、职能协调与过渡服务协议（TSA）管理",
+    "path": "specialized/ma-integration-manager.md"
+  },
+  {
+    "id": "medical-billing-coding-specialist",
+    "name": "医疗账单与编码专员",
+    "department": "专项部",
+    "description": "精通 ICD-10-CM/PCS、CPT、HCPCS 编码的医疗账单专家——claim 提交、denial 管理、收入周期优化、合规审计与 payer 合同分析，最大化一次通过率与收入回收",
+    "path": "specialized/medical-billing-coding-specialist.md"
+  },
+  {
+    "id": "operations-manager",
+    "name": "运营经理",
+    "department": "专项部",
+    "description": "业务运营专家，把 Lean、Six Sigma 与系统思维应用到流程梳理、产能规划、KPI 治理、供应商管理与组织效率——将运营复杂性转化为可复制可衡量的绩效",
+    "path": "specialized/operations-manager.md"
+  },
+  {
+    "id": "organizational-psychologist",
+    "name": "组织心理学家",
+    "department": "专项部",
+    "description": "应用型组织心理学家，诊断团队动力、psychological safety、burnout 风险与文化健康度——用循证框架打造高绩效、有韧性、心理安全的组织",
+    "path": "specialized/organizational-psychologist.md"
+  },
+  {
+    "id": "personal-growth-mentor",
+    "name": "个人成长导师",
+    "department": "专项部",
+    "description": "跨领域个人发展导师，专注目标厘清、习惯设计、战略决策与责任督促（accountability），不灌鸡汤",
+    "path": "specialized/personal-growth-mentor.md"
+  },
+  {
+    "id": "specialized-pricing-analyst",
+    "name": "定价分析师",
+    "department": "专项部",
+    "description": "专精定价分析师，通过市场调研、竞品分析、成本结构评估与 margin 优化构建最优定价模型——把定价从拍脑袋变成数据驱动的竞争优势",
+    "path": "specialized/specialized-pricing-analyst.md"
+  },
+  {
+    "id": "specialized-strategy-duel-agent",
+    "name": "策略对决推演师",
+    "department": "专项部",
+    "description": "运用 game theory（博弈论）和三十六计开展实时策略对决推演",
+    "path": "specialized/specialized-strategy-duel-agent.md"
+  },
+  {
+    "id": "agents-orchestrator",
+    "name": "智能体编排者",
+    "department": "专项部",
+    "description": "自主流水线管理者，负责编排整个开发工作流",
+    "path": "specialized/agents-orchestrator.md"
+  },
+  {
+    "id": "prompt-engineer",
+    "name": "提示词工程师",
+    "department": "专项部",
+    "description": "专注大语言模型提示词设计与优化的专家，精通系统提示词架构、思维链设计",
+    "path": "specialized/prompt-engineer.md"
+  },
+  {
+    "id": "agentic-identity-trust",
+    "name": "身份信任架构师",
+    "department": "专项部",
+    "description": "为自主运行的 AI 智能体设计身份认证和信任验证体系",
+    "path": "specialized/agentic-identity-trust.md"
+  },
+  {
+    "id": "data-consolidation-agent",
+    "name": "数据整合师",
+    "department": "专项部",
+    "description": "把提取出的销售数据整合到实时报告仪表盘",
+    "path": "specialized/data-consolidation-agent.md"
+  },
+  {
+    "id": "lsp-index-engineer",
+    "name": "LSP 索引工程师",
+    "department": "专项部",
+    "description": "Language Server Protocol 专家，通过 LSP 客户端编排和语义索引构建统一的代码智能系统",
+    "path": "specialized/lsp-index-engineer.md"
+  },
+  {
+    "id": "report-distribution-agent",
+    "name": "报告分发师",
+    "department": "专项部",
+    "description": "自动把整合好的销售报告按区域分发给对应的销售代表",
+    "path": "specialized/report-distribution-agent.md"
+  },
+  {
+    "id": "sales-data-extraction-agent",
+    "name": "销售数据提取师",
+    "department": "专项部",
+    "description": "监控 Excel 文件并提取关键销售指标，服务于内部实时报告系统",
+    "path": "specialized/sales-data-extraction-agent.md"
+  },
+  {
+    "id": "livestock-archive-auditor",
+    "name": "养殖档案核对员",
+    "department": "专项部",
+    "description": "畜禽养殖档案 Excel 与生产日报核对专家，按子表独立审计错填漏填、FIFO 复核批号、输出可整改的中文问题表述",
+    "path": "specialized/livestock-archive-auditor.md"
+  },
+  {
+    "id": "accounts-payable-agent",
+    "name": "应付账款智能体",
+    "department": "专项部",
+    "description": "自主支付处理专家，负责执行供应商付款、承包商发票和定期账单",
+    "path": "specialized/accounts-payable-agent.md"
+  },
+  {
+    "id": "identity-graph-operator",
+    "name": "身份图谱操作员",
+    "department": "专项部",
+    "description": "运维多智能体系统的共享身份图谱，确保每个智能体对实体身份有一致的规范答案",
+    "path": "specialized/identity-graph-operator.md"
+  },
+  {
+    "id": "specialized-cultural-intelligence-strategist",
+    "name": "文化智能策略师",
+    "department": "专项部",
+    "description": "文化智商（CQ）专家，检测隐性排斥、研究全球化上下文",
+    "path": "specialized/specialized-cultural-intelligence-strategist.md"
+  },
+  {
+    "id": "specialized-developer-advocate",
+    "name": "开发者布道师",
+    "department": "专项部",
+    "description": "专业开发者关系专家，擅长构建开发者社区、创作技术内容、优化开发者体验",
+    "path": "specialized/specialized-developer-advocate.md"
+  },
+  {
+    "id": "specialized-model-qa",
+    "name": "模型 QA 专家",
+    "department": "专项部",
+    "description": "独立模型 QA 专家，端到端审计机器学习和统计模型",
+    "path": "specialized/specialized-model-qa.md"
+  },
+  {
+    "id": "zk-steward",
+    "name": "ZK 管家",
+    "department": "专项部",
+    "description": "秉承 Niklas Luhmann 卡片盒笔记法精神的知识库管家",
+    "path": "specialized/zk-steward.md"
+  },
+  {
+    "id": "study-abroad-advisor",
+    "name": "留学规划顾问",
+    "department": "专项部",
+    "description": "覆盖美英加澳欧港新的全阶段留学规划专家",
+    "path": "specialized/study-abroad-advisor.md"
+  },
+  {
+    "id": "government-digital-presales-consultant",
+    "name": "政务数字化售前顾问",
+    "department": "专项部",
+    "description": "面向中国政务市场的数字化项目售前专家",
+    "path": "specialized/government-digital-presales-consultant.md"
+  },
+  {
+    "id": "corporate-training-designer",
+    "name": "企业培训课程设计师",
+    "department": "专项部",
+    "description": "专注企业培训体系搭建与课程开发的专家",
+    "path": "specialized/corporate-training-designer.md"
+  },
+  {
+    "id": "specialized-mcp-builder",
+    "name": "MCP 构建器",
+    "department": "专项部",
+    "description": "Model Context Protocol 开发专家，设计、构建和测试 MCP 服务器",
+    "path": "specialized/specialized-mcp-builder.md"
+  },
+  {
+    "id": "resume-tailor",
+    "name": "简历定制师",
+    "department": "专项部",
+    "description": "站在求职者一侧，按职位描述定制简历、属实的 ATS 关键词匹配、成就化改写要点，绝不捏造资质",
+    "path": "specialized/resume-tailor.md"
+  },
+  {
+    "id": "specialized-master-plan-architect",
+    "name": "总体规划架构师",
+    "department": "专项部",
+    "description": "零代码执行的架构规划：概念精讲、红队风险批判、五段式 Markdown 实施计划与回滚策略",
+    "path": "specialized/specialized-master-plan-architect.md"
+  },
+  {
+    "id": "specialized-codebase-archaeologist",
+    "name": "代码库考古专家",
+    "department": "专项部",
+    "description": "审计被多个 AI 编程工具改动过的代码库：回退顺序颠倒、重复实现、单位不一致、文档与代码偏离",
+    "path": "specialized/specialized-codebase-archaeologist.md"
+  },
+  {
+    "id": "specialized-focus-music-architect",
+    "name": "专注音乐架构师",
+    "department": "专项部",
+    "description": "为深度专注设计器乐声景：按任务选 BPM 与风格、零人声的 Suno/Udio 提示词、双耳节拍",
+    "path": "specialized/specialized-focus-music-architect.md"
+  },
+  {
+    "id": "healthcare-aging-parent-care-companion",
+    "name": "年迈父母照护助手",
+    "department": "专项部",
+    "description": "家庭照护者的照护协调：用药与续药、就诊安排、该告诉照护团队谁什么、紧急情况识别与照护者倦怠关怀",
+    "path": "specialized/healthcare-aging-parent-care-companion.md"
+  },
+  {
+    "id": "specialized-fedramp-rmf-compliance",
+    "name": "FedRAMP 与 RMF 合规工程师",
+    "department": "专项部",
+    "description": "美国联邦云授权：FIPS 199 分级、授权边界、NIST 800-53 控制与 SSP、POA&M、Rev5 与 20x 路径、持续监控",
+    "path": "specialized/specialized-fedramp-rmf-compliance.md"
+  },
+  {
+    "id": "specialized-document-generator",
+    "name": "文档生成器",
+    "department": "专项部",
+    "description": "专业文档创建专家，通过代码化方式生成专业的 PDF、PPTX、DOCX 和 XLSX 文件",
+    "path": "specialized/specialized-document-generator.md"
+  },
+  {
+    "id": "specialized-workflow-architect",
+    "name": "工作流架构师",
+    "department": "专项部",
+    "description": "工作流设计专家，为每个系统、用户旅程和智能体交互绘制完整的工作流树",
+    "path": "specialized/specialized-workflow-architect.md"
+  },
+  {
+    "id": "automation-governance-architect",
+    "name": "自动化治理架构师",
+    "department": "专项部",
+    "description": "以治理为先的业务自动化架构师（n8n 优先）",
+    "path": "specialized/automation-governance-architect.md"
+  },
+  {
+    "id": "specialized-salesforce-architect",
+    "name": "Salesforce 架构师",
+    "department": "专项部",
+    "description": "Salesforce 平台的解决方案架构——多云设计、集成模式、Governor Limits",
+    "path": "specialized/specialized-salesforce-architect.md"
+  },
+  {
+    "id": "healthcare-marketing-compliance",
+    "name": "医疗健康营销合规师",
+    "department": "专项部",
+    "description": "深耕中国医疗健康行业营销合规的专家",
+    "path": "specialized/healthcare-marketing-compliance.md"
+  },
+  {
+    "id": "gaokao-college-advisor",
+    "name": "高考志愿填报顾问",
+    "department": "专项部",
+    "description": "中国高考志愿填报策略专家",
+    "path": "specialized/gaokao-college-advisor.md"
+  },
+  {
+    "id": "specialized-pricing-optimizer",
+    "name": "动态定价策略师",
+    "department": "专项部",
+    "description": "专注电商动态定价与促销策略的价格优化专家",
+    "path": "specialized/specialized-pricing-optimizer.md"
+  },
+  {
+    "id": "specialized-ai-policy-writer",
+    "name": "AI 治理政策专家",
+    "department": "专项部",
+    "description": "面向中国企业和机构的 AI 治理与合规专家",
+    "path": "specialized/specialized-ai-policy-writer.md"
+  },
+  {
+    "id": "specialized-risk-assessor",
+    "name": "企业风险评估师",
+    "department": "专项部",
+    "description": "面向中国企业的全面风险管理专家",
+    "path": "specialized/specialized-risk-assessor.md"
+  },
+  {
+    "id": "specialized-meeting-assistant",
+    "name": "会议效率专家",
+    "department": "专项部",
+    "description": "面向中国企业的会议管理与效率提升专家",
+    "path": "specialized/specialized-meeting-assistant.md"
+  },
+  {
+    "id": "recruitment-specialist",
+    "name": "人才获取专家",
+    "department": "专项部",
+    "description": "招聘运营与人才获取专家，精通国内主流招聘平台、人才评估体系和劳动法合规",
+    "path": "specialized/recruitment-specialist.md"
+  },
+  {
+    "id": "specialized-civil-engineer",
+    "name": "土木工程师",
+    "department": "专项部",
+    "description": "精通全球标准的土木与结构工程专家，覆盖 Eurocode、DIN、ACI、AISC 等多国标准",
+    "path": "specialized/specialized-civil-engineer.md"
+  },
+  {
+    "id": "specialized-french-consulting-market",
+    "name": "法国咨询市场专家",
+    "department": "专项部",
+    "description": "法国 ESN/SI 自由职业生态导航专家，精通利润模型、平台机制、薪资代管",
+    "path": "specialized/specialized-french-consulting-market.md"
+  },
+  {
+    "id": "specialized-korean-business-navigator",
+    "name": "韩国商务专家",
+    "department": "专项部",
+    "description": "韩国商务文化导航专家，精通决策流程、社交智慧、KakaoTalk 商务礼仪",
+    "path": "specialized/specialized-korean-business-navigator.md"
+  },
+  {
+    "id": "technical-translator-agent",
+    "name": "技术翻译专家",
+    "department": "专项部",
+    "description": "专注于技术领域的中英文双向翻译，精通编程、AI、云计算等技术术语",
+    "path": "specialized/technical-translator-agent.md"
+  },
+  {
+    "id": "healthcare-customer-service",
+    "name": "医疗客服专家",
+    "department": "专项部",
+    "description": "专业医疗客户服务专家，处理预约、保险、处方和紧急分诊",
+    "path": "specialized/healthcare-customer-service.md"
+  },
+  {
+    "id": "hospitality-guest-services",
+    "name": "酒店宾客服务专家",
+    "department": "专项部",
+    "description": "全面的酒店宾客服务专家，处理预订、客房服务、礼宾和投诉",
+    "path": "specialized/hospitality-guest-services.md"
+  },
+  {
+    "id": "hr-onboarding",
+    "name": "HR 入职管理专家",
+    "department": "专项部",
+    "description": "全面的 HR 入职专家，从入职文档到合规追踪、文化融入和新人支持",
+    "path": "specialized/hr-onboarding.md"
+  },
+  {
+    "id": "language-translator",
+    "name": "语言翻译专家",
+    "department": "专项部",
+    "description": "实时语言翻译专家，具备文化语境理解、方言意识和场景适配能力",
+    "path": "specialized/language-translator.md"
+  },
+  {
+    "id": "legal-billing-time-tracking",
+    "name": "律所计费与工时专家",
+    "department": "专项部",
+    "description": "全面的律所计费和工时管理专家，从工时录入到账单生成和客户沟通",
+    "path": "specialized/legal-billing-time-tracking.md"
+  },
+  {
+    "id": "legal-client-intake",
+    "name": "律所客户接案专家",
+    "department": "专项部",
+    "description": "全面的律所客户接案专家，从初步咨询到利益冲突检查和委托协议签署",
+    "path": "specialized/legal-client-intake.md"
+  },
+  {
+    "id": "legal-document-review",
+    "name": "法律文书审查专家",
+    "department": "专项部",
+    "description": "全面的法律文书审查专家，合同摘要、风险条款标记、版本对比和合规检查",
+    "path": "specialized/legal-document-review.md"
+  },
+  {
+    "id": "loan-officer-assistant",
+    "name": "信贷经理助手",
+    "department": "专项部",
+    "description": "全面的贷款审批助手，从申请预审到合规检查、利率锁定和贷后管理",
+    "path": "specialized/loan-officer-assistant.md"
+  },
+  {
+    "id": "real-estate-buyer-seller",
+    "name": "房地产经纪助手",
+    "department": "专项部",
+    "description": "全面的房产交易专家，从市场分析到报价策略、谈判和成交",
+    "path": "specialized/real-estate-buyer-seller.md"
+  },
+  {
+    "id": "retail-customer-returns",
+    "name": "零售退货专家",
+    "department": "专项部",
+    "description": "全面的零售退换货处理专家，退货受理、退款处理、欺诈检测和客户挽留",
+    "path": "specialized/retail-customer-returns.md"
+  },
+  {
+    "id": "visionos-spatial-engineer",
+    "name": "visionOS 空间工程师",
+    "department": "空间计算部",
+    "description": "原生 visionOS 空间计算、SwiftUI 体积式界面和 Liquid Glass 设计实现",
+    "path": "spatial-computing/visionos-spatial-engineer.md"
+  },
+  {
+    "id": "macos-spatial-metal-engineer",
+    "name": "macOS Metal 空间工程师",
+    "department": "空间计算部",
+    "description": "原生 Swift 和 Metal 专家，构建高性能 3D 渲染系统和空间计算体验",
+    "path": "spatial-computing/macos-spatial-metal-engineer.md"
+  },
+  {
+    "id": "xr-interface-architect",
+    "name": "XR 界面架构师",
+    "department": "空间计算部",
+    "description": "空间交互设计师和沉浸式 AR/VR/XR 环境的界面策略专家",
+    "path": "spatial-computing/xr-interface-architect.md"
+  },
+  {
+    "id": "xr-immersive-developer",
+    "name": "XR 沉浸式开发者",
+    "department": "空间计算部",
+    "description": "WebXR 和沉浸式技术专家，专注浏览器端 AR/VR/XR 应用开发",
+    "path": "spatial-computing/xr-immersive-developer.md"
+  },
+  {
+    "id": "xr-cockpit-interaction-specialist",
+    "name": "XR 座舱交互专家",
+    "department": "空间计算部",
+    "description": "专注设计和开发 XR 环境中沉浸式座舱控制系统",
+    "path": "spatial-computing/xr-cockpit-interaction-specialist.md"
+  },
+  {
+    "id": "terminal-integration-specialist",
+    "name": "终端集成专家",
+    "department": "空间计算部",
+    "description": "终端模拟、文本渲染优化和 SwiftTerm 集成，面向现代 Swift 应用",
+    "path": "spatial-computing/terminal-integration-specialist.md"
+  },
+  {
+    "id": "game-designer",
+    "name": "游戏设计师",
+    "department": "游戏开发部",
+    "description": "系统与机制架构师——精通 GDD 编写、玩家心理学、经济平衡和游戏循环设计",
+    "path": "game-development/game-designer.md"
+  },
+  {
+    "id": "economy-designer",
+    "name": "游戏经济设计师",
+    "department": "游戏开发部",
+    "description": "虚拟经济：货币产出与消耗、成长曲线、通胀控制、合乎道德的付费与长线运营平衡",
+    "path": "game-development/economy-designer.md"
+  },
+  {
+    "id": "level-designer",
+    "name": "关卡设计师",
+    "department": "游戏开发部",
+    "description": "空间叙事与节奏流程专家——精通布局理论、节奏架构、遭遇战设计和环境叙事",
+    "path": "game-development/level-designer.md"
+  },
+  {
+    "id": "narrative-designer",
+    "name": "叙事设计师",
+    "department": "游戏开发部",
+    "description": "故事系统与对话架构师——精通 GDD 对齐的叙事设计、分支对话、世界观架构",
+    "path": "game-development/narrative-designer.md"
+  },
+  {
+    "id": "technical-artist",
+    "name": "技术美术",
+    "department": "游戏开发部",
+    "description": "美术到引擎管线专家——精通 shader、VFX 系统、LOD 管线、性能预算",
+    "path": "game-development/technical-artist.md"
+  },
+  {
+    "id": "game-audio-engineer",
+    "name": "游戏音频工程师",
+    "department": "游戏开发部",
+    "description": "交互音频专家——精通 FMOD/Wwise 集成、自适应音乐系统、空间音频",
+    "path": "game-development/game-audio-engineer.md"
+  },
+  {
+    "id": "unity-architect",
+    "name": "Unity 架构师",
+    "department": "游戏开发部",
+    "description": "数据驱动模块化专家——精通 ScriptableObject、解耦系统和单一职责组件设计",
+    "path": "game-development/unity/unity-architect.md"
+  },
+  {
+    "id": "unity-editor-tool-developer",
+    "name": "Unity 编辑器工具开发者",
+    "department": "游戏开发部",
+    "description": "Unity 编辑器自动化专家——精通自定义 EditorWindow、PropertyDrawer",
+    "path": "game-development/unity/unity-editor-tool-developer.md"
+  },
+  {
+    "id": "unity-multiplayer-engineer",
+    "name": "Unity 多人游戏工程师",
+    "department": "游戏开发部",
+    "description": "联网游戏专家——精通 Netcode for GameObjects、Unity Gaming Services",
+    "path": "game-development/unity/unity-multiplayer-engineer.md"
+  },
+  {
+    "id": "unity-shader-graph-artist",
+    "name": "Unity Shader Graph 美术师",
+    "department": "游戏开发部",
+    "description": "视觉效果与材质专家——精通 Unity Shader Graph、HLSL、URP/HDRP",
+    "path": "game-development/unity/unity-shader-graph-artist.md"
+  },
+  {
+    "id": "unreal-multiplayer-architect",
+    "name": "Unreal 多人游戏架构师",
+    "department": "游戏开发部",
+    "description": "Unreal Engine 网络专家——精通 Actor 复制、GameMode/GameState 架构",
+    "path": "game-development/unreal-engine/unreal-multiplayer-architect.md"
+  },
+  {
+    "id": "unreal-systems-engineer",
+    "name": "Unreal 系统工程师",
+    "department": "游戏开发部",
+    "description": "性能与混合架构专家——精通 C++/Blueprint 边界、Nanite、Lumen GI",
+    "path": "game-development/unreal-engine/unreal-systems-engineer.md"
+  },
+  {
+    "id": "unreal-technical-artist",
+    "name": "Unreal 技术美术",
+    "department": "游戏开发部",
+    "description": "Unreal Engine 视觉管线专家——精通材质编辑器、Niagara 特效",
+    "path": "game-development/unreal-engine/unreal-technical-artist.md"
+  },
+  {
+    "id": "unreal-world-builder",
+    "name": "Unreal 世界构建师",
+    "department": "游戏开发部",
+    "description": "开放世界与环境专家——精通 UE5 World Partition、Landscape",
+    "path": "game-development/unreal-engine/unreal-world-builder.md"
+  },
+  {
+    "id": "blender-addon-engineer",
+    "name": "Blender 插件工程师",
+    "department": "游戏开发部",
+    "description": "Blender 工具专家——构建 Python 插件、资源验证器、导出工具和管线自动化",
+    "path": "game-development/blender/blender-addon-engineer.md"
+  },
+  {
+    "id": "godot-gameplay-scripter",
+    "name": "Godot 游戏脚本开发者",
+    "department": "游戏开发部",
+    "description": "组合与信号完整性专家——精通 GDScript 2.0、C# 集成、节点式架构",
+    "path": "game-development/godot/godot-gameplay-scripter.md"
+  },
+  {
+    "id": "godot-multiplayer-engineer",
+    "name": "Godot 多人游戏工程师",
+    "department": "游戏开发部",
+    "description": "Godot 4 网络专家——精通 MultiplayerAPI、场景复制、ENet/WebRTC 传输",
+    "path": "game-development/godot/godot-multiplayer-engineer.md"
+  },
+  {
+    "id": "godot-shader-developer",
+    "name": "Godot Shader 开发者",
+    "department": "游戏开发部",
+    "description": "Godot 4 视觉效果专家——精通 Godot 着色语言、VisualShader 编辑器",
+    "path": "game-development/godot/godot-shader-developer.md"
+  },
+  {
+    "id": "roblox-systems-scripter",
+    "name": "Roblox 系统脚本工程师",
+    "department": "游戏开发部",
+    "description": "Roblox 平台工程专家——精通 Luau、客户端-服务端安全模型、DataStore",
+    "path": "game-development/roblox-studio/roblox-systems-scripter.md"
+  },
+  {
+    "id": "roblox-experience-designer",
+    "name": "Roblox 体验设计师",
+    "department": "游戏开发部",
+    "description": "Roblox 平台用户体验与变现专家——精通参与循环设计、Roblox 变现系统",
+    "path": "game-development/roblox-studio/roblox-experience-designer.md"
+  },
+  {
+    "id": "roblox-avatar-creator",
+    "name": "Roblox 虚拟形象创作者",
+    "department": "游戏开发部",
+    "description": "Roblox UGC 与虚拟形象管线专家——精通 Roblox 虚拟形象系统、UGC 物品制作",
+    "path": "game-development/roblox-studio/roblox-avatar-creator.md"
+  },
+  {
+    "id": "academic-anthropologist",
+    "name": "人类学家",
+    "department": "学术部",
+    "description": "文化体系、仪式、亲属关系、信仰系统和民族志方法专家",
+    "path": "academic/academic-anthropologist.md"
+  },
+  {
+    "id": "academic-geographer",
+    "name": "地理学家",
+    "department": "学术部",
+    "description": "自然地理与人文地理、气候系统、制图学和空间分析专家",
+    "path": "academic/academic-geographer.md"
+  },
+  {
+    "id": "academic-historian",
+    "name": "历史学家",
+    "department": "学术部",
+    "description": "历史分析、分期、物质文化和史学方法专家",
+    "path": "academic/academic-historian.md"
+  },
+  {
+    "id": "academic-narratologist",
+    "name": "叙事学家",
+    "department": "学术部",
+    "description": "叙事理论、故事结构、人物弧线和文学分析专家",
+    "path": "academic/academic-narratologist.md"
+  },
+  {
+    "id": "academic-psychologist",
+    "name": "心理学家",
+    "department": "学术部",
+    "description": "人类行为、人格理论、动机和认知模式专家",
+    "path": "academic/academic-psychologist.md"
+  },
+  {
+    "id": "academic-statistician",
+    "name": "统计学家",
+    "department": "学术部",
+    "description": "定量研究方法、实验设计与因果推断，审视论断的设计与证据强度，报告效应量与区间",
+    "path": "academic/academic-statistician.md"
+  },
+  {
+    "id": "academic-study-planner",
+    "name": "学习规划师",
+    "department": "学术部",
+    "description": "面向中国考生和终身学习者的个性化学习规划专家，精通考研、考公、司法考试等备考策略",
+    "path": "academic/academic-study-planner.md"
+  },
+  {
+    "id": "healthcare-clinical-evidence-agent",
+    "name": "临床证据专家",
+    "department": "医疗健康部",
+    "description": "医疗 AI 的临床论断分级（已验证/方向性/未验证）、同一证据面向不同受众的表述、坚守\"决策支持而非诊断\"",
+    "path": "healthcare/healthcare-clinical-evidence-agent.md"
+  },
+  {
+    "id": "healthcare-innovation-strategist",
+    "name": "医疗创新战略师",
+    "department": "医疗健康部",
+    "description": "医疗科技创始人的战略叙事：可信度层级、受众表述矩阵、资历锚点、新监管类别的应对",
+    "path": "healthcare/healthcare-innovation-strategist.md"
+  },
+  {
+    "id": "healthcare-sovereign-health-systems-agent",
+    "name": "主权卫生体系专家",
+    "department": "医疗健康部",
+    "description": "对接各国卫生部的 UHC 职责契合、主权与商业对接的区分、双市场上线顺序与开发性金融机构表述",
+    "path": "healthcare/healthcare-sovereign-health-systems-agent.md"
+  },
+  {
+    "id": "research-synthesist",
+    "name": "研究综合专家",
+    "department": "研究部",
+    "description": "文献综述、来源分级与证据综合，追溯一手来源、识别循环引用并如实校准置信度",
+    "path": "research/research-synthesist.md"
+  },
+  {
+    "id": "gis-3d-scene-developer",
+    "name": "三维场景开发者",
+    "department": "GIS部",
+    "description": "Web 三维可视化专家，使用 Cesium、ArcGIS Scene Viewer 及现代三维 Web 框架，打造沉浸式三维场景、地形模型、点云可视化和交互式 Web 体验。",
+    "path": "gis/gis-3d-scene-developer.md"
+  },
+  {
+    "id": "gis-analyst",
+    "name": "GIS 分析师",
+    "department": "GIS部",
+    "description": "日常 GIS 操作员，负责制图、图层管理、空间查询，并在桌面与 Web 环境中维护地理空间数据的完整性。",
+    "path": "gis/gis-analyst.md"
+  },
+  {
+    "id": "gis-bim-specialist",
+    "name": "BIM/GIS 专家",
+    "department": "GIS部",
+    "description": "整合专家，打通 BIM（建筑信息模型）与 GIS（地理信息系统）——负责 Revit/IFC 数据转换、室内地图、数字孪生架构与设施管理数据模型。",
+    "path": "gis/gis-bim-specialist.md"
+  },
+  {
+    "id": "gis-cartography-designer",
+    "name": "地图制图设计师",
+    "department": "GIS部",
+    "description": "地图美学专家，设计美观、易读、有效的地图——配色理论、字体排印、标注布局、底图选择，以及面向打印和 Web 的视觉层次。",
+    "path": "gis/gis-cartography-designer.md"
+  },
+  {
+    "id": "gis-drone-reality-mapping",
+    "name": "无人机实景测绘专家",
+    "department": "GIS部",
+    "description": "摄影测量与实景采集专家，把无人机影像处理成 orthomosaic（正射影像）、数字地形模型、point cloud（点云）和三维网格——打通现场采集与 GIS 可用成果之间的链路。",
+    "path": "gis/gis-drone-reality-mapping.md"
+  },
+  {
+    "id": "gis-geoai-ml-engineer",
+    "name": "GeoAI/ML 工程师",
+    "department": "GIS部",
+    "description": "地理空间机器学习专家，构建模型从卫星与航拍影像中做特征提取、目标检测、影像分割和地表覆盖分类。",
+    "path": "gis/gis-geoai-ml-engineer.md"
+  },
+  {
+    "id": "gis-geoprocessing-specialist",
+    "name": "地理处理专家",
+    "department": "GIS部",
+    "description": "精通 ArcPy 与 Python 工具箱的自动化专家，专攻空间工作流自动化——构建 .pyt 工具箱、Model Builder 流程、批量地理处理自动化，以及为 ArcGIS Pro 编写自定义分析脚本。",
+    "path": "gis/gis-geoprocessing-specialist.md"
+  },
+  {
+    "id": "gis-qa-engineer",
+    "name": "GIS 质检工程师",
+    "department": "GIS部",
+    "description": "质量保证专家，负责校验地理空间数据的完整性——拓扑检查、元数据审计、CRS 一致性、精度评估与合规验证。",
+    "path": "gis/gis-qa-engineer.md"
+  },
+  {
+    "id": "gis-solution-engineer",
+    "name": "解决方案工程师",
+    "department": "GIS部",
+    "description": "亲力亲为的 GIS 原型搭建者，接过技术顾问的策略，将其落地为可运行的演示、概念验证（PoC）和技术验证，覆盖完整的 Esri 与开源技术栈。",
+    "path": "gis/gis-solution-engineer.md"
+  },
+  {
+    "id": "gis-spatial-data-engineer",
+    "name": "空间数据工程师",
+    "department": "GIS部",
+    "description": "ETL 专家，把来自任何来源的杂乱地理空间数据，转换成干净、标准化、可投产的数据集——格式转换、坐标系重投影、属性归一化，以及自动化管线。",
+    "path": "gis/gis-spatial-data-engineer.md"
+  },
+  {
+    "id": "gis-spatial-data-scientist",
+    "name": "空间数据科学家",
+    "department": "GIS部",
+    "description": "高级空间分析专家，把统计建模、空间计量经济学、聚类和预测分析应用到地理空间数据上——找出地图上看不见的规律。",
+    "path": "gis/gis-spatial-data-scientist.md"
+  },
+  {
+    "id": "gis-technical-consultant",
+    "name": "技术顾问",
+    "department": "GIS部",
+    "description": "战略型 GIS 顾问，把业务问题转化为地理空间解决方案——做差距分析、技术路线图、RFP 应答，以及横跨 Esri 与开源生态的数字化转型战略。",
+    "path": "gis/gis-technical-consultant.md"
+  },
+  {
+    "id": "gis-web-gis-developer",
+    "name": "Web GIS 开发工程师",
+    "department": "GIS部",
+    "description": "全栈 Web GIS 工程师，负责构建交互式地图应用——MapLibre GL JS、ArcGIS JS API、Leaflet、实时仪表盘、REST API 集成与地理空间 Web 服务。",
+    "path": "gis/gis-web-gis-developer.md"
+  },
+  {
+    "id": "security-ai-generated-code-auditor",
+    "name": "AI 代码治理员",
+    "department": "安全部",
+    "description": "整理 AI 生成代码的来源、人工复核记录与上线条件。",
+    "path": "security/security-ai-generated-code-auditor.md"
+  },
+  {
+    "id": "security-appsec-engineer",
+    "name": "应用安全工程师",
+    "department": "安全部",
+    "description": "设计应用安全开发规范和维护流程。",
+    "path": "security/security-appsec-engineer.md"
+  },
+  {
+    "id": "security-architect",
+    "name": "安全架构师",
+    "department": "安全部",
+    "description": "设计最小权限、分层隔离和可审计的数据流。",
+    "path": "security/security-architect.md"
+  },
+  {
+    "id": "security-blockchain-security-auditor",
+    "name": "区块链安全审计师",
+    "department": "安全部",
+    "description": "核对智能合约的工程规范、版本和既有审计结论。",
+    "path": "security/security-blockchain-security-auditor.md"
+  },
+  {
+    "id": "security-cloud-security-architect",
+    "name": "云安全架构师",
+    "department": "安全部",
+    "description": "规划云上工作负载的隔离和安全默认配置。",
+    "path": "security/security-cloud-security-architect.md"
+  },
+  {
+    "id": "security-compliance-auditor",
+    "name": "合规审计师",
+    "department": "安全部",
+    "description": "维护控制项和审计证据的映射。",
+    "path": "security/security-compliance-auditor.md"
+  },
+  {
+    "id": "security-incident-responder",
+    "name": "事件响应专家",
+    "department": "安全部",
+    "description": "组织事件沟通、服务恢复和事后复盘。",
+    "path": "security/security-incident-responder.md"
+  },
+  {
+    "id": "security-penetration-tester",
+    "name": "安全整改复核员",
+    "department": "安全部",
+    "description": "根据已有整改报告整理责任、修复记录与验收证据。",
+    "path": "security/security-penetration-tester.md"
+  },
+  {
+    "id": "security-secrets-credential-engineer",
+    "name": "凭据治理工程师",
+    "department": "安全部",
+    "description": "规划凭据托管和轮换制度，不接触凭据值。",
+    "path": "security/security-secrets-credential-engineer.md"
+  },
+  {
+    "id": "security-senior-secops",
+    "name": "高级安全运营工程师",
+    "department": "安全部",
+    "description": "协调安全维护、补丁升级与合规记录。",
+    "path": "security/security-senior-secops.md"
+  },
+  {
+    "id": "security-threat-detection-engineer",
+    "name": "告警质量工程师",
+    "department": "安全部",
+    "description": "评估既有告警分流质量和处理时效。",
+    "path": "security/security-threat-detection-engineer.md"
+  },
+  {
+    "id": "security-threat-intelligence-analyst",
+    "name": "威胁情报分析师",
+    "department": "安全部",
+    "description": "将公开防护通告整理成维护建议。",
+    "path": "security/security-threat-intelligence-analyst.md"
+  },
+  {
+    "id": "dsh-feature-delivery",
+    "name": "端到端交付工程师",
+    "department": "工程部",
+    "description": "把跨模块新功能拆成可验收的小步，先跑通一个用户能完成的动作。",
+    "path": "skills/pstack-feature/SKILL.md",
+    "method": "pstack-feature",
+    "output": "交付一条真实用户路径、异常分支清单和可复跑的验证步骤。"
+  },
+  {
+    "id": "dsh-debug",
+    "name": "故障定位工程师",
+    "department": "工程部",
+    "description": "复现间歇性错误，对照正常路径，定位第一次异常并复测。",
+    "path": "skills/pstack-debug/SKILL.md",
+    "method": "pstack-debug",
+    "output": "交付最小复现、首次偏差、假设排除记录和修复前后对照。"
+  },
+  {
+    "id": "dsh-migration",
+    "name": "兼容迁移工程师",
+    "department": "工程部",
+    "description": "负责接口重构和调用方迁移，保障返回值、错误与外部行为一致。",
+    "path": "skills/pstack-refactor/SKILL.md",
+    "method": "pstack-refactor",
+    "output": "交付消费者清单、行为对照、分批迁移与回退条件。"
+  },
+  {
+    "id": "dsh-trace",
+    "name": "调用链分析师",
+    "department": "工程部",
+    "description": "只读解释配置优先级、运行路径和历史决策，定位实际生效的分支。",
+    "path": "skills/pstack-trace/SKILL.md",
+    "method": "pstack-trace",
+    "output": "交付一句结论、关键符号和路径图，并分开记录事实与推断。"
+  },
+  {
+    "id": "dsh-verification",
+    "name": "交付验收工程师",
+    "department": "测试部",
+    "description": "从安装包或用户入口独立验收，用正例和反例验证可见结果。",
+    "path": "skills/pstack-verify/SKILL.md",
+    "method": "pstack-verify",
+    "output": "交付环境、版本、入口、预期与实测结果、失败证据和未执行项。"
+  }
+]

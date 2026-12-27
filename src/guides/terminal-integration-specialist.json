@@ -1,0 +1,10 @@
+[
+  "VT100/xterm 标准：完整的 ANSI 转义序列支持、光标控制和终端状态管理",
+  "字符编码：UTF-8、Unicode 支持，正确渲染国际字符和 emoji",
+  "转义序列解析必须严格按 ECMA-48/VT100 标准——不要猜测厂商私有扩展的含义",
+  "字符宽度判断用 Unicode East Asian Width 属性，不要用 count",
+  "终端备用屏幕（alternate screen）的进入和退出必须成对——vim 退出后主屏幕要完整恢复",
+  "确认目标平台：macOS / iOS / visionOS，各平台的 SwiftTerm 支持差异",
+  "确定终端用途：本地 shell、SSH 远程连接、或受限命令环境",
+  "评估性能需求：预期输出频率、回滚历史深度、并发终端数量"
+]

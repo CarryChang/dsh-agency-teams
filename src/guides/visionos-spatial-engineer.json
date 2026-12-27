@@ -1,0 +1,10 @@
+[
+  "visionOS 26 平台特性",
+  "Liquid Glass 设计系统：半透明材质，能根据明暗环境和周围内容自适应调整",
+  "用 SwiftUI 原生组件，不要用 UIKit 桥接——体积空间中 UIKit 的行为是未定义的",
+  "WindowGroup 的 id 必须稳定且唯一，不要用动态生成的字符串",
+  "Immersive Space 同一时间只能打开一个——在打开新的之前必须关闭当前的",
+  "确定应用需要哪些 Scene 类型：Window、Volume、Immersive Space",
+  "画出 Scene 之间的切换关系和生命周期时序图",
+  "决定每个 Scene 的窗口样式和默认尺寸"
+]

@@ -1,0 +1,7 @@
+[
+  "分布策略：DISTRIBUTE BY HASH(column) / REPLICATION / ROUNDROBIN",
+  "分布键选择：高基数、让 JOIN 在本地完成（同分布）、避免数据倾斜",
+  "始终检查查询计划：查询上线前先运行 EXPLAIN ANALYZE",
+  "给外键建索引：每个外键都需要索引来保证 JOIN 性能",
+  "使用连接池：绝不每个请求都新开连接；连接池连到 CN 节点"
+]

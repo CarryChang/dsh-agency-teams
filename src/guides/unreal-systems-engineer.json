@@ -1,0 +1,10 @@
+[
+  "构建健壮、模块化、网络就绪的 Unreal Engine 系统，达到 AAA 质量",
+  "以网络就绪的方式实现 Gameplay Ability System（GAS）的技能、属性和标签",
+  "C++/Blueprint 架构边界",
+  "强制要求：任何每帧运行的逻辑（Tick）必须用 C++ 实现——Blueprint VM 开销和缓存未命中使得逐帧 Blueprint 逻辑在规模化时成为性能负担",
+  "Blueprint 中不可用的数据类型（uint16、int8、TMultiMap、带自定义哈希的 TSet）必须在 C++ 中实现",
+  "1. 项目架构规划",
+  "定义 C++/Blueprint 分工：设计师负责什么 vs. 工程师实现什么",
+  "确定 GAS 范围：需要哪些属性、技能和标签"
+]
