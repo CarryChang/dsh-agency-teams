@@ -4,17 +4,17 @@ import { roles,byId,teams,departments,search,plan,recommend,preferences,validRos
 import { query } from '../src/tool.js'
 
 test('the source inventory is complete with distinct, usable role cards',()=>{
-  assert.equal(roles.length,333)
-  assert.equal(byId.size,333)
-  assert.equal(departments.length,22)
+  assert.equal(roles.length,357)
+  assert.equal(byId.size,357)
+  assert.equal(departments.length,23)
   for(const role of roles) {
-    assert.ok((role.path.endsWith('/'+role.id+'.md') || role.path==='skills/'+role.method+'/SKILL.md') && query({action:'role',id:role.id}).guide.length>=2,role.id)
+    assert.ok((role.path==='guides/'+role.id+'.json' || role.path.endsWith('/'+role.id+'.md') || role.path==='skills/'+role.method+'/SKILL.md') && query({action:'role',id:role.id}).guide.length>=2,role.id)
     assert.equal(query({action:'role',id:role.id}).name,role.name)
     assert.equal(search(role.id)[0].id,role.id)
   }
 })
 test('every recipe produces a reviewable plan with scoped assignments',()=>{
-  assert.equal(new Set(teams.map(t=>t.id)).size,13)
+  assert.equal(new Set(teams.map(t=>t.id)).size,31)
   for(const team of teams) {
     assert.ok(validRoster(team.ids))
     const result=query({action:'plan',team:team.id,task:team.goal,mode:'full',parallel:true})
@@ -27,7 +27,7 @@ test('search supports Chinese terms, aliases, exact departments and pagination',
   assert.equal(search('ＰＭ')[0].id,'product-manager')
   assert.equal(search('前端 React','工程部')[0].id,'engineering-frontend-developer')
   assert.equal(search('前端','法务部').length,0)
-  assert.equal(query({action:'search',page:28}).results.length,9)
+  assert.equal(query({action:'search',page:30}).results.length,9)
   assert.equal(query({action:'search',query:'nevermatchesanything'}).total,0)
   assert.throws(()=>query({action:'search',page:0}))
   assert.throws(()=>query({action:'search',department:'未知'}))

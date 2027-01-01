@@ -1,55 +1,79 @@
-# DSH Agency Teams
+# DSH Agency Teams · 专家团队
 
-[简体中文](README.zh-CN.md) · [Download v1.0.0](https://github.com/CarryChang/dsh-agency-teams/releases/download/v1.0.0/dsh-agency-teams-1.0.0.tgz) · [Release and checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v1.0.0) · [Role mapping](docs/roles.md)
+**[中文指南](README.zh-CN.md) · [Try the interactive demo](https://carrychang.github.io/dsh-agency-teams/) · [Install package](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz) · [Offline demo](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams.html) · [Release & checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v2.0.0)**
 
-Explore **333 Chinese specialist profiles across 22 departments**, build a custom roster or start with one of 13 team recipes. The DSH Web panel includes illustrated role cards, task-based recommendations, favorites, reusable teams and a preview of work in dependency order.
+Turn a request in DeepSeek Harness into a team, a sequence of tasks and a record of what passed review. The plugin works from chat. Open **专家团队** beside the composer when you want to change the plan, watch a handoff or build your own specialists.
 
-![The expert gallery recommends three specialists to investigate duplicate deductions after an order retry.](.github/screenshots/expert-gallery.png)
+在 DSH 对话里说出目标，按需组队、并行协作、逐阶段验收，把好用的分工保存为下次可复用的流程。当前界面和内置角色说明以中文为主。
 
-Try the [offline gallery](https://github.com/CarryChang/dsh-agency-teams/releases/download/v1.0.0/dsh-agency-teams.html) shown in these screenshots. Open the downloaded HTML file locally to explore roles and copy a task brief. Agent execution happens in DSH.
+[![Interactive sample showing backend and frontend tasks with separate return states and stage checks](.github/screenshots/workflow.png)](https://carrychang.github.io/dsh-agency-teams/)
 
-## Install
+**Try it in 30 seconds.** Open the [demo](https://carrychang.github.io/dsh-agency-teams/) and click **模拟返工**. The backend result stays available while the frontend addresses a missing empty state. Click **模拟修复** and **模拟通过** to finish the sample. The demo works offline, uses sample data and runs no models. Custom definitions in the demo reset on reload.
 
-Use DSH Web 0.4.0-rc.1. Keep the downloaded tarball in a stable directory and run the command there.
+## Install in DSH Web
+
+Use DeepSeek Harness 0.4.0-rc.1. Download the [tarball](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz) and [SHA-256](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz.sha256) into a stable directory. Run this command there and restart Web.
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-1.0.0.tgz
+dsh plugin --profile web add ./dsh-agency-teams-2.0.0.tgz
 ```
 
-Restart DSH Web and start a conversation. Open **Expert teams** in the sidebar to browse the Chinese gallery, or use **专家团队** by the composer. Try “给订单系统增加批量导出功能，补回归测试”. Choose the suggested team, review the stages and click **插入会话草稿**. Edit and send the draft yourself. The sidebar also supports copying a task brief.
+**Upgrading from 1.0** · Use the composer button for the full workspace. The sidebar entry has been removed. Existing browser favorites and named rosters stay available on the same origin. Version 2 adds local SQLite storage and chat suggestions. Select **进化 → 手动** for explicit team requests only.
 
-You can also ask “Use dsh-agency-teams to review this change for regressions. Check unchanged callers and provide evidence. Do not edit files.” Availability of the native skill depends on the active preset. Explicitly name the agency_team tool if needed.
+## Start with a conversation
 
-## Find specialists and preview the work
+| Try this request | What to look for |
+| --- | --- |
+| 只给方案，核对 PDF 发票并导出 Excel 异常清单 | Review a proposal before starting work. |
+| 请专家团队评审这次修改，检查兼容性和回归风险 | Check concurrent assignments, returned results and review evidence in **进度**. |
+| 继续上次任务，只修复空数据的提示 | Revisit the same session and verify earlier results before reusing them. |
+| 帮我把这次复核做成月报工作流提案 | Review the draft under **进化**, edit it and adopt it when ready. |
 
-Search for `pstack-` in **专家库** to see all nine engineering specialists. Select the star to save a favorite or **加入团队** to add a member.
+![DSH Web composer dialog and local team recommendation](.github/screenshots/expert-gallery.png)
 
-![Dark theme showing nine PStack profiles and two starred specialists.](.github/screenshots/expert-library.png)
+- **357 specialists across 23 departments.** Start with one of 31 scenarios or pick up to eight roles per stage. Find PStack engineering practices, document workflows and an eight-stage EvoInfer workflow in the [catalog guide](docs/roles.md).
+- **Your own workflows.** In **我的团队**, create a role, bind available native Skills, define its acceptance criteria and arrange roles into stages. Edit a saved definition or restore an earlier revision as a new version.
+- **Visible handoffs.** The lead checks evidence before advancing. Failed work can return to the responsible role up to three times. Acknowledgment, return and acceptance have separate states. Pause and cancel affect future scheduling. Manage running children in DSH.
+- **Local improvements.** Confirmed feedback helps order close matches. Rework can produce a draft with an additional review or a revised personal checklist. The owner approves changes. Turn learning off or clear scores in **进化**.
 
-Choose **全栈功能开发** for a batch export feature. The proposed sequence starts with requirements, runs backend and frontend work in parallel, then hands the result to test automation.
+## Execution and data
 
-![The full-stack recipe selects four specialists and groups their work into three stages with multi-agent collaboration enabled.](.github/screenshots/team-stages.png)
+Local rules suggest a route. The model decides which tools to call. Use `agency_team` explicitly if needed. `plan` and `prepare` preview work. `start`, `status`, `dispatch` and `review` coordinate execution. Delegation uses DSH permissions, tool visibility and capacity. Program mode requires available native bindings. The lead can work alone. Child agents may increase model usage. The 68 practice cards reference 125 skill names. The 832 application names are a discovery index. Connections, external implementations, accounts and GPU runtimes require separate setup.
 
-## What runs
+Browser storage holds favorites and named rosters. The host keeps versioned definitions, preferences, proposals, scores and session progress including review evidence in `$DSH_HOME/agency-teams/teams.sqlite` (default `~/.dsh` home). Workspaces are separated by host and directory. Treat evidence as sensitive. The plugin strips the original goal from stored job prompts. Submitted text, Skill content, definitions and tool results can enter DSH session history and model requests. Verify professional decisions with a qualified reviewer.
 
-The Web client matches keywords locally. It stores favorites and named rosters in local browser storage. The host loads one coordinating skill and a compact catalog. Specialist instructions remain in separate files until requested. No extra API key, PStack installation or external avatar service is required.
-
-Multi-agent collaboration is on by default for teams. The lead uses available DSH delegation tools subject to per-session scope, approvals and capacity. Calling prepare returns suggested jobs and does not itself start a worker. The lead handles single-role requests, disabled delegation or unavailable capacity. Model choices and actual tool calls depend on the host. Delegation may increase usage. The host may retain drafts, messages and tool results and send submitted context to model providers.
-
-Remove with `dsh plugin --profile web remove dsh-agency-teams` and restart Web. Saved browser preferences remain.
+Clear local session records from **进度** after scheduling ends. Remove the plugin with `dsh plugin --profile web remove dsh-agency-teams` and restart Web. The database and browser preferences persist. To delete all plugin data, close all DSH processes first, back up any needed records, remove the plugin's own `agency-teams` directory and clear the site's plugin preferences.
 
 ## Development
 
-Use Node.js ^24.22.3 or >=26.13.1. The DSH installation provides the tool peer. The release includes the compiled Web module. No build step runs at installation.
+Use Node.js ^24.22.3 or >=26.13.1. DSH supplies the runtime peers. The shipped package includes the compiled client.
 
 ```sh
 npm ci --legacy-peer-deps --ignore-scripts
 npm run build
 npm test
+npm run build:demo
+node scripts/bench.mjs
 npm run pack:release
 npm run test:profile
 ```
 
-The profile test requires dsh on PATH and uses a disposable DSH_HOME. Set DSH_TEST_MODULES to the installed DSH node_modules directory to additionally test the packaged host adapter with the actual tool schema. The adapter test uses simulated registration and caller contexts. It makes no model calls. The local development overlay is [local.patch.yml](local.patch.yml) for a source workspace with the host peer available. Use [cordis.patch.yml](cordis.patch.yml) for the packaged plugin.
+The profile smoke test needs `dsh` on PATH and uses an isolated DSH home. Set `DSH_TEST_MODULES` to the installed DSH node_modules directory to exercise the packaged adapter with Cordis and the real tool schema. Lifecycle tests simulate worker notifications. Local timings exclude models. The [standalone page](docs/index.html) is generated from the same UI and ships separately.
 
-The agency_team tool supports teams, recommend, search, role, plan and prepare. See [the tool reference](docs/roles.md). Source and adaptations are MIT licensed. See [LICENSE](LICENSE), [NOTICE](NOTICE), [PStack attribution](docs/PSTACK-NOTICE) and [Lucide license](lib/lucide-LICENSE).
+[Report a reproducible issue](https://github.com/CarryChang/dsh-agency-teams/issues/new) with the DSH version, preset, sanitized request, expected outcome and observed stage. Workflow contributions are especially useful with a small example, a failure case and a concrete acceptance check.
+
+## Acknowledgments
+
+Thank you to the maintainers, authors and translators whose work made this project possible.
+
+| Contribution | Projects |
+| --- | --- |
+| Host, sessions and plugin runtime | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) · [Cordis](https://github.com/cordiverse/cordis) |
+| Original specialists and Chinese adaptation | [agency-agents](https://github.com/msitarzewski/agency-agents) · [agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) |
+| Engineering practices | [PStack](https://github.com/cursor/plugins/tree/main/pstack) · [dsh-pstack](https://github.com/l246804/dsh-pstack) · [dsh-pstack-skill](https://github.com/CarryChang/dsh-pstack-skill) |
+| Skill names, workflow references and application index | [Addy Osmani](https://github.com/addyosmani/agent-skills) · [Matt Pocock](https://github.com/mattpocock/skills) · [Anthropic](https://github.com/anthropics/skills) · [Composio](https://github.com/ComposioHQ/awesome-claude-skills) · [Google DemoLab](https://github.com/google-gemini/demolab) |
+| Inference engineering references | [EvoInfer](https://github.com/jinminxi104/EvoInf-EvoInfer) · [EvoKernel](https://github.com/infinigence/EvoInf-EvoKernel) |
+| Inspiration for iterative improvement | [GeneLoop for DSH](https://github.com/jingyio/geneloop-dsh-plugin) |
+| UI, packaging and storage | [React](https://github.com/facebook/react) · [Lucide](https://github.com/lucide-icons/lucide) · [esbuild](https://github.com/evanw/esbuild) · [SQLite](https://sqlite.org/) |
+
+The workflow coordinator and feedback implementation are local. No GeneLoop code is bundled. Source credits and license terms are in [NOTICE](NOTICE) · [LICENSE](LICENSE) · [PStack credits](docs/PSTACK-NOTICE) · [PStack license](docs/PSTACK-LICENSE) · [Lucide license](lib/lucide-LICENSE).

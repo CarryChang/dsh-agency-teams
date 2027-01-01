@@ -1,15 +1,24 @@
-import React, { useRef, useState } from 'react'
-import { UsersRound, Search, Star, X, Check, Copy, Plus, ArrowRight, Bookmark, LayoutGrid, ListFilter, WandSparkles, Trash2, ChevronLeft, ChevronRight } from 'lucide-react'
-import { roles, byId, departments, teams, search, modes, maxMembers, preferences, plan } from '../src/core.js'
+import React, { useRef, useState, useCallback } from 'react'
+import { useLibrary, Timeline, Evolution } from './live.jsx'
+import { Studio, fromStages } from './studio.jsx'
+import { Activity, Sparkles, UsersRound, Search, Star, X, Check, Copy, Plus, ArrowRight, Bookmark, LayoutGrid, ListFilter, WandSparkles, Trash2, ChevronLeft, ChevronRight } from 'lucide-react'
+import { roles, previewOnly, byId, departments, teams, search, modes, maxMembers, preferences, plan } from '../src/core.js'
 import css from './style.css'
 import { groups, suggest } from '../src/directory.js'
 import { recommend } from '../src/core.js'
 import { Portrait } from './portrait.jsx'
-import { schedule } from '../src/workflow.js'
+import { workflow } from '../src/workflow.js'
+import { catalog, library } from '../src/catalog.js'
+import { methods as practices, applications } from '../src/methods.js'
 
+const examples=[
+  ['发票核对','核对 PDF 发票，导出可复算的 Excel 明细和异常清单'],
+  ['技能评测','评估这个 Skill 的触发率、误触发和交付质量'],
+  ['推理优化','用 EvoInfer 做推理优化，先给预检计划，不启动 GPU'],
+]
 const featured=['product-manager','dsh-debug','design-ui-designer','engineering-frontend-developer','marketing-xiaohongshu-operator','dsh-verification']
 const methods=roles.filter(r=>r.method)
-function ExpertCard({r,favorite,selected,toggle,star}) {
+function ExpertCard({r,favorite,selected,toggle,star,full}) {
   return <article>
     <div className="row">
       <Portrait id={r.id}/>
@@ -17,9 +26,10 @@ function ExpertCard({r,favorite,selected,toggle,star}) {
       <button className="end icon" aria-label={'收藏'+r.name} aria-pressed={favorite} onClick={star}><Star fill={favorite?'currentColor':'none'}/></button>
     </div>
     <p>{r.description}</p>
-    <details><summary>职责与来源</summary><p>{r.output || groups.find(g=>g.name===r.department).scope}</p>
+    <details><summary>方法与交付要求</summary>
+      {practices.filter(m=>m.ids.includes(r.id)).map(m=><p key={m.title}>{m.title} · {m.check}</p>)}<p>{r.output || groups.find(g=>g.name===r.department).scope}</p>
       <small>{r.id}<br/>{r.id.startsWith('dsh-')?'DSH 原创角色':'Agency 中文版'} {r.method}</small></details>
-    <button className="join" aria-pressed={selected} onClick={()=>toggle(r.id)}>{selected?<Check/>:<Plus/>}{selected?'已加入':'加入团队'}</button>
+    <button className="join" disabled={full&&!selected} aria-pressed={selected} onClick={()=>toggle(r.id)}>{selected?<Check/>:<Plus/>}{selected?'已加入':'加入团队'}</button>
   </article>
 }
 
@@ -31,19 +41,34 @@ function read() {
   catch { return preferences() }
 }
 
-function Panel({ close, inputActions }) {
+export function Panel({ close, inputActions, call, demo=false }) {
+  const live=useLibrary(call)
+  const [draft,change]=useState(null)
+  const [custom,select]=useState(null)
+  const edit=(item,key,from)=>{change(item?{item,key,from}:null);if(tab!=='mine')switchTab('mine')}
+  const clone=run=>edit(fromStages(run.stages,run.name))
+  function selectPersonal(item){
+    choose([],null)
+    select(item)
+    notify('已选择「'+item.name+'」，请填写任务目标。')
+  }
   const [prefs,setPrefs] = useState(read)
-  const [tab,setTab] = useState('hall')
+  const [tab,setTab] = useState(demo?'live':'hall')
+  const [visited,touch]=useState(false)
+  React.useEffect(()=>{if(!visited&&live.current&&['running','paused'].includes(live.current.state)) setTab('live')},[live.current?.id,visited])
   const [allGroups,expand] = useState(false)
-  const [task,setTask] = useState('')
+  const sample=demo?teams.find(t=>t.id==='feature'):null
+  const [task,setTask] = useState(sample?'给订单系统增加批量导出功能，补齐权限与空结果测试。':'')
   const [mode,setMode] = useState('micro')
   const [parallel,setParallel] = useState(true)
-  const [ids,setIds] = useState([])
-  const [template,setTemplate] = useState(null)
+  const [ids,setIds] = useState(sample?.ids||[])
+  const [template,setTemplate] = useState(sample)
   const [q,setQuery] = useState('')
   const [dept,setDept] = useState('')
   const [stars,onlyStars] = useState(false)
   const [page,setPage] = useState(0)
+  const [filter,filterBy]=useState('')
+  const [external,setExternal]=useState(false)
   const [label,setLabel] = useState('')
   const [message,notify] = useState('')
   const [preview,show] = useState(false)
@@ -51,16 +76,27 @@ function Panel({ close, inputActions }) {
   const list = useRef(null)
   const output = useRef(null)
   const results = tab==='roles' ? search(q,dept).filter(r => !stars || prefs.favorites.includes(r.id)) : []
-  const pages = Math.max(1, Math.ceil(results.length/pageSize))
+  const directory=tab==='skills' ? catalog(filter,external,page+1) : null
+  const visibleTeams=teams.filter(t=>[t.name,t.goal,...t.keywords,...t.ids.map(id=>byId.get(id).name)].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
+  const pages = Math.max(1, Math.ceil((directory?.total??results.length)/pageSize))
   const index = Math.min(pages-1,page)
-  const ready = task.trim() && ids.length > 0
-  const text = ready ? plan({ids,task,mode,parallel,team:template}) : ''
-  const recommendation = recommend(task)[0]
+  const ready = task.trim() && (custom || ids.length > 0)
+  const advisory=previewOnly(task)||live.library?.policy==='recommend'
+  const text = ready && advisory && custom ? ['请用 DSH 专家团队只给方案，不执行、不委派。',task.trim(),'使用 agency_team plan，team='+custom.id].join('\n') : ready && custom ? ['请用 DSH 专家团队完成以下任务。',task.trim(),'调用 agency_team 的 start，team='+custom.id+'、parallel='+parallel+'，按当前工作区「'+custom.name+'」执行，逐阶段 review 并提供验收证据。遵守原任务授权。'].join('\n') : ready ? plan({ids,task,advisory,mode,parallel,team:template}) : ''
+  const ranking = recommend(task)
+  const recommendation = task===template?.goal ? null : ranking[0]
+  const stages=workflow({ids,team:template,mode,task,parallel},byId)
   const suggestions = suggest(task).filter(r=>!ids.includes(r.id))
   const card = r => {
     const favorite=prefs.favorites.includes(r.id)
-    return <ExpertCard key={r.id} r={r} favorite={favorite} selected={ids.includes(r.id)} toggle={toggle}
+    return <ExpertCard key={r.id} r={r} full={ids.length>=maxMembers} favorite={favorite} selected={ids.includes(r.id)} toggle={toggle}
       star={()=>persist({...prefs,favorites:favorite ? prefs.favorites.filter(x=>x!==r.id) : [...prefs.favorites,r.id]})}/>
+  }
+  function guidance() {
+    if(!task.trim()) return '填写目标，获取本地推荐。'
+    if(custom) return "将使用当前工作区已发布的最新版本。"
+    if(!ids.length) return '采用推荐团队或手动添加专家。'
+    return '可展开阶段查看分工与验收要求。'
   }
   function filterDepartment(d) {
     setQuery('')
@@ -76,6 +112,7 @@ function Panel({ close, inputActions }) {
   }
   function choose(next,recipe) {
     if(next.length===0) recipe=null
+    select(null)
     setIds(next)
     setTemplate(recipe)
     if (recipe && (!task.trim() || task===template?.goal)) setTask(recipe.goal)
@@ -89,7 +126,9 @@ function Panel({ close, inputActions }) {
     else notify('已选 8 位，请先移除一位。')
   }
   function switchTab(next) {
+    touch(true)
     setTab(next)
+    filterBy('')
     setPage(0)
     list.current?.scrollTo(0,0)
   }
@@ -98,7 +137,7 @@ function Panel({ close, inputActions }) {
     if (!name || !ids.length) return
     if (prefs.saved.some(x => x.name===name)) return notify('这个名称已使用，请换一个名称。')
     notify('已存到「我的团队」。')
-    persist({...prefs,saved:[...prefs.saved,{name,ids,recipe:template?.id}]})
+    persist({...prefs,saved:[...prefs.saved,{name,ids,recipe:template?.id,mode,parallel}]})
     save(false)
     setLabel('')
   }
@@ -117,23 +156,56 @@ function Panel({ close, inputActions }) {
   return <div className="dat">
     <style>{css}</style>
     <header><UsersRound size={21}/><h1>专家团队</h1><span>{roles.length} 位专家 · {departments.length} 个部门</span>
-      {close ? <button className="end icon" aria-label="关闭专家团队" onClick={close}><X/></button> : <small className="end">离线体验</small>}</header>
+      {close ? <button className="end icon" aria-label="关闭专家团队" onClick={close}><X/></button> : <small className="end">示例数据 · 不调用模型</small>}</header>
     <div className="workspace">
       <section className="browse">
-        <nav>{[['hall','专家大厅',LayoutGrid],['roles','专家库',UsersRound],['teams','场景模板',ListFilter],['mine','我的团队',Bookmark]].map(([key,name,Icon]) =>
+        <nav>{[['hall','大厅',LayoutGrid],['live',live.current?.state==='running'?'协作中':'进度',Activity],['roles','专家库',UsersRound],['skills','技能库',WandSparkles],['teams','场景',ListFilter],['mine','我的团队',Bookmark],['learn','进化'+(live.library?.drafts.length?' · '+live.library.drafts.length:''),Sparkles]].map(([key,name,Icon]) =>
           <button key={key} aria-pressed={tab===key} onClick={() => switchTab(key)}><Icon/>{name}</button>)}</nav>
+        {live.error&&<div className="warn row" role="alert">{live.error}<button className="end" onClick={live.refresh}>刷新</button></div>}
         {tab==='roles' && <div className="filters">
           <label className="search"><Search/><input aria-label="搜索专家" type="search" placeholder="搜索专家、技能或英文 ID" value={q} onChange={e=>{setQuery(e.target.value);setPage(0)}}/></label>
           <select aria-label="选择部门" value={dept} onChange={e=>{setDept(e.target.value);setPage(0)}}>
             <option value="">全部部门</option>{departments.map(d=><option key={d}>{d}</option>)}</select>
           <button aria-pressed={stars} onClick={()=>{onlyStars(!stars);setPage(0)}}><Star/>收藏</button>
         </div>}
+        {(tab==='teams'||tab==='skills') && <div className="filters">
+          <label className="search"><Search/><input type="search" aria-label="搜索技能和场景" placeholder={tab==='teams'?'搜索场景、关键词或专家':'搜索技能、专家或应用'} value={filter}
+            onChange={e=>{filterBy(e.target.value);setPage(0);list.current.scrollTop=0}}/></label>
+          {tab==='skills' && <select aria-label="技能类型" value={external?'external':'local'} onChange={e=>{setExternal(e.target.value==='external');setPage(0);filterBy('');list.current.scrollTop=0}}>
+            <option value="local">工作方法 · {library.length}</option><option value="external">应用索引 · {applications.length}</option>
+          </select>}
+        </div>}
         <div className="scroll" ref={list}>
+          {demo&&tab==='live'&&<p>以下为示例进度。可切换「大厅」体验组队，或在「我的团队」试建角色。自建内容刷新即重置。</p>}
+          {tab==='live' && <Timeline demo={demo} live={live} clone={clone}/>}
+          {tab==='learn' && live.library && <Evolution live={live} edit={edit}/>}
+          {tab==='mine' && live.library && <Studio live={live} draft={draft} edit={edit} choose={selectPersonal}/>}
+          {['learn','mine'].includes(tab)&&!live.library&&!live.error&&<p>正在连接工作区…</p>}
+          {directory && <>
+            <h2>{directory.total} 项{external?'应用参考':'工作方法'}</h2>
+            <p>{external?'这里只列出参考名称。执行前需核实可用工具、连接和授权。':'查看验收要求，点选适合当前任务的专家。'}</p>
+            {!directory.total && <button onClick={()=>filterBy('')}>没有匹配结果，清空搜索</button>}
+            <div className="grid">{directory.results.map(m=><article key={m.title}>
+              <strong>{m.title}</strong>
+              {!external && <small>{m.skills.join(' · ')}</small>}
+              <p>{m.check}</p>
+              {external ? <button className="join" onClick={()=>{
+                const t=teams.find(t=>t.id==='automation')
+                choose(t.ids,t)
+                if(!task.trim()||task===template?.goal) setTask('核对 '+m.title+' 的可用连接，先给出操作预览')
+              }}>换用跨应用团队</button> : <div className="owners">{m.ids.map(id=><button key={id} aria-pressed={ids.includes(id)} disabled={ids.length===maxMembers&&!ids.includes(id)} onClick={()=>{
+                  if(!task.trim()&&!ids.includes(id)) setTask(m.title+' · '+m.check)
+                  toggle(id)
+                }}>
+                {ids.includes(id)?<Check/>:<Plus/>}{byId.get(id).name}
+              </button>)}</div>}
+            </article>)}</div>
+          </>}
           {tab==='hall' && <>
             <div className="hero">
-              <div><h2>今天需要谁来帮忙？</h2><p>写下目标获取推荐，或按部门挑选专家。</p></div>
+              <div><h2>今天，想和谁一起完成？</h2><p>直接在会话里说出目标，也可以在这里定制分工。</p></div>
               <div className="faces">{featured.slice(0,4).map(id=><Portrait key={id} id={id} size={48}/>)}</div>
-              <div className="metrics">{[[roles.length,'位专家'],[groups.length,'个部门'],[teams.length,'套模板'],[methods.length,'项 PStack 方法']].map(([n,l])=><span key={l}><b>{n}</b>{l}</span>)}</div>
+              <div className="metrics">{[[roles.length,'位专家'],[groups.length,'个部门'],[teams.length,'套模板'],[library.length,'项工作方法']].map(([n,l])=><span key={l}><b>{n}</b>{l}</span>)}</div>
             </div>
             <div className="row heading"><h2>按工作范围查找</h2><button className="end" onClick={()=>expand(!allGroups)}>{allGroups?'收起':'全部 '+groups.length+' 个部门'}</button></div>
             <div className="departments">{groups.slice(0,allGroups?groups.length:6).map(g=><button key={g.name} onClick={()=>filterDepartment(g.name)}>
@@ -142,10 +214,10 @@ function Panel({ close, inputActions }) {
             <div className="row heading"><h2>常用专家</h2><button className="end" onClick={()=>filterDepartment('')}>查看全部<ArrowRight/></button></div>
             <div className="grid">{featured.map(id=>card(byId.get(id)))}</div>
             <div className="row heading"><h2>PStack 工程方法</h2><button className="end" onClick={()=>{filterDepartment('');setQuery('pstack-')}}>查看 {methods.length} 位专家</button></div>
-            <p>需求、设计、功能、排错、性能、重构、评审、追踪和验收。选中后按任务读取对应方法。</p>
+            <p>需求、设计、功能、排错、性能、重构、评审、追踪、验收和并行协作。选中后按任务读取对应方法。</p>
           </>}
           {tab==='teams' && <><h2>从一个场景开始</h2><p>选择模板将替换成员。任务可编辑，已有文字会保留。</p>
-            <div className="grid">{teams.map((team,i)=><button className="recipe" key={team.id} aria-pressed={template===team}
+            {!visibleTeams.length && <button onClick={()=>filterBy('')}>没有匹配场景，清空搜索</button>}<div className="grid">{visibleTeams.map((team,i)=><button className="recipe" key={team.id} aria-pressed={template===team}
               onClick={()=>choose(team.ids,team)}>
               <span className="row"><b className="number">{String(i+1).padStart(2,'0')}</b><strong>{team.name}</strong>
                 {template===team ? <Check className="end"/> : <ArrowRight className="end"/>}</span>
@@ -155,42 +227,67 @@ function Panel({ close, inputActions }) {
             <button className="end" onClick={()=>{setQuery('');setDept('');onlyStars(false);setPage(0)}}><ListFilter/>重置筛选</button></div>
             {!results.length && <p>没有匹配的专家。可清空筛选或换一个关键词。</p>}
             <div className="grid">{results.slice(index*pageSize,(index+1)*pageSize).map(card)}</div></>}
-          {tab==='mine' && <><h2>我的团队</h2><p>在组队区保存常用名单。此浏览器只保留成员、模板和团队名。</p>
+          {tab==='mine' && !draft && <><h2 className="heading">本机名单</h2><p>在组队区保存常用名单。此浏览器保留名单、模板和协作方式，不保存任务正文。</p>
             {!prefs.saved.length && <button onClick={()=>switchTab('roles')}><Plus/>去专家库选人</button>}
             {prefs.saved.map(x=><article className="saved" key={x.name}><strong>{x.name}</strong><p>{x.ids.map(id=>byId.get(id).name).join(' · ')}</p>
-              <div className="row"><button onClick={()=>choose(x.ids,teams.find(t=>t.id===x.recipe))}>使用团队</button>
+              <div className="row"><button onClick={()=>{choose(x.ids,teams.find(t=>t.id===x.recipe));if(Object.hasOwn(modes,x.mode)) setMode(x.mode);if(typeof x.parallel==='boolean')setParallel(x.parallel)}}>使用团队</button>
               <button className="end" onClick={()=>{if (window.confirm('从此浏览器移除「'+x.name+'」？')) persist({...prefs,saved:prefs.saved.filter(y=>y!==x)})}}><Trash2/>删除</button></div></article>)}</>}
         </div>
-        {tab==='roles' && pages>1 && <footer><button aria-label="上一页" disabled={!index} onClick={()=>{setPage(index-1);list.current.scrollTop=0}}><ChevronLeft/></button>
+        {(tab==='roles'||directory) && pages>1 && <footer><button aria-label="上一页" disabled={!index} onClick={()=>{setPage(index-1);list.current.scrollTop=0}}><ChevronLeft/></button>
           {index+1} / {pages}<button aria-label="下一页" disabled={index+1===pages} onClick={()=>{setPage(index+1);list.current.scrollTop=0}}><ChevronRight/></button></footer>}
       </section>
       <aside>
         <div className="scroll">
           <div className="row"><h2>组建团队</h2><small>{ids.length} / {maxMembers}</small>
-            <button className="end" disabled={!ids.length} onClick={()=>choose([],null)}>清空成员</button></div>
-          <label className="field">任务目标<textarea maxLength={4000} rows={3} value={task} placeholder="例如，评审本次代码修改，列出回归风险" onChange={e=>{setTask(e.target.value);notify('')}}/></label>
-          {task.trim() && !template && (recommendation || !suggestions.length) && <button onClick={()=>{
-            if (recommendation) choose(recommendation.team.ids,recommendation.team)
-            else {switchTab('roles');notify('未匹配到模板，请按专长搜索专家。')}
-          }}><WandSparkles/>{recommendation ? '换用推荐 · '+recommendation.team.name : '去专家库选人'}</button>}
+            <button className="end" disabled={!custom&&!ids.length} onClick={()=>choose([],null)}>清空成员</button></div>
+          <label className="field">任务目标<textarea aria-label="任务目标" maxLength={4000} rows={3} value={task} placeholder="例如，评审本次代码修改，列出回归风险" onChange={e=>{setTask(e.target.value);notify('')}}/></label>
+          {custom&&<article className="saved"><strong>{custom.name} · v{custom.version}</strong><p>{custom.description||custom.steps.map(s=>s.title).join(' → ')}</p><button onClick={()=>select(null)}>改为自由组队</button></article>}
+          {!custom&&<>
+          {!task.trim() && <div className="examples">{examples.map(([label,value])=>
+            <button key={label} onClick={()=>setTask(value)}>{label}</button>)}</div>}
+          {task.trim() && recommendation && recommendation.team!==template && <div className="match">
+            <small>匹配「{recommendation.matches.join('、')}」 · {recommendation.ids.length} 人</small>
+            <strong>{recommendation.team.name}</strong>
+            <p>{recommendation.ids.map(id=>byId.get(id).name).join('、')}</p>
+            <button className="primary" onClick={()=>choose(recommendation.ids,recommendation.team)}>
+              <WandSparkles/>{ids.length?'替换为推荐团队':'采用推荐团队'}
+            </button>
+            {ranking.length>1 && <details><summary>其他匹配场景</summary>
+              {ranking.slice(1,3).map(({team,ids:next})=><button key={team.id} onClick={()=>choose(next,team)}>{team.name} · {next.length} 人</button>)}
+            </details>}
+          </div>}
+          {task.trim()&&!recommendation&&!suggestions.length&&!ids.length && <p>没有直接匹配，可从技能库按交付物挑选专家。</p>}
+          {template && <div className="row activeRecipe"><strong>{template.name}</strong><button className="end" onClick={()=>setTemplate(null)}>改为自由组队</button></div>}
           {!!suggestions.length && ids.length<maxMembers && !template && <div className="suggestions"><small>推荐成员 · 点击加入</small>
             {suggestions.slice(0,3).map(r=><button key={r.id} onClick={()=>toggle(r.id)}>
               <Portrait id={r.id} size={32}/><span>{r.name}<small>{r.reason}</small></span><Plus className="end"/>
             </button>)}</div>}
           <div className="chips">{ids.map(id=><button key={id} title={template?.assignments[id] || byId.get(id).description} aria-label={'移除'+byId.get(id).name} onClick={()=>toggle(id)}>{byId.get(id).name}<X/></button>)}
-            <button onClick={()=>switchTab('roles')}><Plus/>添加专家</button></div>
+            <button disabled={ids.length>=maxMembers} onClick={()=>switchTab('roles')}><Plus/>{ids.length>=maxMembers?'已满 8 人':'添加专家'}</button></div>
           {ids.length>0 && !saving && <button onClick={()=>{save(true);notify('')}}><Bookmark/>保存名单</button>}
           {saving && <form className="row" onSubmit={e=>{e.preventDefault();storeTeam()}}><input autoFocus maxLength={40} aria-label="团队名称" placeholder="团队名称" value={label} onChange={e=>setLabel(e.target.value)}/><button disabled={!label.trim()}>保存</button></form>}
           <label className="field">协作流程<select value={mode} onChange={e=>setMode(e.target.value)}>{Object.entries(modes).map(([key,[value]])=><option key={key} value={key}>{value}</option>)}</select></label>
           <p>{modes[mode][1]}</p>
+          {ids.length>0&&live.library&&<button onClick={()=>clone({name:template?.name||'自选团队',stages})}>按此分工创建流程</button>}
+          </>}
           <label className="row"><input type="checkbox" checked={parallel} onChange={e=>setParallel(e.target.checked)}/>多 Agent 协作</label>
           <p>{parallel?'多人默认并行，按 DSH 实时容量分批。单人或不可委派时由主 Agent 完成。可能增加模型用量。':'由主 Agent 逐项处理，不启动子 Agent。'}</p>
-          {ids.length>0 && <div className="stages"><small>执行顺序 · {parallel && ids.length>1?'独立任务并行':'依次处理'}</small>
-            {schedule(ids,template,parallel,byId).map((s,i)=><div key={s} className="row"><b>{i+1}</b><span>{s}</span></div>)}</div>}
+          {ids.length>0 && <div className="stages">
+            <small>{stages.length} 个阶段 · {parallel && ids.length>1?'独立任务可并行':'依次处理'}</small>
+            {stages.map(step=><details key={step.stage+'-'+step.title}>
+              <summary><b>{step.stage}</b>{step.title}
+                <span>{step.leadOnly?'主 Agent':step.jobs.map(j=>j.name).join(parallel?' + ':'、')}</span>
+              </summary>
+              <p>输入 · {step.input}</p>
+              {step.jobs.map(job=><p key={job.id}>{job.name} · {job.assignment}
+                {!!job.methods.length && <small>{job.methods.join(' / ')}</small>}</p>)}
+              <p>验收 · {step.check}</p>
+            </details>)}
+          </div>}
           <details open={preview} onToggle={e=>show(e.currentTarget.open)}><summary>预览分工与交付要求</summary>
             <textarea readOnly aria-label="任务预览" rows={9} ref={output} value={text || '填写任务并选择专家后可预览。'} onFocus={e=>e.target.select()}/></details>
         </div>
-        <div className="actions"><p role="status">{message || (!ready?'请填写任务并至少选择一位专家。':'发送前可以继续编辑。')}</p>
+        <div className="actions"><p role="status">{message || guidance()}</p>
           <div className="row"><button className={inputActions?'':'primary'} disabled={!ready} onClick={copy}><Copy/>复制任务</button>
           {inputActions && <button className="primary" disabled={!ready} onClick={insert}>插入会话草稿<ArrowRight/></button>}</div></div>
       </aside>
@@ -198,27 +295,28 @@ function Panel({ close, inputActions }) {
   </div>
 }
 
-function Shortcut({sessionId,inputActions}) {
+function Shortcut({sessionId,inputActions,rpc}) {
+  const call=useCallback(async(method,p,signal)=>{
+    const result=await rpc(method,{...p,sessionId},signal)
+    if(!result.ok) throw Error(result.error.message)
+    return result.value
+  },[sessionId,rpc])
   const dialog = useRef(null)
   const [opened,set] = useState(false)
   return <><button aria-label="专家团队" title="专家团队" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={()=>{set(true);dialog.current.showModal()}}><UsersRound size={16}/>专家团队</button>
     <dialog key={sessionId} ref={dialog} aria-label="专家团队" className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
-      {opened && <Panel key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions}/>}
+      {opened && <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions}/>}
     </dialog></>
 }
 
-export const inject = ['slots','layout','locale']
+export const inject = ['slots','connection','locale']
 
 /** @param {object} ctx DSH Web client registration scope. */
 export function apply(ctx) {
-  const {slots,layout,locale}=ctx
+  const {slots,connection,locale}=ctx
   const en={title:'Expert teams'}
   ctx.effect(()=>locale.register(ns,{zh:{title:'专家团队'},en,ja:en,fr:en,es:en,de:en,ru:en,pt:en}))
-  const t=locale.bind(ns)
-  const close=()=>{ if(layout.panelInfo.getSnapshot().activePanelId===ns) layout.selectPanel(null) }
-  ctx.effect(()=>close)
-  slots.inject('main',()=>slots.register({name:'main',key:ns,locale:ns,inject:()=>({close})},Panel))
-  slots.inject('sidebar.panellist',()=>slots.register({name:'sidebar.panellist',id:ns,order:22,locale:ns,label:()=>t('title')},({size})=><UsersRound size={size}/>))
+  const rpc=(method,p,signal)=>connection.rpc.call('/agency-teams',method,p,signal)
   const slot='conversation.input.left'
-  slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns},Shortcut))
+  slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns,inject:()=>({rpc})},Shortcut))
 }

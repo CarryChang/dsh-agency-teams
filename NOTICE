@@ -1,4 +1,4 @@
-dsh-agency-teams 1.0.0
+dsh-agency-teams 2.0.0
 The Chinese specialist descriptions and selected working guidelines are adapted from
 agency-agents-zh 1.5.0 by jnMetaCode (https://github.com/jnMetaCode/agency-agents-zh)
 and agency-agents by Michael Sitarzewski (https://github.com/msitarzewski/agency-agents).
@@ -7,6 +7,14 @@ the Chinese project. Roles are condensed and edited for DSH. Security work is li
 to defensive engineering and governance. Team recipes and the DSH adapter are local.
 The Web bundle includes Lucide icons. See lib/lucide-LICENSE in the distribution.
 
-Nine engineering methods are adapted from dsh-pstack-skill 1.0.0
+Ten engineering methods are adapted from dsh-pstack-skill 1.1.0
 (https://github.com/CarryChang/dsh-pstack-skill). See docs/PSTACK-LICENSE
 and docs/PSTACK-NOTICE for the MIT copyright notices and upstream sources.
+
+The local method directory references skill names from agent-skills (Addy Osmani),
+Matt Pocock’s skills, Anthropic skills, awesome-claude-skills (Composio),
+demolab and EvoInf (EvoInfer and EvoKernel). The application index lists
+Composio reference names. External implementations, accounts and services
+are not bundled. The Chinese method cards describe local handoff checks.
+
+GeneLoop for DSH by jingyio inspired the feedback workflow. No GeneLoop code is bundled.

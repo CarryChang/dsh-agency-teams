@@ -1,5 +1,5 @@
 import { byId } from './core.js'
-import { waves } from './workflow.js'
+import { workflow, coordination } from './workflow.js'
 
 /** Observe live DSH capabilities. This call does not reserve a slot or start an agent. */
 export function capacity(ctx,exec) {
@@ -25,30 +25,33 @@ export function capacity(ctx,exec) {
 }
 
 /** Build native DSH call arguments without model, provider or permission overrides. */
-export function prepare({ids,task,team,parallel},runtime,read) {
+export function prepare({ids,task,team,parallel,mode},runtime,read) {
   const multi=parallel && ids.length>1 && runtime.available>0
   const width=multi ? Math.min(runtime.available,ids.length) : 0
   const preferred=runtime.tools?.includes('subagent')?'subagent':'subagent_fork'
   const tool=multi ? preferred : null
-  const stages=waves(ids,team).map((row,index)=>{
-    const jobs=row.map(id=>{
-      const role=byId.get(id)
-      const assignment=team?.assignments[id] || role.output || role.description
-      const notes=read(id).guide.slice(0,4)
+  const guides=new Map(ids.map(id=>[id,read(id).guide]))
+  const stages=workflow({ids,task,team,mode,parallel:multi},byId).map(step=>{
+    const jobs=step.jobs.map(({id,name,assignment,methods,advice})=>{
+      const guide=guides.get(id)
+      const terms=(task+' '+assignment).toLowerCase().match(/[a-z0-9]{2,}|[\u4e00-\u9fff]{2}/g) || []
+      const score=line=>terms.reduce((n,t)=>n+Number(line.toLowerCase().includes(t)),0)
+      const notes=byId.get(id).method ? guide.slice(1,4) : guide.toSorted((a,b)=>score(b)-score(a)).slice(0,3)
       const prompt=[
-        '总目标：'+task.trim(),'你的职责：'+role.name+'。'+assignment,
-        '方法参考（按需采用）：'+notes.join(' / '),
+        '总目标：'+task.trim(),'上游输入：'+step.input,'你的职责：'+name+'。'+assignment,
+        '方法参考（按需采用）：'+[...advice,...notes].join(' / '),
+        '验收：'+step.check,
         '只完成分配的部分，不再委派。默认只读，仅在明确授予独占写入范围时修改对应文件。遵循原有权限，不对外发布。交回结论、证据和未决项。',
       ].join('\n')
-      return {id,description:role.name+' · '+(team?.name||'专项任务'),prompt}
+      return {id,assignment,description:name+' · '+step.title,methods,prompt}
     })
-    return {stage:index+1,jobs}
+    return {...step,jobs}
   })
   return {
     state:'prepared', runtime, tool, maxConcurrent:width, stages,
     ...(runtime.via==='program' ? {binding:'仅通过当前程序实际可用的同名工具绑定委派。不存在时由主 Agent 完成。'} : {}),
-    instruction:multi ?
+    instruction:'主 Agent 亲自完成 leadOnly 阶段，逐项检查 check，未通过就暂停依赖项并交回责任人。'+(multi ? coordination+
       '尚未启动。按阶段依次执行。同一阶段的独立任务在一条消息内调用指定原生工具，用 description 和 prompt 传参，先补充必要输入、上阶段结果与互不重叠的写入范围。只把独立工作交给子 Agent，主 Agent 同时推进其余工作并复核。超容量时分批或由主 Agent 承担。遵循宿主通知，不轮询。收到所需结果再进入下阶段。' :
-      '当前由主 Agent 依次执行，不启动子 Agent。'+(parallel && ids.length>1 ? runtime.reason || '当前没有空闲并发槽位。' : ''),
+      '当前由主 Agent 依次执行，不启动子 Agent。'+(parallel && ids.length>1 ? runtime.reason || '当前没有空闲并发槽位。' : '')),
   }
 }

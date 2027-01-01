@@ -1,0 +1,12 @@
+{
+  "engineering-code-reviewer": "只读检查变更逻辑与下游兼容性，主 Agent 复核去重",
+  "engineering-software-architect": "分别核对调用方约束、推演失败路径，由主 Agent 取舍",
+  "product-manager": "分头核对现有约定、构造反例，主 Agent 明确验收条件",
+  "testing-performance-benchmarker": "分头查找热点和重复工作，基准测试在独占环境串行运行",
+  "agents-orchestrator": "先确定依赖，主 Agent 负责关键路径",
+  "dsh-feature-delivery": "先定接口，再分配互不重叠的模块和验收用例，由主 Agent 集成",
+  "dsh-debug": "分别复现故障、检验根因假设，由主 Agent 统一修复",
+  "dsh-migration": "先固定行为，再分批迁移调用方，共享接口由主 Agent 修改",
+  "dsh-trace": "分头只读追踪运行路径和历史证据",
+  "dsh-verification": "在独立环境中分别验证正反例，由主 Agent 检查交付物"
+}

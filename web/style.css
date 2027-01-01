@@ -130,3 +130,79 @@
   .dat .departments button {padding:9px}
   .dat .filters .search {flex-basis:100%}
 }
+
+.dat {
+  & .examples,& .owners {display:flex;flex-wrap:wrap;gap:6px}
+  & .owners {margin-top:auto}
+  & .examples button,& .owners button {padding:5px 8px;font-size:12px}
+  & .activeRecipe {margin-top:12px}
+  & .activeRecipe button {font-size:12px;flex:none}
+  & .match {margin:12px 0;padding:14px;border-radius:12px;background:var(--tint);overflow-wrap:anywhere}
+  & .match strong {display:block;margin-top:5px;font-weight:500}
+  & .match details {margin-top:6px}
+  & .match details button {margin:4px 5px 0 0;font-size:12px}
+  & .stages details {margin-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+  & .stages summary {padding:9px 0 2px;font-size:13px}
+  & .stages b {display:inline-block;margin-right:7px;font-weight:500}
+  & .stages summary span,& .stages p small {display:block;color:var(--muted);font-size:12px;margin-top:4px}
+  & .stages p {margin:8px 0;color:inherit}
+  & .actions .row {flex-wrap:wrap}
+  & .field textarea {background:var(--soft);padding:10px 12px}
+}
+@container (max-width:510px) {
+  .dat .browse {height:min(58dvh,510px)}
+  .dat .filters .search {flex-basis:100%}
+  .dat nav {row-gap:4px}
+}
+
+.dat {
+  & .hero {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#102f3d 10%,#12554e 64%,#303d73);box-shadow:0 8px 22px #0f314114}
+  & .hero::before {content:"";position:absolute;inset:-65%;z-index:-1;background:repeating-radial-gradient(ellipse at 65% 65%,transparent 0 12px,#88fff419 13px,transparent 14px 21px);mask-image:linear-gradient(95deg,transparent 42%,black 80%);animation:dat-drift 20s ease-in-out infinite alternate}
+  & .hero::after {content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 84% 100%,#14af9577,transparent 60%)}
+  & .faces svg {border-radius:50%;transition:transform .24s}
+  & .faces svg:hover {transform:translateY(-5px)}
+  & nav {gap:2px;padding-inline:14px}
+  & nav button {padding:7px 8px;gap:4px}
+  & .wrap {flex-wrap:wrap}
+  & .wrap input {flex:1;min-width:120px}
+  & .skill {width:100%;text-align:left;flex-direction:column;align-items:flex-start;margin-top:8px;overflow-wrap:anywhere}
+  & .skill small {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  & .commit {position:sticky;bottom:-15px;padding:12px 0;background:var(--dsw-alias-bg-base,Canvas)}
+  & .warn {padding:8px 14px;margin:10px 18px -5px;background:#e99e2224;border-radius:8px;overflow-wrap:anywhere}
+  & .progress {margin:14px 0}
+  & .rail {display:flex;width:100%;gap:6px}
+  & .rail span {background:#ffffff35;height:5px;border-radius:8px;flex:1}
+  & .rail .focus {background:#82fae7}
+  & .rail .done {background:#fff}
+  & .phase {border-left:1px solid var(--line);padding:0 0 14px 20px;margin-left:12px;overflow-wrap:anywhere}
+  & .phase summary {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-left:-33px}
+  & .phase summary span {border-radius:50%;display:grid;place-items:center;background:var(--dsw-alias-bg-base,Canvas);border:1px solid var(--brand);width:26px;height:26px;flex:none}
+  & .nodes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:9px}
+  & .node {background:var(--soft);border:1px solid var(--line);display:grid;align-content:start;gap:5px;border-radius:12px;padding:12px}
+  & .node.running {background:var(--tint);border-color:var(--brand)}
+  & .running .row::before {content:"";background:#32b692;border-radius:50%;width:7px;height:7px;animation:dat-pulse 1.6s ease-out infinite}
+  & .node.failed,& .node.unknown {background:#f3883422}
+  & .record {background:var(--tint);margin:6px 0;white-space:pre-wrap}
+}
+@keyframes dat-drift {from{transform:translate(-3%,2%) rotate(-7deg)}to{transform:translate(3%,-2%) rotate(5deg)}}
+@keyframes dat-pulse {to{box-shadow:0 0 0 8px #26b99600}from{box-shadow:0 0 0 0 #26b99680}}
+@keyframes dat-in {from{opacity:.4;transform:translateY(6px)}}
+@media (prefers-reduced-motion:no-preference){
+  .dat-dialog[open],.dat .phase[open] .nodes {animation:dat-in .22s ease-out}
+  .dat .departments button:hover,.dat .recipe:hover {border-color:var(--brand)}
+}
+@media (prefers-reduced-motion:reduce){
+  .dat *,.dat *::before {animation:none!important;transition:none!important}
+}
+@container (max-width:980px){.dat nav button svg{display:none}}
+@container (max-width:550px){
+  .dat nav {padding:8px 10px 0}
+  .dat nav button {padding:5px}
+  .dat .browse:has(.commit,.phase) {height:76dvh}
+}
+
+.dat .heading button.primary {color:white;padding:7px 10px}
+.dat .node small {overflow-wrap:anywhere}
+
+.dat .hero button.simulate {background:white;color:#165044;border:0}
+.dat .hero button.simulate:hover {background:#dcffed}

@@ -1,3 +1,5 @@
+import { scenarios } from './scenarios.js'
+
 /** Each recipe ties a deliverable to the expert who owns it. */
 function recipe(id, name, goal, keywords, assignments) {
   return { id, name, goal, keywords: keywords.split(' '), assignments, ids: Object.keys(assignments) }
@@ -75,4 +77,5 @@ export const teams = [
     'engineering-pc-host-engineer': '负责上位机连接状态与诊断信息',
     'testing-embedded-qa-engineer': '设计断连、重试与兼容性测试并注明硬件条件',
   }),
+  ...scenarios,
 ]

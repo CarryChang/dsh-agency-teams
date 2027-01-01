@@ -15,11 +15,11 @@ function host({depth=0,recorded=0,maxDepth=1,running=1,limit=3,allowed=['subagen
 const prep=(options={},args={})=>query({action:'prepare',task:'评审变更',team:'review',...args},...host(options))
 
 test('all roles are searchable, department counts match and guides stay off the Web client',()=>{
-  assert.equal(groups.length,22)
+  assert.equal(groups.length,23)
   assert.equal(groups.reduce((n,g)=>n+g.count,0),roles.length)
   assert.ok(groups.every(g=>g.count && g.scope))
   assert.equal(readdirSync('src/guides').length,roles.length)
-  assert.equal(search('pstack-').length,9)
+  assert.equal(search('pstack-').length,10)
   const client=readFileSync('lib/client.js','utf8')
   assert.ok(!client.includes('固定最短触发步骤') && !client.includes('src/guides/'))
   for(const r of roles) {
@@ -27,9 +27,9 @@ test('all roles are searchable, department counts match and guides stay off the 
     assert.ok(!Object.hasOwn(r,'guide'))
   }
 })
-test('nine PStack examples select the intended first expert',()=>{
+test('ten PStack examples select the intended first expert',()=>{
   for(const [task,skill] of Object.entries({
-    '把导入要稳写成验收条件':'brief','断线重试怎么设计才不会重复写入':'design',
+    '多 Agent 并行分工':'parallel','把导入要稳写成验收条件':'brief','断线重试怎么设计才不会重复写入':'design',
     '给现有订单系统加批量导出':'feature','重试后订单偶发重复扣减，帮我修复':'debug',
     '找出报表变慢的原因并量化改进':'perf','简化旧接口，保留现有行为':'refactor',
     '审查这个补丁会不会影响旧客户端':'review','只解释这条配置为什么没生效':'trace',

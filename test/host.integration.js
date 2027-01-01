@@ -11,7 +11,9 @@ test('native DSH defineTool accepts the adapter and enforces the schema',async t
   const require=createRequire(join(resolve(root),'host.js'))
   const peer='@deepseek-ai/dsh-tools'
   const url=pathToFileURL(require.resolve(peer)).href
+  const llm=pathToFileURL(require.resolve('@deepseek-ai/dsh-llm')).href
   const hooks=registerHooks({resolve(name,ctx,next){
+    if(name==='@deepseek-ai/dsh-llm') return {url:llm,shortCircuit:true}
     if(name===peer) return {url,shortCircuit:true}
     return next(name,ctx)
   }})
@@ -19,7 +21,7 @@ test('native DSH defineTool accepts the adapter and enforces the schema',async t
   const {apply}=await import(pathToFileURL(resolve(process.env.DSH_TEST_PLUGIN||'.','src/index.js')).href)
   const state={}, effects=[]
   function service(key){return {register(value){state[key]=value; return ()=>{delete state[key]}}}}
-  const ctx={skills:service('skill'),tools:service('tool'),effect(fn){effects.push(fn())},inject(names,fn){fn(ctx)}}
+  const ctx={skills:service('skill'),tools:service('tool'),effect(fn){effects.push(fn())},on(){},get(){},inject(names,fn){if(names.includes('skills'))fn(ctx)}}
   apply(ctx)
   assert.equal(state.skill.name,'dsh-agency-teams')
   assert.match(state.skill.content,/prepare/)
@@ -50,7 +52,7 @@ test('native DSH defineTool accepts the adapter and enforces the schema',async t
   const native=ctxLive.tools.get('agency_team')
   assert.ok(native)
   const result=JSON.parse(await native.execute({action:'teams'},{signal:new AbortController().signal}))
-  assert.equal(result.teams.length,13)
+  assert.equal(result.teams.length,31)
   await mounted.pop().dispose()
   assert.equal(ctxLive.tools.get('agency_team'),undefined)
   assert.equal(await ctxLive.skills.get('dsh-agency-teams'),undefined)
