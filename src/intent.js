@@ -39,18 +39,28 @@ export function route(task,lib,last) {
     ((lib.scores[b.team.id]||0)+b.team.ids.reduce((sum,id)=>sum+(lib.roleScores?.[id]||0),0))-
     ((lib.scores[a.team.id]||0)+a.team.ids.reduce((sum,id)=>sum+(lib.roleScores?.[id]||0),0)))
   const best=templates[0]
+  const signals=[]
+  let confidence=0
   let team=best?.team.id
   let name=best?.team.name
   let reason=best?.matches.join('、')
+  if(best?.matches.length){
+    signals.push('任务关键词命中 '+best.matches.slice(0,3).join('、'))
+    confidence+=Math.min(.45,best.matches.length*.18)
+  }
   if(continuation&&(!best||last.state==='running'||last.state==='paused')){
     team=last.team
     name=last.name
     reason='沿用本会话上次分工，仅修改指定部分'
+    signals.push('延续当前会话')
+    confidence+=.35
   }
   if(saved){
     team=saved.item.id
     name=saved.item.name
     reason=saved.hits.join('、')
+    signals.push('个人团队命中 '+saved.hits.slice(0,3).join('、'))
+    confidence+=.35
   }
   if(!team){
     const first=suggest(text)[0]
@@ -58,15 +68,20 @@ export function route(task,lib,last) {
       team=first.id
       name=first.name
       reason=first.reason
+      signals.push('专家目录命中')
+      confidence+=.2
     }
   }
   if(!team&&!manual) return {intent:'direct',readOnly:onlyPlan,parallel}
   const directAction=/排查|复现|修复|写|制作|整理|生成|实现|开发|验证|优化|改造|创建|对比|导出|汇报|调研|部署|发布|帮我/
   const strong=saved||continuation||manual||best?.team.steps||best?.matches.filter(word=>word.length>2).length>1||
     codeObject.test(text)||(directAction.test(text)&&(!ambiguous.test(text)||taskObject.test(text)))
-  if(!strong&&lib.policy!=='active') return {intent:'direct',readOnly:onlyPlan,parallel}
+  if(codeObject.test(text)){signals.push('任务包含明确交付对象');confidence+=.2}
+  if(directAction.test(text)){signals.push('任务包含执行动词');confidence+=.12}
+  confidence=Math.min(1,Number(confidence.toFixed(2)))
+  if(!strong&&lib.policy!=='active') return {intent:'direct',readOnly:onlyPlan,parallel,confidence,signals}
   const intent=onlyPlan?'recommend':'work'
-  return {intent,team,name,reason,parallel,previous:continuation?last.id:undefined}
+  return {intent,team,name,reason,parallel,previous:continuation?last.id:undefined,confidence,signals}
 }
 
 /** Compact instruction recorded with the same Session as the triggering message.
