@@ -1,6 +1,6 @@
 # DSH 专家团队
 
-**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.2/dsh-agency-teams-3.3.2.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.2/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.3.2) · [English](README.md)**
+**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.3.1) · [English](README.md)**
 
 在 DeepSeek Harness 里直接说出目标。专家团队会根据会话内容推荐分工，按阶段安排协作，把验收结果和返工记录留在当前会话。想调整分工时，点输入框旁的「专家团队」。
 
@@ -10,10 +10,10 @@
 
 ## 安装
 
-适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.2/dsh-agency-teams-3.3.2.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.2/dsh-agency-teams-3.3.2.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
+适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-3.3.2.tgz
+dsh plugin --profile web add ./dsh-agency-teams-3.3.1.tgz
 ```
 
 **从 1.0 升级**　侧栏入口已移除，全部功能集中在输入框旁的「专家团队」。同一站点的原有收藏和名单继续可用。3.0 新增宿主级写入范围拦截、self/peer/lead 验证分级、跨标签订阅、字典化界面、`/experts` 和零副作用试跑。习惯手动组队时，在「进化」里选择「手动」。
