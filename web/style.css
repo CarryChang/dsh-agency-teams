@@ -1,3 +1,22 @@
+.agency-suggestion {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:min(720px,calc(100vw - 24px));
+  margin:6px 8px;padding:8px 10px;border:1px solid color-mix(in srgb,#209377 35%,transparent);border-radius:10px;
+  background:color-mix(in srgb,#209377 8%,Canvas);color:CanvasText;font-size:12px;box-shadow:0 5px 18px #00000012;
+}
+.agency-suggestion strong,.agency-suggestion span {display:flex;align-items:center;gap:5px}
+.agency-suggestion strong {font-size:12px;color:#16624f}
+.agency-suggestion span {margin-top:2px;color:color-mix(in srgb,currentColor 70%,transparent)}
+.agency-suggestion-actions {display:flex;align-items:center;gap:5px;flex:none}
+.agency-suggestion button {font:inherit;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:7px;padding:5px 8px;background:transparent;cursor:pointer}
+.agency-suggestion button.primary {background:#20634f;color:white;border-color:transparent}
+.agency-suggestion button.icon {padding:5px;border:0}
+.agency-suggestion button svg {width:14px;height:14px}
+@media (max-width:600px) {
+  .agency-suggestion {align-items:flex-start;flex-direction:column}
+  .agency-suggestion-actions {width:100%}
+  .agency-suggestion-actions button {flex:1}
+}
+
 .dat-dialog {
   width:min(1120px,96vw);height:min(790px,94dvh);max-width:none;max-height:none;
   margin:auto;padding:0;border:0;border-radius:18px;color:var(--dsw-alias-text-primary,CanvasText);

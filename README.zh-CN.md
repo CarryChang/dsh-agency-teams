@@ -1,6 +1,6 @@
 # DSH 专家团队
 
-**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.2.0/dsh-agency-teams-3.2.0.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.2.0/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.2.0) · [English](README.md)**
+**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams-3.3.0.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.3.0) · [English](README.md)**
 
 在 DeepSeek Harness 里直接说出目标。专家团队会根据会话内容推荐分工，按阶段安排协作，把验收结果和返工记录留在当前会话。想调整分工时，点输入框旁的「专家团队」。
 
@@ -10,10 +10,10 @@
 
 ## 安装
 
-适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.2.0/dsh-agency-teams-3.2.0.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.2.0/dsh-agency-teams-3.2.0.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
+适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams-3.3.0.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams-3.3.0.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-3.2.0.tgz
+dsh plugin --profile web add ./dsh-agency-teams-3.3.0.tgz
 ```
 
 **从 1.0 升级**　侧栏入口已移除，全部功能集中在输入框旁的「专家团队」。同一站点的原有收藏和名单继续可用。3.0 新增宿主级写入范围拦截、self/peer/lead 验证分级、跨标签订阅、字典化界面、`/experts` 和零副作用试跑。习惯手动组队时，在「进化」里选择「手动」。
@@ -42,6 +42,8 @@ dsh plugin --profile web add ./dsh-agency-teams-3.2.0.tgz
 从 DSH Web 打开面板后，点击「确认并开始」即可由宿主直接创建协作任务，不需要复制命令或来回粘贴。只看方案、未连接宿主或需要保留文本时，仍可使用插入和复制备用任务。
 
 专家团现在和当前会话绑定。选择团队、试跑、启动和反馈会记录为插件自己的 Session 记录，重新打开面板会恢复当前会话的团队选择。专家库和工作区配置继续按工作区共享。
+
+当当前输入内容与某个专家团队高度相关时，输入框旁会主动显示带匹配理由的建议卡片。用户点击「采用并打开」后，任务、团队和成员会自动填入当前会话，点击「暂不提醒」或「稍后提醒」可以控制后续打扰。
 
 当前升级迭代还增强了任务识别和面板操作。只说「评审」时会先询问评审对象，明确代码变更后才进入协作。打开面板后可以直接启动当前团队，关闭再打开会保留编辑内容。进度页会显示匹配依据，并在专家状态异常时提供让主 Agent 核对的入口。
 

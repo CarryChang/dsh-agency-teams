@@ -56,13 +56,15 @@ function sessionBridge(session){
   let started
   let trial
   let feedback
+  let suggested
   for(const record of records) {
     if(record.kind==='selected') selected=record
     if(record.kind==='started') started=record
     if(record.kind==='trial') trial=record
     if(record.kind==='feedback') feedback=record
+    if(record.kind==='suggested') suggested=record
   }
-  return {records:records.slice(-100),selected:selected||null,started:started||null,trial:trial||null,feedback:feedback||null}
+  return {records:records.slice(-100),selected:selected||null,started:started||null,trial:trial||null,feedback:feedback||null,suggested:suggested||null}
 }
 
 async function nativeSkills(ctx,agent,signal){
@@ -432,6 +434,17 @@ export function coordinator(ctx,options={}){
         const linked=await appendSessionRecord(session,{kind:'trial',runId:value?.id||null,team:p.team||null,members:p.members||'',mode:p.mode||'micro',parallel:p.parallel!==false})
         value.sessionLinked=linked
         return {ok:true,value}
+      }
+      if(method==='recommend'){
+        const value=await execute({action:'recommend',task:field(p.task,4000)},{agent,signal,ui:true})
+        return {ok:true,value}
+      }
+      if(method==='recommendation'){
+        const kind=field(p.kind,24)
+        if(!['suggested','accepted','dismissed','snoozed'].includes(kind)) throw Error('未知推荐行为')
+        const members=typeof p.members==='string'?p.members.split(',').map(id=>id.trim()).filter(Boolean).slice(0,8):[]
+        const linked=await appendSessionRecord(session,{kind,task:field(p.task,4000),team:field(p.team,120)||null,members,reason:field(p.reason,400)})
+        return {ok:true,value:{sessionLinked:linked}}
       }
       if(method==='start'){
         const value=await execute({action:'start',task:p.task,team:p.team,members:p.members,mode:p.mode,parallel:p.parallel},{agent,signal,ui:true})

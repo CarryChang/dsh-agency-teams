@@ -43,7 +43,7 @@ function read() {
   catch { return preferences() }
 }
 
-export function Panel({ close, inputActions, call, demo=false, live:sharedLive, open=false, initialTask='', t=(key)=>key }) {
+export function Panel({ close, inputActions, call, demo=false, live:sharedLive, open=false, initialTask='', initialRecommendation=null, t=(key)=>key }) {
   const localLive=useLibrary(call,!sharedLive)
   const live=sharedLive||localLive
   const [draft,change]=useState(null)
@@ -84,6 +84,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   const output = useRef(null)
   const taskField = useRef(null)
   const hydratedSession = useRef(false)
+  const hydratedRecommendation = useRef('')
   useEffect(()=>{
     if(open) {
       if(!task.trim()&&initialTask.trim()) setTask(initialTask.trim().slice(0,4000))
@@ -102,6 +103,20 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
     }
     hydratedSession.current=true
   },[live.session])
+  useEffect(()=>{
+    if(!initialRecommendation) return
+    const key=[initialRecommendation.task,initialRecommendation.team].join('|')
+    if(!key||hydratedRecommendation.current===key) return
+    hydratedRecommendation.current=key
+    const recipe=teams.find(team=>team.id===initialRecommendation.team)||null
+    const next=Array.isArray(initialRecommendation.members)
+      ? initialRecommendation.members.filter(id=>byId.has(id)).slice(0,maxMembers)
+      : recipe?.ids||[]
+    setTask(typeof initialRecommendation.task==='string'&&initialRecommendation.task.trim()?initialRecommendation.task.trim().slice(0,4000):initialTask.trim().slice(0,4000))
+    setIds(next)
+    setTemplate(recipe)
+    notify(t('recommendAccepted'))
+  },[initialRecommendation,initialTask,t])
   const results = tab==='roles' ? search(q,dept).filter(r => !stars || prefs.favorites.includes(r.id)) : []
   const directory=tab==='skills' ? catalog(filter,external,page+1) : null
   const visibleTeams=teams.filter(t=>[t.name,t.goal,...t.keywords,...t.ids.map(id=>byId.get(id).name)].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
@@ -366,6 +381,21 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   </div>
 }
 
+function suggestionMemoryKey(task){
+  return task.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim().slice(0,240)
+}
+
+function readSuggestionMemory(){
+  try {
+    const value=JSON.parse(localStorage.getItem('dsh-agency-teams.suggestions.v1')||'{}')
+    return value&&typeof value==='object'?value:{}
+  } catch { return {} }
+}
+
+function writeSuggestionMemory(value){
+  try { localStorage.setItem('dsh-agency-teams.suggestions.v1',JSON.stringify(value)) } catch {}
+}
+
 function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
   const call=useCallback(async(method,p,signal)=>{
     const result=await rpc(method,{...p,sessionId},signal)
@@ -376,6 +406,9 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
   const input=useInput()
   const dialog = useRef(null)
   const [opened,set] = useState(false)
+  const [suggestion,setSuggestion] = useState(null)
+  const [pendingRecommendation,setPendingRecommendation] = useState(null)
+  const lastSuggestion=useRef('')
   const openDialog=useCallback(()=>{set(true);if(!dialog.current?.open) dialog.current?.showModal()},[])
   useEffect(()=>{
     const onKeyDown=event=>{
@@ -384,10 +417,55 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
     window.addEventListener('keydown',onKeyDown)
     return ()=>window.removeEventListener('keydown',onKeyDown)
   },[openDialog])
+  useEffect(()=>{
+    const task=typeof input.draft==='string'?input.draft.trim():''
+    setSuggestion(null)
+    if(task.length<12||live.current&&['running','paused'].includes(live.current.state)) return undefined
+    const controller=new AbortController()
+    const timer=setTimeout(async()=>{
+      try {
+        const key=suggestionMemoryKey(task)
+        const memory=readSuggestionMemory()
+        if(memory[key]?.until>Date.now()) return
+        const result=await rpc('recommend',{sessionId,task},controller.signal)
+        if(!result.ok) return
+        const decision=result.value?.decision
+        const top=result.value?.teams?.[0]
+        if(!top||!['work','recommend'].includes(decision?.intent)||decision?.clarify||decision?.off) return
+        const signature=[sessionId,key,top.id].join('|')
+        if(lastSuggestion.current===signature) return
+        lastSuggestion.current=signature
+        const next={task,team:top.id,members:top.ids||[],name:top.name,goal:top.goal,reason:decision.reason||top.matches?.join('、')||''}
+        setSuggestion(next)
+        void rpc('recommendation',{sessionId,kind:'suggested',task,team:next.team,members:next.members.join(','),reason:next.reason},controller.signal)
+      } catch(error) { if(!controller.signal.aborted) setSuggestion(null) }
+    },650)
+    return ()=>{clearTimeout(timer);controller.abort()}
+  },[input.draft,live.current?.id,live.current?.state,rpc,sessionId])
+  function dismissSuggestion(kind='dismissed'){
+    if(!suggestion) return
+    const key=suggestionMemoryKey(suggestion.task)
+    const until=Date.now()+(kind==='snoozed'?10*60*1000:60*60*1000)
+    writeSuggestionMemory({...readSuggestionMemory(),[key]:{until,kind}})
+    void rpc('recommendation',{sessionId,kind,task:suggestion.task,team:suggestion.team,members:suggestion.members.join(','),reason:suggestion.reason})
+    setSuggestion(null)
+  }
+  function acceptSuggestion(){
+    if(!suggestion) return
+    void rpc('recommendation',{sessionId,kind:'accepted',task:suggestion.task,team:suggestion.team,members:suggestion.members.join(','),reason:suggestion.reason})
+    setPendingRecommendation(suggestion)
+    set(true)
+    requestAnimationFrame(()=>{if(!dialog.current?.open) dialog.current?.showModal()})
+    setSuggestion(null)
+  }
   const active=live.current&&['running','paused'].includes(live.current.state)
-  return <><button aria-label="专家团队" title="专家团队（Alt+E）" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={openDialog}><UsersRound size={16}/>专家团队{active&&<small aria-label="有进行中的协作"> · 协作中</small>}</button>
+  return <>{suggestion&&<div className="agency-suggestion" role="status">
+    <div><strong><Sparkles size={14}/>{t('recommendTitle')}</strong><span>{suggestion.name} · {suggestion.reason||suggestion.goal}</span></div>
+    <div className="agency-suggestion-actions"><button className="primary" onClick={acceptSuggestion}>{t('recommendAccept')}</button><button onClick={()=>dismissSuggestion('snoozed')}>{t('recommendSnooze')}</button><button className="icon" aria-label={t('recommendDismiss')} onClick={()=>dismissSuggestion()}><X/></button></div>
+  </div>}
+  <button aria-label="专家团队" title="专家团队（Alt+E）" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={openDialog}><UsersRound size={16}/>专家团队{active&&<small aria-label="有进行中的协作"> · 协作中</small>}</button>
     <dialog key={sessionId} ref={dialog} aria-label="专家团队" className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
-      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} initialTask={input.draft} t={t}/>
+      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} initialTask={input.draft} initialRecommendation={pendingRecommendation} t={t}/>
     </dialog></>
 }
 
