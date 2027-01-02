@@ -36,6 +36,7 @@ function ExpertCard({r,favorite,selected,toggle,star,full}) {
 }
 
 const ns = 'dsh-agency-teams'
+const pendingOpenKey = ns + '.pending-open.v1'
 const storageKey = ns + '.preferences.v1'
 const pageSize = 12
 function read() {
@@ -396,6 +397,26 @@ function writeSuggestionMemory(value){
   try { localStorage.setItem('dsh-agency-teams.suggestions.v1',JSON.stringify(value)) } catch {}
 }
 
+function requestPendingOpen(){
+  try { sessionStorage.setItem(pendingOpenKey,JSON.stringify({at:Date.now()})) } catch {}
+}
+
+function consumePendingOpen(){
+  try {
+    const value=JSON.parse(sessionStorage.getItem(pendingOpenKey)||'null')
+    sessionStorage.removeItem(pendingOpenKey)
+    return value&&typeof value.at==='number'&&Date.now()-value.at<10000
+  } catch { return false }
+}
+
+function HeroHeadline({children,t,uiWorkspace}){
+  function openAgency(){
+    requestPendingOpen()
+    uiWorkspace.startSession(undefined,{clearPreviousDraft:false})
+  }
+  return <span className="agency-hero-headline">{children}<button type="button" className="agency-hero-entry" onClick={openAgency}><UsersRound size={15}/>{t('title')}</button></span>
+}
+
 function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
   const call=useCallback(async(method,p,signal)=>{
     const result=await rpc(method,{...p,sessionId},signal)
@@ -417,6 +438,12 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
     window.addEventListener('keydown',onKeyDown)
     return ()=>window.removeEventListener('keydown',onKeyDown)
   },[openDialog])
+  useEffect(()=>{
+    if(!consumePendingOpen()) return undefined
+    set(true)
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!dialog.current?.open) dialog.current?.showModal()}))
+    return undefined
+  },[])
   useEffect(()=>{
     const task=typeof input.draft==='string'?input.draft.trim():''
     setSuggestion(null)
@@ -470,7 +497,7 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
     </dialog></div>
 }
 
-export const inject = ['slots','connection','locale']
+export const inject = ['slots','connection','locale','uiWorkspace']
 
 /** @param {object} ctx DSH Web client registration scope. */
 export function apply(ctx) {
@@ -480,4 +507,5 @@ export function apply(ctx) {
   const rpc=(method,p,signal)=>connection.rpc.call('/agency-teams',method,p,signal)
   const slot='conversation.input.left'
   slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns,inject:()=>({rpc,t})},Shortcut))
+  ctx.inject(['uiWorkspace'],scope=>scope.effect(()=>slots.inject('conversation.hero.headline',()=>slots.register({name:'conversation.hero.headline',id:ns,order:36,locale:ns,inject:()=>({t,uiWorkspace:scope.uiWorkspace})},HeroHeadline))))
 }

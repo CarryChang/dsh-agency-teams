@@ -281,9 +281,12 @@ test('all scenarios reach acceptance, attempts stop at the retry ceiling',()=>{
   assert.equal(route('只要方案，检查 Excel',lib).intent,'recommend')
 })
 
-test('composer is the only registered entry and the sample is outside the install package',()=>{
+test('composer and blank-home entries stay inside the conversation surfaces',()=>{
   const src=readFileSync('web/panel.jsx','utf8')
   assert.match(src,/conversation\.input\.left/)
+  assert.match(src,/conversation\.hero\.headline/)
+  assert.match(src,/uiWorkspace\.startSession/)
+  assert.match(src,/sessionStorage/)
   assert.doesNotMatch(src,/sidebar\.panellist|slots.inject\('main'/)
   assert.ok(!JSON.parse(readFileSync('package.json')).files.includes('docs'))
 })
