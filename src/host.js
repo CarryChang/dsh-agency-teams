@@ -1,8 +1,9 @@
 /** Session-bound coordination and owner-only editing through DSH Web. */
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
+import { isAbsolute, relative, resolve as resolvePath } from 'node:path'
 import { AgencyStore, workspace } from './store.js'
-import { definition, field, improve, personalMatches, publish } from './personal.js'
+import { definition, evolutionReport, field, improve, personalMatches, publish } from './personal.js'
 import { createRun, dispatch, status, review, transition, checkRevision } from './run.js'
 import { route, hint } from './intent.js'
 import { capacity } from './runtime.js'
@@ -10,9 +11,10 @@ import { query } from './tool.js'
 
 const channel='/agency-teams'
 const childOf=agent=>agent.session.header?.origin==='subagent'||agent.session.header?.delegationDepth||agent.options?.subagentDepth
-const editable=new Set(['save','restore','remove','settings','adopt','dismiss','feedback','clearScores'])
-const privileged=new Set(['start','dispatch','review','propose','pause','resume','cancel'])
+const editable=new Set(['save','restore','remove','settings','adopt','dismiss','feedback','clearScores','import','propose','evolve'])
+const privileged=new Set(['start','dispatch','review','propose','evolve','pause','resume','cancel'])
 const modes=new WeakMap()
+const writeOperations=new Set(['fs/write-intent','fs/edit-intent','fs/delete-intent'])
 const pausedPlan=agent=>{
   const plan=agent.ctx?.get('planMode')?.get(agent)
   if(plan) return plan.active||plan.pending
@@ -87,25 +89,75 @@ function edit(store,space,lib,action,p){
     const draft=lib.drafts.find(d=>d.key===p.key)
     if(!draft) throw Error('提案已处理')
     if(action==='adopt') publish(store,space,lib,draft.item)
+    else store.dismiss(space,draft.key,draft.item)
     lib.drafts=lib.drafts.filter(d=>d!==draft)
   }
-  if(action==='clearScores') lib.scores={}
+  if(action==='clearScores') {
+    lib.scores={}
+    store.clearRoleScores(space)
+  }
 }
 
 function propose(lib,item,reason){
   const normalized=definition(item,lib)
+  const fingerprint=JSON.stringify({kind:normalized.kind,name:normalized.name,terms:normalized.terms,steps:normalized.steps})
+  const duplicate=lib.drafts.find(draft=>(draft.fingerprint||JSON.stringify({kind:draft.item.kind,name:draft.item.name,terms:draft.item.terms,steps:draft.item.steps}))===fingerprint)
+  if(duplicate){
+    duplicate.count=(duplicate.count||1)+1
+    duplicate.lastSeen=Date.now()
+    duplicate.reason=reason
+    duplicate.fingerprint=fingerprint
+    return duplicate
+  }
   if(item.id){
     const old=[...lib.roles,...lib.flows].find(r=>r.id===item.id)
     if(!old||old.version!==item.version||old.kind!==item.kind) throw Error('请基于最新版本提交提案')
     Object.assign(normalized,{id:old.id,version:old.version})
   }
   if(lib.drafts.length>=30) throw Error('请先处理已有的 30 个提案')
-  lib.drafts.unshift({key:randomUUID(),item:normalized,reason})
+  lib.drafts.unshift({key:randomUUID(),item:normalized,reason,count:1,createdAt:Date.now(),lastSeen:Date.now(),fingerprint})
+}
+
+function importedDefinition(item,kind,lib){
+  if(!item||typeof item!=='object'||item.kind!==kind) throw Error('备份中的专家定义无效')
+  return definition({...item,id:undefined,version:undefined},lib)
+}
+
+function importWorkspace(store,space,lib,payload){
+  if(!payload||typeof payload!=='object'||Array.isArray(payload)||payload.schemaVersion!==1) throw Error('仅支持 dsh-agency-teams v1 JSON 备份')
+  const source=payload.library
+  if(!source||typeof source!=='object'||Array.isArray(source)) throw Error('备份缺少专家库')
+  const roles=Array.isArray(source.roles)?source.roles:[]
+  const flows=Array.isArray(source.flows)?source.flows:[]
+  const next={...lib,roles:[],flows:[],drafts:[],scores:{},roleScores:{}}
+  const ids=new Map()
+  for(const item of roles){
+    const entry=publish(store,space,next,importedDefinition(item,'role',next))
+    if(typeof item.id==='string') ids.set(item.id,entry.id)
+  }
+  for(const item of flows){
+    const normalized={...item,steps:Array.isArray(item.steps)?item.steps.map(step=>({...step,ids:Array.isArray(step.ids)?step.ids.map(id=>ids.get(id)||id):step.ids})):item.steps}
+    publish(store,space,next,importedDefinition(normalized,'flow',next))
+  }
+  if(['manual','smart','active','recommend'].includes(source.policy)) next.policy=source.policy
+  if(typeof source.learning==='boolean') next.learning=source.learning
+  store.clearRoleScores(space)
+  store.save(space,next)
+  return next
 }
 
 function policyText(error){
   if(error?.code||error instanceof TypeError||error instanceof SyntaxError) return '无法读取或保存专家数据，请检查存储、连接和输入'
   return error.message
+}
+
+function writeScopeAllows(ctx,session,target,job){
+  const root=ctx.get('workingDirectory')?.get?.(session)||session.header?.cwd
+  const display=target?.displayPath||target?.path
+  if(typeof root!=='string'||typeof display!=='string'||!isAbsolute(root)||!isAbsolute(display)) return false
+  const relativePath=relative(resolvePath(root),resolvePath(display)).replaceAll('\\','/')
+  if(relativePath.startsWith('../')||relativePath==='..'||isAbsolute(relativePath)) return false
+  return (job.writes||[]).some(scope=>relativePath===scope||relativePath.startsWith(scope+'/'))
 }
 
 /** Mount the runtime on this Cordis scope and release every outstanding observer.
@@ -117,6 +169,7 @@ export function coordinator(ctx,options={}){
   let database,closed=false
   const active=new AsyncLocalStorage()
   const observed=new Map()
+  const childRefs=new Map()
   const listeners=new Set()
   const denied=new WeakMap()
   function notify(space){
@@ -136,7 +189,10 @@ export function coordinator(ctx,options={}){
   function observe(info,ended){
     const ref=ended?observed.get(info.runId):active.getStore()
     if(!ref||ref.sid!==info.parentSessionId) return
-    if(ended) observed.delete(info.runId)
+    if(ended) {
+      observed.delete(info.runId)
+      childRefs.delete(info.id)
+    } else childRefs.set(info.id,ref)
     const run=ref.latest()
     if(!run) return
     const job=run.stages[run.index].jobs.find(j=>j.key===ref.key)
@@ -159,6 +215,7 @@ export function coordinator(ctx,options={}){
     for(const listener of [...listeners]) listener.finish()
     active.disable()
     observed.clear()
+    childRefs.clear()
     database?.close()
   })
 
@@ -169,6 +226,16 @@ export function coordinator(ctx,options={}){
   })
   ctx.on('subagent/start',info=>observe(info,false))
   ctx.on('subagent/end',info=>observe(info,true))
+  for(const event of writeOperations) ctx.on(event,(target,actor,next)=>{
+    const child=actor?.agent?.session
+    const ref=child&&childRefs.get(child.id)
+    if(!ref) return next()
+    const run=ref.latest()
+    const job=run?.stages[run.index]?.jobs.find(item=>item.child===child.id)
+    if(!job) throw Error('无法确认专家写入归属，已拒绝文件修改')
+    if(!writeScopeAllows(ctx,child,target,job)) throw Error('该专家的 writeScopes 不允许修改此路径')
+    return next()
+  })
   ctx.on('agent/pre-step',async({agent,messages},next)=>{
     const decision=await next()
     if(decision.kind!=='enter'||childOf(agent)) return decision
@@ -182,7 +249,7 @@ export function coordinator(ctx,options={}){
       const choice=route(text,lib,last)
       denied.set(agent,{readOnly:choice.readOnly||choice.intent==='recommend'||pausedPlan(agent),parallel:choice.parallel,
         off:choice.off})
-      if(choice.intent==='direct'||pausedPlan(agent)||text.includes('调用 agency_team 的 start')) return decision
+      if((choice.intent==='direct'&&!choice.clarify)||pausedPlan(agent)||text.includes('调用 agency_team 的 start')) return decision
       const scope=agent.ctx?.get('tools')||ctx.tools
       if(!scope.getRegistration?.('agency_team',agent)) return decision
       const message=options.createUserMessage({source:{kind:'agency-routing',form:'instructions'},
@@ -208,10 +275,10 @@ export function coordinator(ctx,options={}){
     }
     const io=ioFor(agent.session)
     const {space,store}=io
-    const lib=['review','propose'].includes(action)?store.library(space):store.routing(space)
+    const lib=editable.has(action)||['review','propose'].includes(action)?store.library(space):store.routing(space)
     const run=io.latest()
     const controls=denied.get(agent)
-    if(privileged.has(action)&&(pausedPlan(agent)||controls?.readOnly||controls?.off)) throw Error('当前只提供建议，请遵循用户限制及计划模式')
+    if(privileged.has(action)&&(pausedPlan(agent)||controls?.off||(controls?.readOnly&&!exec.ui))) throw Error('当前只提供建议，请遵循用户限制及计划模式')
     if(action==='native'){
       const skills=await nativeSkills(ctx,agent,exec.signal)
       const filter=args.query?.toLowerCase()
@@ -220,6 +287,7 @@ export function coordinator(ctx,options={}){
       if(!Number.isSafeInteger(page)||page<1) throw Error('页码从 1 开始')
       return {total:matches.length,page,skills:matches.slice((page-1)*12,page*12)}
     }
+    if(action==='export') return store.export(space,agent.session.id)
     if(action==='personal'){
       const entries=[...lib.roles,...lib.flows]
       if(args.id) return {item:entries.find(x=>x.id===args.id)||null}
@@ -231,6 +299,16 @@ export function coordinator(ctx,options={}){
       const decision=route(field(args.task,4000),lib,run)
       if(decision.intent==='direct') return {decision,teams:[],members:[]}
       return {...query(args,ctx,exec),decision,personal:personalMatches(lib,args.task).slice(0,3).map(m=>m.item)}
+    }
+    if(action==='evolve'){
+      const candidates=evolutionReport(io.store.history(space,agent.session.id),lib)
+      const queued=[]
+      for(const candidate of candidates.filter(item=>!item.queued)){
+        propose(lib,candidate.item,candidate.reason)
+        queued.push({name:candidate.item.name,runIds:candidate.runIds,count:candidate.runIds.length,reason:candidate.reason})
+      }
+      if(queued.length) store.save(space,lib)
+      return {due:candidates.length>0,queued,signals:candidates.map(candidate=>({name:candidate.item.name,runIds:candidate.runIds,retries:candidate.retries,negativeVotes:candidate.negativeVotes,queued:candidate.queued,reason:candidate.reason}))}
     }
     if(action==='plan'&&args.team?.startsWith('my-')){
       const item=[...lib.flows,...lib.roles].find(r=>r.id===args.team)
@@ -247,6 +325,18 @@ export function coordinator(ctx,options={}){
       store.save(space,lib)
       notify(space)
       return {state:'draft',message:'已存为草案，请在专家团队的「进化」中检查并采纳。'}
+    }
+    if(action==='trial'){
+      const native=await nativeSkills(ctx,agent,exec.signal)
+      const trial=createRun({...args,parallel:false}, {...lib,policy:'smart'}, null, native)
+      trial.trial=true
+      trial.reason='试跑 · 未执行外部工具'
+      for(const stage of trial.stages){
+        for(const job of stage.jobs) job.state='accepted'
+        stage.attempts=[{at:Date.now(),verdict:'pass',evidence:'试跑仅验证分工和验收路径，未调用外部工具或写入工作区。'}]
+      }
+      trial.state='completed'
+      return visible(trial)
     }
     if(action==='start'){
       const native=await nativeSkills(ctx,agent,exec.signal)
@@ -302,6 +392,15 @@ export function coordinator(ctx,options={}){
       const {store,space}=io
       const current=io.latest()
       const lib=editable.has(method)?store.library(space):store.routing(space)
+      if(method==='trial'){
+        const value=await execute({action:'trial',task:p.task,team:p.team,members:p.members,mode:p.mode,parallel:p.parallel},{agent,signal,ui:true})
+        return {ok:true,value}
+      }
+      if(method==='start'){
+        const value=await execute({action:'start',task:p.task,team:p.team,members:p.members,mode:p.mode,parallel:p.parallel},{agent,signal,ui:true})
+        if(typeof agent.inject==='function'&&typeof options.createUserMessage==='function') agent.inject(options.createUserMessage({source:{kind:'agency-routing',form:'ui-start'},content:[{type:'text',text:'用户已从专家团队面板启动任务。请用 agency_team status 查看进度，按阶段核实结果并提交 review。'}]}))
+        return {ok:true,value}
+      }
       if(method==='watch'){
         if((current?.rev??0)===p.rev&&current?.id===p.runId&&lib.rev===p.libRev){
           await new Promise(resolve=>{
@@ -327,6 +426,35 @@ export function coordinator(ctx,options={}){
         const value={library:lib,history:store.history(space,sid).map(visible)}
         return {ok:true,value}
       }
+      if(method==='export') return {ok:true,value:store.export(space,sid)}
+      if(method==='import'){
+        if(p.libRev!==lib.rev) throw Error('内容已更新，请先刷新')
+        store.atomic(()=>importWorkspace(store,space,lib,p.payload))
+        notify(space)
+        return {ok:true,value:{imported:true,historyKept:true}}
+      }
+      if(method==='propose'){
+        const item=JSON.parse(field(p.definition,15000))
+        store.atomic(()=>{
+          propose(lib,item,'浏览器名单迁移 · 由你确认后启用')
+          store.save(space,lib)
+        })
+        notify(space)
+        return {ok:true,value:{state:'draft'}}
+      }
+      if(method==='evolve'){
+        const candidates=evolutionReport(store.history(space,sid),lib)
+        const queued=[]
+        store.atomic(()=>{
+          for(const candidate of candidates.filter(item=>!item.queued)){
+            propose(lib,candidate.item,candidate.reason)
+            queued.push({name:candidate.item.name,runIds:candidate.runIds,count:candidate.runIds.length,reason:candidate.reason})
+          }
+          if(queued.length) store.save(space,lib)
+        })
+        if(queued.length) notify(space)
+        return {ok:true,value:{due:candidates.length>0,queued,signals:candidates.map(candidate=>({name:candidate.item.name,runIds:candidate.runIds,retries:candidate.retries,negativeVotes:candidate.negativeVotes,queued:candidate.queued,reason:candidate.reason}))}}
+      }
       if(['pause','resume','cancel','clear'].includes(method)){
         checkRevision(current,p)
         if(method==='clear'){
@@ -342,9 +470,11 @@ export function coordinator(ctx,options={}){
           edit(store,space,lib,method,p)
           if(method==='feedback'){
             checkRevision(current,p)
-            if(!lib.learning||current.state!=='completed'||![1,-1].includes(p.vote)) throw Error('本次任务暂不可评价')
+            if(current.state!=='completed'||![1,-1].includes(p.vote)) throw Error('本次任务暂不可评价')
             const key=current.team
-            lib.scores[key]=Math.max(-10,Math.min(10,(lib.scores[key]||0)+p.vote-(current.vote||0)))
+            if(lib.learning) lib.scores[key]=Math.max(-10,Math.min(10,(lib.scores[key]||0)+p.vote-(current.vote||0)))
+            if(lib.learning) for(const role of current.stages.flatMap(stage=>stage.jobs.map(job=>job.id))) store.roleVote(space,role,p.vote-(current.vote||0))
+            store.vote(space,io.sid,current.id,p.vote)
             current.vote=p.vote
             io.save(current)
           }

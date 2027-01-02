@@ -1,6 +1,6 @@
 # DSH 专家团队
 
-**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v2.0.0) · [English](README.md)**
+**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams-3.0.0.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.0.0) · [English](README.md)**
 
 在 DeepSeek Harness 里直接说出目标。专家团队会根据会话内容推荐分工，按阶段安排协作，把验收结果和返工记录留在当前会话。想调整分工时，点输入框旁的「专家团队」。
 
@@ -10,13 +10,13 @@
 
 ## 安装
 
-适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
+适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams-3.0.0.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams-3.0.0.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-2.0.0.tgz
+dsh plugin --profile web add ./dsh-agency-teams-3.0.0.tgz
 ```
 
-**从 1.0 升级**　侧栏入口已移除，全部功能集中在输入框旁的「专家团队」。同一站点的原有收藏和名单继续可用。2.0 新增会话推荐和本地数据库。习惯手动组队时，在「进化」里选择「手动」。
+**从 1.0 升级**　侧栏入口已移除，全部功能集中在输入框旁的「专家团队」。同一站点的原有收藏和名单继续可用。3.0 新增宿主级写入范围拦截、self/peer/lead 验证分级、跨标签订阅、字典化界面、`/experts` 和零副作用试跑。习惯手动组队时，在「进化」里选择「手动」。
 
 ## 第一次使用
 
@@ -36,6 +36,14 @@ dsh plugin --profile web add ./dsh-agency-teams-2.0.0.tgz
 3. 用「创建流程」安排阶段，也可以从选好的分工或已有任务另存。每个流程 1 至 20 个阶段，每阶段 1 至 8 位专家。独立工作可放在同一阶段，后续阶段等待前序验收。
 4. 从「我的团队」选「用于当前任务」，填入目标，检查预览后插入草稿。插件不会替你发送。往后也可以直接在对话中使用触发词。
 5. 在「进化」选择智能、积极、只推荐或手动。开启学习后，评分会影响相近候选的排序。返工可能产生增加复核步骤或调整自建角色自检要求的草案。采纳后生效，可恢复历史版本、清空评分或关闭学习。
+
+当前升级迭代还增强了任务识别和面板操作。只说「评审」时会先询问评审对象，明确代码变更后才进入协作。打开面板后可以直接启动当前团队，关闭再打开会保留编辑内容。进度页会显示匹配依据，并在专家状态异常时提供让主 Agent 核对的入口。
+
+3.0 的自定义角色支持 `writes` 和 `verification`。`writes` 留空时保持只读，填写工作区相对目录后由宿主拦截文件写入意图。`self` 兼容旧证据门槛，`peer` 要求更完整的证据，`lead` 要求 lead 验证者。可以在对话中运行 `/experts` 查看团队，或运行 `/experts <任务>` 获取推荐。点击「一键试跑」只计算分工和验收路径，不启动子 Agent、不调用外部工具、不写文件，也不保存运行历史。多个标签页通过 BroadcastChannel 和 storage 事件同步刷新。
+
+专家团的「进化」还会吸收重复返工和负面评价信号。运行 `agency_team` 的 `evolve` 可审查近期已完成任务，生成带运行依据和信号次数的去重提案。提案必须在「进化」页人工采纳才会生效，低置信度的重复建议可以忽略。该机制参考 `dsh-memory-evolve-main` 的审查周期、确认队列和归档思路，但不把长期记忆、待办或外部 CLI 混入专家团。
+
+「进化」里的「工作区备份」可以导出或导入 JSON。导入会替换当前工作区的自建专家和流程，保留会话历史。备份文件只应在可信环境中保存，导入前请确认来源和内容。
 
 ## 协作、验收和权限
 

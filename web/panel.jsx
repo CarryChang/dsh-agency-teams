@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback } from 'react'
+import React, { useRef, useState, useCallback, useEffect } from 'react'
 import { useLibrary, Timeline, Evolution } from './live.jsx'
 import { Studio, fromStages } from './studio.jsx'
 import { Activity, Sparkles, UsersRound, Search, Star, X, Check, Copy, Plus, ArrowRight, Bookmark, LayoutGrid, ListFilter, WandSparkles, Trash2, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -10,6 +10,7 @@ import { Portrait } from './portrait.jsx'
 import { workflow } from '../src/workflow.js'
 import { catalog, library } from '../src/catalog.js'
 import { methods as practices, applications } from '../src/methods.js'
+import { zh, en, fallback } from './locales.js'
 
 const examples=[
   ['发票核对','核对 PDF 发票，导出可复算的 Excel 明细和异常清单'],
@@ -41,8 +42,9 @@ function read() {
   catch { return preferences() }
 }
 
-export function Panel({ close, inputActions, call, demo=false }) {
-  const live=useLibrary(call)
+export function Panel({ close, inputActions, call, demo=false, live:sharedLive, open=false, t=(key)=>key }) {
+  const localLive=useLibrary(call,!sharedLive)
+  const live=sharedLive||localLive
   const [draft,change]=useState(null)
   const [custom,select]=useState(null)
   const edit=(item,key,from)=>{change(item?{item,key,from}:null);if(tab!=='mine')switchTab('mine')}
@@ -75,6 +77,10 @@ export function Panel({ close, inputActions, call, demo=false }) {
   const [saving,save] = useState(false)
   const list = useRef(null)
   const output = useRef(null)
+  const taskField = useRef(null)
+  useEffect(()=>{
+    if(open) requestAnimationFrame(()=>taskField.current?.focus())
+  },[open])
   const results = tab==='roles' ? search(q,dept).filter(r => !stars || prefs.favorites.includes(r.id)) : []
   const directory=tab==='skills' ? catalog(filter,external,page+1) : null
   const visibleTeams=teams.filter(t=>[t.name,t.goal,...t.keywords,...t.ids.map(id=>byId.get(id).name)].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
@@ -145,13 +151,39 @@ export function Panel({ close, inputActions, call, demo=false }) {
     try { await navigator.clipboard.writeText(text); notify('已复制。粘贴到 DSH 对话中即可使用。') }
     catch { show(true); notify('请在预览框内全选并复制。'); output.current?.select() }
   }
-  function insert() {
+  function insertText(value=text) {
     try {
       const span = inputActions.captureInsertion()
       if (span.start !== span.end) return notify('输入框有选中文字，请取消选区再插入，或先复制任务。')
-      if (inputActions.insertText((span.start ? '\n' : '')+text+'\n',span)) return close()
+      if (inputActions.insertText((span.start ? '\n' : '')+value+'\n',span)) return close()
     } catch { /* A closed or locked editor can reject this edit. */ }
     notify('草稿暂时无法编辑。可复制任务，稍后粘贴。')
+  }
+  function insert(){insertText()}
+  function chooseRecommendation(next,recipe){
+    if(ids.length&&ids.toSorted().join(',')!==next.toSorted().join(',')&&!window.confirm('替换当前已选专家？')) return
+    choose(next,recipe)
+  }
+  async function migrateSavedTeam(saved){
+    if(saved.migrated) return
+    const definition={kind:'flow',name:saved.name,terms:saved.name,steps:[{title:'执行',ids:saved.ids,check:'完成分工并提交可复查证据'}]}
+    if(await live.act('propose',{definition:JSON.stringify(definition)})){
+      persist({...prefs,saved:prefs.saved.map(item=>item===saved?{...item,migrated:true}:item)})
+      notify('已提交到工作区流程，请在「进化」中采纳。')
+    }
+  }
+  async function startFromPanel(){
+    const args={task,mode,parallel}
+    if(custom||template) args.team=(custom||template).id
+    else args.members=ids.join(',')
+    if(await live.act('start',args)) switchTab('live')
+  }
+  async function trialFromPanel(){
+    const args={task,mode,parallel:false}
+    if(custom||template) args.team=(custom||template).id
+    else args.members=ids.join(',')
+    await live.act('trial',args)
+    switchTab('live')
   }
   return <div className="dat">
     <style>{css}</style>
@@ -177,9 +209,9 @@ export function Panel({ close, inputActions, call, demo=false }) {
         </div>}
         <div className="scroll" ref={list}>
           {demo&&tab==='live'&&<p>以下为示例进度。可切换「大厅」体验组队，或在「我的团队」试建角色。自建内容刷新即重置。</p>}
-          {tab==='live' && <Timeline demo={demo} live={live} clone={clone}/>}
-          {tab==='learn' && live.library && <Evolution live={live} edit={edit}/>}
-          {tab==='mine' && live.library && <Studio live={live} draft={draft} edit={edit} choose={selectPersonal}/>}
+          {tab==='live' && <Timeline demo={demo} live={live} clone={clone} insert={insertText} t={t}/>}
+          {tab==='learn' && live.library && <Evolution live={live} edit={edit} t={t}/>}
+          {tab==='mine' && live.library && <Studio live={live} draft={draft} edit={edit} choose={selectPersonal} t={t}/>}
           {['learn','mine'].includes(tab)&&!live.library&&!live.error&&<p>正在连接工作区…</p>}
           {directory && <>
             <h2>{directory.total} 项{external?'应用参考':'工作方法'}</h2>
@@ -229,9 +261,9 @@ export function Panel({ close, inputActions, call, demo=false }) {
             <div className="grid">{results.slice(index*pageSize,(index+1)*pageSize).map(card)}</div></>}
           {tab==='mine' && !draft && <><h2 className="heading">本机名单</h2><p>在组队区保存常用名单。此浏览器保留名单、模板和协作方式，不保存任务正文。</p>
             {!prefs.saved.length && <button onClick={()=>switchTab('roles')}><Plus/>去专家库选人</button>}
-            {prefs.saved.map(x=><article className="saved" key={x.name}><strong>{x.name}</strong><p>{x.ids.map(id=>byId.get(id).name).join(' · ')}</p>
+            {prefs.saved.map(x=><article className="saved" key={x.name}><strong>{x.name}{x.migrated?' · 已提交工作区流程':''}</strong><p>{x.ids.map(id=>byId.get(id).name).join(' · ')}</p>
               <div className="row"><button onClick={()=>{choose(x.ids,teams.find(t=>t.id===x.recipe));if(Object.hasOwn(modes,x.mode)) setMode(x.mode);if(typeof x.parallel==='boolean')setParallel(x.parallel)}}>使用团队</button>
-              <button className="end" onClick={()=>{if (window.confirm('从此浏览器移除「'+x.name+'」？')) persist({...prefs,saved:prefs.saved.filter(y=>y!==x)})}}><Trash2/>删除</button></div></article>)}</>}
+              <button disabled={x.migrated} onClick={()=>migrateSavedTeam(x)}>升级为工作区流程</button><button className="end" onClick={()=>{if (window.confirm('从此浏览器移除「'+x.name+'」？')) persist({...prefs,saved:prefs.saved.filter(y=>y!==x)})}}><Trash2/>删除</button></div></article>)}</>}
         </div>
         {(tab==='roles'||directory) && pages>1 && <footer><button aria-label="上一页" disabled={!index} onClick={()=>{setPage(index-1);list.current.scrollTop=0}}><ChevronLeft/></button>
           {index+1} / {pages}<button aria-label="下一页" disabled={index+1===pages} onClick={()=>{setPage(index+1);list.current.scrollTop=0}}><ChevronRight/></button></footer>}
@@ -240,7 +272,7 @@ export function Panel({ close, inputActions, call, demo=false }) {
         <div className="scroll">
           <div className="row"><h2>组建团队</h2><small>{ids.length} / {maxMembers}</small>
             <button className="end" disabled={!custom&&!ids.length} onClick={()=>choose([],null)}>清空成员</button></div>
-          <label className="field">任务目标<textarea aria-label="任务目标" maxLength={4000} rows={3} value={task} placeholder="例如，评审本次代码修改，列出回归风险" onChange={e=>{setTask(e.target.value);notify('')}}/></label>
+          <label className="field">{t('task')}<textarea ref={taskField} aria-label={t('task')} maxLength={4000} rows={3} value={task} placeholder="例如，评审本次代码修改，列出回归风险" onChange={e=>{setTask(e.target.value);notify('')}}/></label>
           {custom&&<article className="saved"><strong>{custom.name} · v{custom.version}</strong><p>{custom.description||custom.steps.map(s=>s.title).join(' → ')}</p><button onClick={()=>select(null)}>改为自由组队</button></article>}
           {!custom&&<>
           {!task.trim() && <div className="examples">{examples.map(([label,value])=>
@@ -249,7 +281,7 @@ export function Panel({ close, inputActions, call, demo=false }) {
             <small>匹配「{recommendation.matches.join('、')}」 · {recommendation.ids.length} 人</small>
             <strong>{recommendation.team.name}</strong>
             <p>{recommendation.ids.map(id=>byId.get(id).name).join('、')}</p>
-            <button className="primary" onClick={()=>choose(recommendation.ids,recommendation.team)}>
+            <button className="primary" onClick={()=>chooseRecommendation(recommendation.ids,recommendation.team)}>
               <WandSparkles/>{ids.length?'替换为推荐团队':'采用推荐团队'}
             </button>
             {ranking.length>1 && <details><summary>其他匹配场景</summary>
@@ -270,7 +302,7 @@ export function Panel({ close, inputActions, call, demo=false }) {
           <p>{modes[mode][1]}</p>
           {ids.length>0&&live.library&&<button onClick={()=>clone({name:template?.name||'自选团队',stages})}>按此分工创建流程</button>}
           </>}
-          <label className="row"><input type="checkbox" checked={parallel} onChange={e=>setParallel(e.target.checked)}/>多 Agent 协作</label>
+          <label className="row"><input type="checkbox" checked={parallel} onChange={e=>setParallel(e.target.checked)}/>{t('parallel')}</label>
           <p>{parallel?'多人默认并行，按 DSH 实时容量分批。单人或不可委派时由主 Agent 完成。可能增加模型用量。':'由主 Agent 逐项处理，不启动子 Agent。'}</p>
           {ids.length>0 && <div className="stages">
             <small>{stages.length} 个阶段 · {parallel && ids.length>1?'独立任务可并行':'依次处理'}</small>
@@ -284,28 +316,40 @@ export function Panel({ close, inputActions, call, demo=false }) {
               <p>验收 · {step.check}</p>
             </details>)}
           </div>}
-          <details open={preview} onToggle={e=>show(e.currentTarget.open)}><summary>预览分工与交付要求</summary>
+          <details open={preview} onToggle={e=>show(e.currentTarget.open)}><summary>{t('preview')}</summary>
             <textarea readOnly aria-label="任务预览" rows={9} ref={output} value={text || '填写任务并选择专家后可预览。'} onFocus={e=>e.target.select()}/></details>
         </div>
         <div className="actions"><p role="status">{message || guidance()}</p>
-          <div className="row"><button className={inputActions?'':'primary'} disabled={!ready} onClick={copy}><Copy/>复制任务</button>
-          {inputActions && <button className="primary" disabled={!ready} onClick={insert}>插入会话草稿<ArrowRight/></button>}</div></div>
+          <div className="row"><button className={inputActions?'':'primary'} disabled={!ready} onClick={copy}><Copy/>{t('copy')}</button>
+          {!demo&&live.library&&<button disabled={!ready} onClick={trialFromPanel}>{t('trial')}</button>}
+          {!demo&&live.library&&<button className="primary" disabled={!ready||advisory||['running','paused'].includes(live.current?.state)} onClick={startFromPanel}>{t('start')}</button>}
+          {inputActions && <button className="primary" disabled={!ready} onClick={insert}>{t('insert')}<ArrowRight/></button>}</div></div>
       </aside>
     </div>
   </div>
 }
 
-function Shortcut({sessionId,inputActions,rpc}) {
+function Shortcut({sessionId,inputActions,rpc,t}) {
   const call=useCallback(async(method,p,signal)=>{
     const result=await rpc(method,{...p,sessionId},signal)
     if(!result.ok) throw Error(result.error.message)
     return result.value
   },[sessionId,rpc])
+  const live=useLibrary(call)
   const dialog = useRef(null)
   const [opened,set] = useState(false)
-  return <><button aria-label="专家团队" title="专家团队" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={()=>{set(true);dialog.current.showModal()}}><UsersRound size={16}/>专家团队</button>
+  const openDialog=useCallback(()=>{set(true);if(!dialog.current?.open) dialog.current?.showModal()},[])
+  useEffect(()=>{
+    const onKeyDown=event=>{
+      if(event.altKey&&event.key.toLowerCase()==='e'&&!event.repeat){event.preventDefault();openDialog()}
+    }
+    window.addEventListener('keydown',onKeyDown)
+    return ()=>window.removeEventListener('keydown',onKeyDown)
+  },[openDialog])
+  const active=live.current&&['running','paused'].includes(live.current.state)
+  return <><button aria-label="专家团队" title="专家团队（Alt+E）" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={openDialog}><UsersRound size={16}/>专家团队{active&&<small aria-label="有进行中的协作"> · 协作中</small>}</button>
     <dialog key={sessionId} ref={dialog} aria-label="专家团队" className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
-      {opened && <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions}/>}
+      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} t={t}/>
     </dialog></>
 }
 
@@ -314,9 +358,9 @@ export const inject = ['slots','connection','locale']
 /** @param {object} ctx DSH Web client registration scope. */
 export function apply(ctx) {
   const {slots,connection,locale}=ctx
-  const en={title:'Expert teams'}
-  ctx.effect(()=>locale.register(ns,{zh:{title:'专家团队'},en,ja:en,fr:en,es:en,de:en,ru:en,pt:en}))
+  ctx.effect(()=>locale.register(ns,{zh,en,ja:fallback,fr:fallback,es:fallback,de:fallback,ru:fallback,pt:fallback}))
+  const t=locale.bind(ns)
   const rpc=(method,p,signal)=>connection.rpc.call('/agency-teams',method,p,signal)
   const slot='conversation.input.left'
-  slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns,inject:()=>({rpc})},Shortcut))
+  slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns,inject:()=>({rpc,t})},Shortcut))
 }

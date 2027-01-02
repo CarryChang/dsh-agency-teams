@@ -11,6 +11,14 @@ export function field(value,limit=300){
   return value.trim()
 }
 
+function writeScopes(value){
+  const scopes=value??[]
+  if(!Array.isArray(scopes)||scopes.length>8||!scopes.every(scope=>typeof scope==='string'&&scope.trim()&&
+    !scope.includes('\0')&&!scope.startsWith('/')&&!/^[a-zA-Z]:[\\/]/.test(scope)&&
+    !scope.split(/[\\/]+/).includes('..'))) throw Error('写入范围必须是最多 8 个工作区内相对目录')
+  return [...new Set(scopes.map(scope=>scope.trim().replaceAll('\\','/').replace(/^\.\//,'')))].filter(Boolean)
+}
+
 /** Validate a custom specialist or list of serial stages. Each stage may run several roles.
  * @param {object} input User draft.
  * @param {object} lib Active workspace library.
@@ -24,7 +32,7 @@ export function definition(input,lib) {
     const check=field(input.check)
     const skills=input.skills??[]
     if(!Array.isArray(skills)||skills.length>8||!skills.every(s=>typeof s==='string'&&/^[a-zA-Z0-9_.-]{1,128}$/.test(s)&&s!=='dsh-agency-teams')) throw Error('请绑定最多 8 项有效的原生技能')
-    return {kind:'role',name,terms,description,check,skills:[...new Set(skills)]}
+    return {kind:'role',name,terms,description,check,skills:[...new Set(skills)],writes:writeScopes(input.writes),verification:['self','peer','lead'].includes(input.verification)?input.verification:'self'}
   }
   if(input.kind!=='flow'||!Array.isArray(input.steps)||!input.steps.length||input.steps.length>20) throw Error('工作流需要 1 至 20 个阶段')
   const steps=input.steps.map(step=>{
@@ -96,7 +104,7 @@ export function customStages(item,lib){
       const r=lib.roles.find(role=>role.id===id)||byId.get(id)
       if(!r) throw Error('工作流引用的角色已移除，请先编辑工作流')
       const methods=r.skills||[]
-      return {id,name:r.name,assignment:r.description,version:r.version,methods,skills:methods,description:r.name+' · '+step.title,
+      return {id,name:r.name,assignment:r.description,version:r.version,methods,skills:methods,writes:r.writes||[],verification:r.verification||'self',description:r.name+' · '+step.title,
         prompt:[r.description,r.check||r.output,step.check].filter(Boolean).join('。')}
     }),
   }))
@@ -118,4 +126,35 @@ export function improve(run){
   }
   const terms=teams.find(t=>t.id===run.team)?.keywords.slice(0,4).join('，')||run.name
   return {kind:'flow',name:(run.name+' · 改进版').slice(0,40),terms,steps}
+}
+
+function proposalFingerprint(item){
+  return JSON.stringify({kind:item.kind,name:item.name,terms:item.terms,steps:item.steps})
+}
+
+/** Build repeated failure signals without changing the workspace catalog.
+ * @param {object[]} history Recent session runs.
+ * @param {object} lib Workspace library used for existing proposal deduplication.
+ * @returns {object} Candidate proposals and the runs that support them.
+ */
+export function evolutionReport(history,lib){
+  const groups=new Map()
+  for(const run of history){
+    if(run.state!=='completed'||(!run.vote||run.vote>0)&&!run.stages.some(stage=>stage.retries>0)) continue
+    const item=improve(run)
+    const fingerprint=proposalFingerprint(item)
+    const current=groups.get(fingerprint)||{item,runIds:[],retries:0,negativeVotes:0}
+    current.runIds.push(run.id)
+    current.retries+=run.stages.reduce((sum,stage)=>sum+stage.retries,0)
+    if(run.vote<0) current.negativeVotes++
+    groups.set(fingerprint,current)
+  }
+  const existing=new Set(lib.drafts.map(d=>d.fingerprint||proposalFingerprint(d.item)))
+  const existingNames=new Set(lib.drafts.map(d=>d.item?.name))
+  return [...groups.values()].filter(candidate=>candidate.retries>0||candidate.negativeVotes>0).map(candidate=>({
+    ...candidate,
+    fingerprint:proposalFingerprint(candidate.item),
+    queued:existing.has(candidate.fingerprint)||existingNames.has(candidate.item.name),
+    reason:`重复验收信号：${candidate.runIds.length} 次运行，返工 ${candidate.retries} 次，负面评价 ${candidate.negativeVotes} 次`,
+  }))
 }

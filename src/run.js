@@ -20,6 +20,7 @@ const states=['pass','fail','blocked']
 export function createRun(args,lib,last,native){
   const task=field(args.task,4000)
   const choice=route(task,{...lib,policy:'smart'},last)
+  if((args.team||args.members)&&choice.clarify&&!choice.off) Object.assign(choice,{intent:'work',readOnly:false,reason:'用户指定团队'})
   if(choice.off||choice.readOnly||choice.intent==='recommend'||lib.policy==='recommend') throw Error('仅推荐模式，请使用 plan，无需启动任务')
   if(last&&!terminal.has(last.state)) throw Error('本会话已有未结束任务，请用 status 查看，继续或取消后再启动')
   const team=args.team||(args.members?undefined:choice.team)
@@ -47,12 +48,14 @@ export function createRun(args,lib,last,native){
       const missing=job.skills?.filter(skill=>!native.some(s=>s.name===skill))
       if(missing?.length) throw Error('当前会话缺少可调用的原生技能：'+missing.join('、')+'。请先检查预设和权限')
       job.name=job.name||byId.get(job.id)?.name
+      job.writes=[...(job.writes||[])]
+      job.verification=['self','peer','lead'].includes(job.verification)?job.verification:'self'
       job.state='pending'
       job.key='expert-'+randomUUID().slice(0,12)
     }
   }
   return {id:randomUUID(),team:team||'custom',name,version:personal?.version,mode:args.mode||'micro',
-    parallel:parallel&&ids.size>1,previous:choice.previous,stages,index:0,state:'running',created:Date.now()}
+    parallel:parallel&&ids.size>1,previous:choice.previous,reason:choice.reason,stages,index:0,state:'running',created:Date.now()}
 }
 
 /** Current stage as seen by the lead, with exact native call arguments.
@@ -63,9 +66,10 @@ export function createRun(args,lib,last,native){
 export function status(run,runtime){
   if(!run) return {state:'empty'}
   const s=run.stages[run.index]
-  const current={runId:run.id,revision:run.rev,name:run.name,state:run.state,stage:s.stage,total:run.stages.length,
+  const verification=s.jobs.reduce((tier,job)=>tier==='lead'||job.verification==='lead'?'lead':tier==='peer'||job.verification==='peer'?'peer':'self','self')
+  const current={runId:run.id,revision:run.rev,name:run.name,reason:run.reason,vote:run.vote,verification,state:run.state,stage:s.stage,total:run.stages.length,
     title:s.title,input:s.input,check:s.check,attempts:s.attempts,previousEvidence:run.stages[run.index-1]?.attempts.at(-1)?.evidence,
-    results:s.jobs.map(j=>({id:j.id,expert:j.name,state:j.state,child:j.child,skills:j.skills,methods:j.methods}))}
+    results:s.jobs.map(j=>({id:j.id,expert:j.name,state:j.state,child:j.child,skills:j.skills,methods:j.methods,verification:j.verification,writes:j.writes}))}
   if(run.state!=='running') return current
   const canDelegate=run.parallel&&runtime.available>0&&!s.leadOnly
   const jobs=s.jobs.filter(j=>j.state==='pending')
@@ -100,7 +104,10 @@ export function review(run,args){
   if(s.stage!==args.stage||!states.includes(args.verdict)) throw Error('请核对阶段和 pass、fail 或 blocked 结论')
   if(s.jobs.some(j=>pending.has(j.state))&&args.verdict!=='blocked') throw Error('仍有子任务尚未返回，不能提前验收')
   const evidence=field(args.evidence,1200)
-  if(evidence.length<6||/^(通过|完成|ok|done|pass|已完成|成功|无)$/i.test(evidence)) throw Error('请给出可复查的产物位置、检查方法和观察结果')
+  const tier=s.jobs.some(job=>job.verification==='lead')?'lead':s.jobs.some(job=>job.verification==='peer')?'peer':'self'
+  const minimum=tier==='lead'?24:tier==='peer'?12:6
+  if(evidence.length<minimum||/^(通过|完成|ok|done|pass|已完成|成功|无)$/i.test(evidence)) throw Error('请给出符合验证等级的产物位置、检查方法和观察结果')
+  if(tier==='lead'&&args.verifier!=='lead') throw Error('该阶段需要 lead 验证者提交验收')
   if(args.target&&!s.jobs.some(j=>j.id===args.target)) throw Error('返工对象不属于当前阶段')
   if(args.verdict==='pass'&&s.jobs.some(j=>j.state==='failed'||j.state==='unknown')) throw Error('有失败或状态未知的任务，请先核实并提交返工或阻塞记录')
   s.attempts.push({at:Date.now(),verdict:args.verdict,evidence,target:args.target})
@@ -155,7 +162,8 @@ export async function dispatch(ctx,exec,args,run,runtime,io){
   if(!jobs.length) throw Error('没有尚未派发的任务')
   const calls=jobs.map(j=>{
     j.state='submitted'
-    const prompt=[j.prompt,'本阶段必要输入：'+handoff,'验收要求：'+s.check,
+    const prompt=[j.prompt,'本阶段必要输入：'+handoff,'验收要求：'+s.check,'验证等级：'+j.verification,
+      j.writes?.length?'宿主允许写入范围（工作区相对目录）：'+j.writes.join('、'):'宿主禁止该专家写入文件',
       j.skills?.length?'按需用原生 skill 加载：'+j.skills.join('、'):'',
       '此委派仅允许只读分析。不要修改文件、对外发送或再委派。返回可复核的证据和未验证项。'].filter(Boolean).join('\n')
     return {type:'tool-call',id:randomUUID(),name:'subagent',arguments:JSON.stringify({name:j.key,description:j.description,prompt})}

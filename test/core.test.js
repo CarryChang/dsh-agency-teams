@@ -37,6 +37,7 @@ test('recommendations are deterministic and report no match',()=>{
   assert.equal(query({action:'recommend',task:'写公众号和小红书推文'}).teams[0].id,'media')
   assert.equal(recommend('DSH 插件发布')[0].team.id,'launch')
   assert.deepEqual(recommend('surprise'),[])
+  assert.deepEqual(recommend('dsh 状态查询'),[])
 })
 test('teams default to multi-agent, one role and explicit opt-out stay local',()=>{
   const result=query({action:'plan',team:'mvp',members:'product-manager',parallel:true,task:'测试'})

@@ -1,6 +1,6 @@
 # DSH Agency Teams · 专家团队
 
-**[中文指南](README.zh-CN.md) · [Try the interactive demo](https://carrychang.github.io/dsh-agency-teams/) · [Install package](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz) · [Offline demo](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams.html) · [Release & checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v2.0.0)**
+**[中文指南](README.zh-CN.md) · [Try the interactive demo](https://carrychang.github.io/dsh-agency-teams/) · [Install package](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams-3.0.0.tgz) · [Offline demo](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams.html) · [Release & checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.0.0)**
 
 Turn a request in DeepSeek Harness into a team, a sequence of tasks and a record of what passed review. The plugin works from chat. Open **专家团队** beside the composer when you want to change the plan, watch a handoff or build your own specialists.
 
@@ -12,13 +12,13 @@ Turn a request in DeepSeek Harness into a team, a sequence of tasks and a record
 
 ## Install in DSH Web
 
-Use DeepSeek Harness 0.4.0-rc.1. Download the [tarball](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz) and [SHA-256](https://github.com/CarryChang/dsh-agency-teams/releases/download/v2.0.0/dsh-agency-teams-2.0.0.tgz.sha256) into a stable directory. Run this command there and restart Web.
+Use DeepSeek Harness 0.4.0-rc.1. Download the [tarball](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams-3.0.0.tgz) and [SHA-256](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.0/dsh-agency-teams-3.0.0.tgz.sha256) into a stable directory. Run this command there and restart Web.
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-2.0.0.tgz
+dsh plugin --profile web add ./dsh-agency-teams-3.0.0.tgz
 ```
 
-**Upgrading from 1.0** · Use the composer button for the full workspace. The sidebar entry has been removed. Existing browser favorites and named rosters stay available on the same origin. Version 2 adds local SQLite storage and chat suggestions. Select **进化 → 手动** for explicit team requests only.
+**Upgrading from 1.0** · Use the composer button for the full workspace. The sidebar entry has been removed. Existing browser favorites and named rosters stay available on the same origin. Version 3 adds host-enforced write scopes, self/peer/lead verification, cross-tab subscriptions, localized controls, `/experts`, and a no-side-effect trial run. Select **进化 → 手动** for explicit team requests only.
 
 ## Start with a conversation
 
@@ -35,6 +35,14 @@ dsh plugin --profile web add ./dsh-agency-teams-2.0.0.tgz
 - **Your own workflows.** In **我的团队**, create a role, bind available native Skills, define its acceptance criteria and arrange roles into stages. Edit a saved definition or restore an earlier revision as a new version.
 - **Visible handoffs.** The lead checks evidence before advancing. Failed work can return to the responsible role up to three times. Acknowledgment, return and acceptance have separate states. Pause and cancel affect future scheduling. Manage running children in DSH.
 - **Local improvements.** Confirmed feedback helps order close matches. Rework can produce a draft with an additional review or a revised personal checklist. The owner approves changes. Turn learning off or clear scores in **进化**.
+
+The current upgrade also makes routing and panel actions easier to understand. A vague request such as “review this” asks whether the target is code or a plan before suggesting a team. After the target is clear, the panel can start the selected team directly, preserves draft input when reopened, shows the routing reason in progress, and offers a handoff to the lead when an expert result needs verification.
+
+Version 3 adds `writes` and `verification` to personal role definitions. Empty `writes` keeps a role read-only. A declared directory is checked by the host for file-write intents. `self` keeps the legacy evidence threshold, `peer` requires a stronger evidence record, and `lead` requires the lead verifier. Use `/experts` to discover teams from chat. **一键试跑** calculates the same assignments and acceptance path without starting a child, calling an external tool, writing a file, or saving run history. Browser tabs subscribe through `BroadcastChannel` with a storage-event fallback.
+
+The **Evolution** tab also absorbs repeated rework and negative feedback into a deduplicated proposal queue. Run `agency_team` with `evolve` to inspect recent completed runs and create proposals with supporting run IDs and signal counts. A workspace owner must adopt a proposal before it changes a workflow. This follows the confirmation-first and repeated-signal principles from `dsh-memory-evolve-main` without importing its long-term memory, todo, or external CLI subsystems.
+
+The **工作区备份** section in **进化** exports and imports JSON. Import replaces custom experts and workflows while keeping session history. Keep backup files in a trusted location and review the source before importing.
 
 ## Execution and data
 

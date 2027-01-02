@@ -28,7 +28,7 @@ export const teams = [
     'engineering-software-architect': '核对接口兼容性和模块职责',
     'testing-test-results-analyzer': '核对现有测试证据，列出未覆盖行为',
   }),
-  recipe('launch', 'DSH 插件发布', '核对插件加载、隔离安装与发布说明', 'dsh 插件 发版 发布包 github tgz 版本发布', {
+  recipe('launch', 'DSH 插件发布', '核对插件加载、隔离安装与发布说明', '插件 发版 发布包 github tgz 版本发布', {
     'engineering-developer-tooling-engineer': '检查清单、Cordis 注册、版本范围和构建产物',
     'dsh-verification': '用实际安装包验证入口可用，卸载后确认入口消失',
     'engineering-devops-automator': '在临时配置验证安装、启动、卸载与回退',

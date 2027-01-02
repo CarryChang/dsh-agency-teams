@@ -8,6 +8,10 @@ const explain=/怎么拼|什么意思|是什么|解释一下|有什么区别|怎
 const follow=/刚才|上次|上一个|上一版|接着|继续|其他不动|只改|重新验收|沿用|再改|接下来|上一轮|上面的|这份结果|previous|continue\b/i
 const explicit=/专家团|组队|请.{0,4}专家|调用专家|协同完成|agency_team|^\/dsh-agency-teams/i
 const solo=/parallel=false|单人|单个?\s*agent|不(?:用|要|启用)并行|禁止委派|不要委派|不(?:用|要).{0,3}子\s*agent/i
+const ambiguous=/评审|审查|分析|设计/
+const codeObject=/代码|代码变更|diff|\bpr\b|合并|接口兼容|回归风险|补丁/
+const reviewObject=/方案|规划|需求|设计|计划|文档/
+const taskObject=/代码|方案|需求|网页|界面|页面|数据|指标|产品|文档|接口|架构|流程|营销|Excel|PDF|PPT|插件|发布|工单|测试|技能|推理|GPU|模型/
 
 /** Prefer direct answers and user limits over keyword matches.
  * @param {string} task Direct user text.
@@ -22,10 +26,18 @@ export function route(task,lib,last) {
   if(!text||(!manual&&explain.test(text))) return {intent:'direct',readOnly:true}
   const onlyPlan=previewOnly(text)||lib.policy==='recommend'
   const parallel=!solo.test(text)
+  if(!manual&&ambiguous.test(text)&&!codeObject.test(text)&&!taskObject.test(text)) {
+    return {intent:'direct',readOnly:true,clarify:true,question:'要对代码还是方案进行评审？',parallel}
+  }
+  if(!manual&&/评审|审查/.test(text)&&reviewObject.test(text)&&!codeObject.test(text)) {
+    return {intent:'direct',readOnly:true,clarify:true,question:'要对代码还是方案进行评审？',parallel}
+  }
   const continuation=last&&follow.test(text)
   const saved=personalMatches(lib,text)[0]
   const templates=recommend(text)
-  if(lib.learning) templates.sort((a,b)=>b.score-a.score||((lib.scores[b.team.id]||0)-(lib.scores[a.team.id]||0)))
+  if(lib.learning) templates.sort((a,b)=>b.score-a.score||
+    ((lib.scores[b.team.id]||0)+b.team.ids.reduce((sum,id)=>sum+(lib.roleScores?.[id]||0),0))-
+    ((lib.scores[a.team.id]||0)+a.team.ids.reduce((sum,id)=>sum+(lib.roleScores?.[id]||0),0)))
   const best=templates[0]
   let team=best?.team.id
   let name=best?.team.name
@@ -49,8 +61,9 @@ export function route(task,lib,last) {
     }
   }
   if(!team&&!manual) return {intent:'direct',readOnly:onlyPlan,parallel}
-  const strong=saved||continuation||manual||best?.team.steps||best?.matches.some(word=>word.length>2)||
-    /排查|复现|修复|写|制作|整理|生成|实现|分析.{1,10}数据|开发|评审|验证|优化|审查|改造|设计.{1,8}页面|创建|研究.{2,}|对比|导出|汇报|调研|检查|部署|帮我/.test(text)
+  const directAction=/排查|复现|修复|写|制作|整理|生成|实现|开发|验证|优化|改造|创建|对比|导出|汇报|调研|部署|发布|帮我/
+  const strong=saved||continuation||manual||best?.team.steps||best?.matches.filter(word=>word.length>2).length>1||
+    codeObject.test(text)||(directAction.test(text)&&(!ambiguous.test(text)||taskObject.test(text)))
   if(!strong&&lib.policy!=='active') return {intent:'direct',readOnly:onlyPlan,parallel}
   const intent=onlyPlan?'recommend':'work'
   return {intent,team,name,reason,parallel,previous:continuation?last.id:undefined}
@@ -62,7 +75,7 @@ export function route(task,lib,last) {
  * @returns {string} An empty string leaves ordinary questions alone.
  */
 export function hint(choice,last){
-  if(choice.intent==='direct') return ''
+  if(choice.intent==='direct') return choice.clarify?'专家协作建议：'+choice.question:''
   const lines=['专家协作建议（不增加用户授权）。']
   if(choice.team&&choice.team!=='custom') lines.push('匹配 ID '+choice.team+'。')
   if(choice.previous) lines.push('先用 agency_team status 查看同会话记录，仅处理变化，核实旧成果仍可复用。')

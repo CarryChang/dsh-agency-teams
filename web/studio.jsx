@@ -31,12 +31,15 @@ function Stage({data,index,people,change,drop,move,count}){
   </article>
 }
 
-export function Studio({live,draft,edit,choose}){
+export function Studio({live,draft,edit,choose,t=(key)=>key}){
   const {act,library:lib}=live
   const [native,set]=useState()
   const [q,filter]=useState('')
   const [saving,lock]=useState(false)
   const item=draft?.item
+  const identity=JSON.stringify({key:draft?.key,from:draft?.from,id:item?.id,kind:item?.kind})
+  const [base,setBase]=useState(()=>({identity,json:JSON.stringify(item)}))
+  useEffect(()=>setBase({identity,json:JSON.stringify(item)}),[identity])
   const people=[...lib.roles,...roles]
   const refresh=()=>act('native').then(set)
   useEffect(()=>{if(item?.kind==='role') refresh()},[item?.kind])
@@ -49,7 +52,7 @@ export function Studio({live,draft,edit,choose}){
     if(ok) edit()
   }
   if(!item) return <>
-    <div className="row wrap heading"><h2>工作区专家与流程</h2><button className="end" onClick={()=>edit(blank('role'))}><Plus/>创建专家</button><button className="primary" onClick={()=>edit(blank('flow'))}><Plus/>创建流程</button></div>
+    <div className="row wrap heading"><h2>{t('workspaceExperts')||'工作区专家与流程'}</h2><button className="end" onClick={()=>edit(blank('role'))}><Plus/>{t('createExpert')||'创建专家'}</button><button className="primary" onClick={()=>edit(blank('flow'))}><Plus/>{t('createFlow')||'创建流程'}</button></div>
     <p>专家可绑定 DSH 原生 Skill。将多位专家放在同一阶段即可安排并行工作。</p>
     {[...lib.flows,...lib.roles].map(r=><article key={r.id} className="saved">
       <strong>{r.name} · v{r.version}</strong>
@@ -67,8 +70,12 @@ export function Studio({live,draft,edit,choose}){
   </>
   const role=item.kind==='role'
   const results=native?.filter(s=>(s.name+s.description).toLowerCase().includes(q.toLowerCase()))
+  function abandon(){
+    if(JSON.stringify(item)!==base.json&&!window.confirm('放弃当前编辑？未保存的内容会丢失。')) return
+    edit()
+  }
   return <>
-    <div className="row wrap"><h2>{draft.from?'恢复 v'+draft.from:item.id?'编辑':'创建'}{role?'专家':'工作流'}</h2><button className="end" onClick={()=>edit()}>放弃编辑</button></div>
+    <div className="row wrap"><h2>{draft.from?'恢复 v'+draft.from:item.id?'编辑':'创建'}{role?'专家':'工作流'}</h2><button className="end" onClick={abandon}>{t('abandon')||'放弃编辑'}</button></div>
     <label className="field">名称<input value={item.name} maxLength={40} onChange={e=>patch({name:e.target.value})}/></label>
     <label className="field">触发词<input value={item.terms} maxLength={160} placeholder="用逗号分隔，留空时按名称匹配" onChange={e=>patch({terms:e.target.value})}/></label>
     {role?<><label className="field">职责<textarea aria-label="职责" maxLength={600} value={item.description} onChange={e=>patch({description:e.target.value})}/></label>
