@@ -43,7 +43,7 @@ function read() {
   catch { return preferences() }
 }
 
-export function Panel({ close, inputActions, call, demo=false, live:sharedLive, open=false, t=(key)=>key }) {
+export function Panel({ close, inputActions, call, demo=false, live:sharedLive, open=false, initialTask='', t=(key)=>key }) {
   const localLive=useLibrary(call,!sharedLive)
   const live=sharedLive||localLive
   const [draft,change]=useState(null)
@@ -65,7 +65,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   React.useEffect(()=>{if(!visited&&live.current&&['running','paused'].includes(live.current.state)) setTab('live')},[live.current?.id,visited])
   const [allGroups,expand] = useState(false)
   const sample=demo?teams.find(t=>t.id==='feature'):null
-  const [task,setTask] = useState(sample?'给订单系统增加批量导出功能，补齐权限与空结果测试。':'')
+  const [task,setTask] = useState(sample?'给订单系统增加批量导出功能，补齐权限与空结果测试。':initialTask.trim())
   const [mode,setMode] = useState('micro')
   const [parallel,setParallel] = useState(true)
   const [ids,setIds] = useState(sample?.ids||[])
@@ -84,8 +84,11 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   const output = useRef(null)
   const taskField = useRef(null)
   useEffect(()=>{
-    if(open) requestAnimationFrame(()=>taskField.current?.focus())
-  },[open])
+    if(open) {
+      if(!task.trim()&&initialTask.trim()) setTask(initialTask.trim().slice(0,4000))
+      requestAnimationFrame(()=>taskField.current?.focus())
+    }
+  },[open,initialTask])
   const results = tab==='roles' ? search(q,dept).filter(r => !stars || prefs.favorites.includes(r.id)) : []
   const directory=tab==='skills' ? catalog(filter,external,page+1) : null
   const visibleTeams=teams.filter(t=>[t.name,t.goal,...t.keywords,...t.ids.map(id=>byId.get(id).name)].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
@@ -346,13 +349,14 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   </div>
 }
 
-function Shortcut({sessionId,inputActions,rpc,t}) {
+function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
   const call=useCallback(async(method,p,signal)=>{
     const result=await rpc(method,{...p,sessionId},signal)
     if(!result.ok) throw Error(result.error.message)
     return result.value
   },[sessionId,rpc])
   const live=useLibrary(call)
+  const input=useInput()
   const dialog = useRef(null)
   const [opened,set] = useState(false)
   const openDialog=useCallback(()=>{set(true);if(!dialog.current?.open) dialog.current?.showModal()},[])
@@ -366,7 +370,7 @@ function Shortcut({sessionId,inputActions,rpc,t}) {
   const active=live.current&&['running','paused'].includes(live.current.state)
   return <><button aria-label="专家团队" title="专家团队（Alt+E）" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={openDialog}><UsersRound size={16}/>专家团队{active&&<small aria-label="有进行中的协作"> · 协作中</small>}</button>
     <dialog key={sessionId} ref={dialog} aria-label="专家团队" className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
-      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} t={t}/>
+      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} initialTask={input.draft} t={t}/>
     </dialog></>
 }
 
