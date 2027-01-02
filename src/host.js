@@ -15,6 +15,8 @@ const editable=new Set(['save','restore','remove','settings','adopt','dismiss','
 const privileged=new Set(['start','dispatch','review','propose','evolve','pause','resume','cancel'])
 const modes=new WeakMap()
 const writeOperations=new Set(['fs/write-intent','fs/edit-intent','fs/delete-intent'])
+const sessionRecordType='plugin:dsh-agency-teams/session'
+let sessionStoreLoader
 const pausedPlan=agent=>{
   const plan=agent.ctx?.get('planMode')?.get(agent)
   if(plan) return plan.active||plan.pending
@@ -28,6 +30,39 @@ const pausedPlan=agent=>{
   }
   modes.set(session,{seq:session.seq,active})
   return active
+}
+
+async function appendSessionRecord(session,record){
+  if(!session||typeof session.id!=='string') return false
+  try {
+    sessionStoreLoader ??= import('@deepseek-ai/dsh-session-store')
+    const {appendPluginRecord}=await sessionStoreLoader
+    appendPluginRecord(session,sessionRecordType,{...record,at:Date.now()})
+    return true
+  } catch (error) {
+    // Standalone unit tests may omit dsh-session-store. The workspace store remains authoritative there.
+    return false
+  }
+}
+
+function sessionBridge(session){
+  const records=[]
+  if(typeof session?.snapshotEvents==='function') {
+    for(const event of session.snapshotEvents()) {
+      if(event?.type===sessionRecordType&&event.data&&typeof event.data==='object') records.push(event.data)
+    }
+  }
+  let selected
+  let started
+  let trial
+  let feedback
+  for(const record of records) {
+    if(record.kind==='selected') selected=record
+    if(record.kind==='started') started=record
+    if(record.kind==='trial') trial=record
+    if(record.kind==='feedback') feedback=record
+  }
+  return {records:records.slice(-100),selected:selected||null,started:started||null,trial:trial||null,feedback:feedback||null}
 }
 
 async function nativeSkills(ctx,agent,signal){
@@ -394,11 +429,15 @@ export function coordinator(ctx,options={}){
       const lib=editable.has(method)?store.library(space):store.routing(space)
       if(method==='trial'){
         const value=await execute({action:'trial',task:p.task,team:p.team,members:p.members,mode:p.mode,parallel:p.parallel},{agent,signal,ui:true})
+        const linked=await appendSessionRecord(session,{kind:'trial',runId:value?.id||null,team:p.team||null,members:p.members||'',mode:p.mode||'micro',parallel:p.parallel!==false})
+        value.sessionLinked=linked
         return {ok:true,value}
       }
       if(method==='start'){
         const value=await execute({action:'start',task:p.task,team:p.team,members:p.members,mode:p.mode,parallel:p.parallel},{agent,signal,ui:true})
         if(typeof agent.inject==='function'&&typeof options.createUserMessage==='function') agent.inject(options.createUserMessage({source:{kind:'agency-routing',form:'ui-start'},content:[{type:'text',text:'用户已从专家团队面板启动任务。请用 agency_team status 查看进度，按阶段核实结果并提交 review。'}]}))
+        const linked=await appendSessionRecord(session,{kind:'started',runId:value?.id||null,team:p.team||null,members:p.members||'',mode:p.mode||'micro',parallel:p.parallel!==false,task:typeof p.task==='string'?p.task.slice(0,4000):''})
+        value.sessionLinked=linked
         return {ok:true,value}
       }
       if(method==='watch'){
@@ -423,8 +462,13 @@ export function coordinator(ctx,options={}){
       if(method==='native') return {ok:true,value:await nativeSkills(ctx,agent,signal)}
       if(method==='version') return {ok:true,value:store.version(space,field(p.id,60),p.version)}
       if(method==='snapshot'){
-        const value={library:lib,history:store.history(space,sid).map(visible)}
+        const value={library:lib,history:store.history(space,sid).map(visible),session:sessionBridge(session)}
         return {ok:true,value}
+      }
+      if(method==='select'){
+        const members=typeof p.members==='string'?p.members.split(',').map(id=>id.trim()).filter(Boolean).slice(0,8):[]
+        const linked=await appendSessionRecord(session,{kind:'selected',team:typeof p.team==='string'&&p.team?p.team:null,members,mode:p.mode||'micro',parallel:p.parallel!==false})
+        return {ok:true,value:{sessionLinked:linked}}
       }
       if(method==='export') return {ok:true,value:store.export(space,sid)}
       if(method==='import'){
@@ -466,6 +510,7 @@ export function coordinator(ctx,options={}){
           io.save(current)
         }
       } else if(editable.has(method)){
+        let feedbackRecord
         store.atomic(()=>{
           edit(store,space,lib,method,p)
           if(method==='feedback'){
@@ -477,9 +522,11 @@ export function coordinator(ctx,options={}){
             store.vote(space,io.sid,current.id,p.vote)
             current.vote=p.vote
             io.save(current)
+            feedbackRecord={kind:'feedback',runId:current.id,vote:p.vote}
           }
           store.save(space,lib)
         })
+        if(feedbackRecord) await appendSessionRecord(session,feedbackRecord)
         notify(space)
       } else throw Error('未知专家操作')
       return {ok:true,value:true}

@@ -83,12 +83,25 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   const list = useRef(null)
   const output = useRef(null)
   const taskField = useRef(null)
+  const hydratedSession = useRef(false)
   useEffect(()=>{
     if(open) {
       if(!task.trim()&&initialTask.trim()) setTask(initialTask.trim().slice(0,4000))
       requestAnimationFrame(()=>taskField.current?.focus())
     }
   },[open,initialTask])
+  useEffect(()=>{
+    if(hydratedSession.current||!live.session) return
+    const selection=live.session.selected
+    if(selection) {
+      const next=Array.isArray(selection.members)?selection.members.filter(id=>byId.has(id)).slice(0,maxMembers):[]
+      if(next.length) setIds(next)
+      if(selection.team) setTemplate(teams.find(team=>team.id===selection.team)||null)
+      if(Object.hasOwn(modes,selection.mode)) setMode(selection.mode)
+      if(typeof selection.parallel==='boolean') setParallel(selection.parallel)
+    }
+    hydratedSession.current=true
+  },[live.session])
   const results = tab==='roles' ? search(q,dept).filter(r => !stars || prefs.favorites.includes(r.id)) : []
   const directory=tab==='skills' ? catalog(filter,external,page+1) : null
   const visibleTeams=teams.filter(t=>[t.name,t.goal,...t.keywords,...t.ids.map(id=>byId.get(id).name)].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
@@ -131,6 +144,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
     setIds(next)
     setTemplate(recipe)
     if (recipe && (!task.trim() || task===template?.goal)) setTask(recipe.goal)
+    if(!demo&&live.library) void live.act('select',{team:recipe?.id,members:next.join(','),mode,parallel})
     notify('')
     show(false)
     save(false)
@@ -208,7 +222,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   }
   return <div className="dat">
     <style>{css}</style>
-    <header><UsersRound size={21}/><h1>专家团队</h1><span>{roles.length} 位专家 · {departments.length} 个部门</span>
+    <header><UsersRound size={21}/><h1>专家团队</h1><span>{roles.length} 位专家 · {departments.length} 个部门</span>{live.session&&<small>· {t('sessionLinked')}</small>}
       {close ? <button className="end icon" aria-label="关闭专家团队" onClick={close}><X/></button> : <small className="end">示例数据 · 不调用模型</small>}</header>
     <div className="workspace">
       <section className="browse">
