@@ -86,7 +86,8 @@ export class AgencyStore {
   }
   library(space) {
     const row=this.statement('SELECT data FROM library WHERE space=?').get(space)
-    const value=row?JSON.parse(row.data):{rev:0,policy:'smart',learning:true,roles:[],flows:[],drafts:[],scores:{}}
+    const value=row?JSON.parse(row.data):{rev:0,policy:'smart',proactive:true,learning:true,roles:[],flows:[],drafts:[],scores:{}}
+    if(typeof value.proactive!=='boolean') value.proactive=true
     if(this.schemaVersion>=2) {
       value.roleScores=this.roleScores(space)
       const ignored=new Set(this.statement('SELECT key FROM dismissed WHERE space=?').all(space).map(row=>row.key))

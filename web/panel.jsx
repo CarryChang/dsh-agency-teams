@@ -431,11 +431,12 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
         if(!result.ok) return
         const decision=result.value?.decision
         const top=result.value?.teams?.[0]
-        if(!top||!['work','recommend'].includes(decision?.intent)||decision?.clarify||decision?.off) return
+        const relevance=result.value?.relevance
+        if(!top||!['work','recommend'].includes(decision?.intent)||decision?.clarify||decision?.off||relevance?.relevant===false) return
         const signature=[sessionId,key,top.id].join('|')
         if(lastSuggestion.current===signature) return
         lastSuggestion.current=signature
-        const next={task,team:top.id,members:top.ids||[],name:top.name,goal:top.goal,reason:decision.reason||top.matches?.join('、')||''}
+        const next={task,team:top.id,members:top.ids||[],name:top.name,goal:top.goal,reason:decision.reason||relevance?.signals?.[0]||top.matches?.join('、')||'',score:relevance?.score||decision.confidence||0}
         setSuggestion(next)
         void rpc('recommendation',{sessionId,kind:'suggested',task,team:next.team,members:next.members.join(','),reason:next.reason},controller.signal)
       } catch(error) { if(!controller.signal.aborted) setSuggestion(null) }

@@ -99,8 +99,9 @@ function visible(run){
 function edit(store,space,lib,action,p){
   if(p.libRev!==lib.rev) throw Error('内容已更新，请先刷新')
   if(action==='settings'){
-    if(!['manual','smart','active','recommend'].includes(p.policy)||typeof p.learning!=='boolean') throw Error('未知协作设置')
+    if(!['manual','smart','active','recommend'].includes(p.policy)||typeof p.learning!=='boolean'||(p.proactive!==undefined&&typeof p.proactive!=='boolean')) throw Error('未知协作设置')
     lib.policy=p.policy
+    lib.proactive=p.proactive===undefined?lib.proactive!==false:p.proactive
     lib.learning=p.learning
   }
   if(action==='save'){
@@ -178,6 +179,7 @@ function importWorkspace(store,space,lib,payload){
   }
   if(['manual','smart','active','recommend'].includes(source.policy)) next.policy=source.policy
   if(typeof source.learning==='boolean') next.learning=source.learning
+  if(typeof source.proactive==='boolean') next.proactive=source.proactive
   store.clearRoleScores(space)
   store.save(space,next)
   return next
@@ -286,7 +288,7 @@ export function coordinator(ctx,options={}){
       const choice=route(text,lib,last)
       denied.set(agent,{readOnly:choice.readOnly||choice.intent==='recommend'||pausedPlan(agent),parallel:choice.parallel,
         off:choice.off})
-      if((choice.intent==='direct'&&!choice.clarify)||pausedPlan(agent)||text.includes('调用 agency_team 的 start')) return decision
+      if((choice.intent==='direct'&&!choice.clarify)||lib.proactive===false||pausedPlan(agent)||text.includes('调用 agency_team 的 start')) return decision
       const scope=agent.ctx?.get('tools')||ctx.tools
       if(!scope.getRegistration?.('agency_team',agent)) return decision
       const message=options.createUserMessage({source:{kind:'agency-routing',form:'instructions'},
@@ -333,9 +335,12 @@ export function coordinator(ctx,options={}){
       return {total:entries.length,page,items:entries.slice((page-1)*12,page*12).map(({id,kind,name,terms,version})=>({id,kind,name,terms,version}))}
     }
     if(action==='recommend'){
+      if(lib.proactive===false) return {decision:{intent:'direct',off:true,reason:'工作区已关闭主动推荐'},teams:[],members:[]}
       const decision=route(field(args.task,4000),lib,run)
       if(decision.intent==='direct') return {decision,teams:[],members:[]}
-      return {...query(args,ctx,exec),decision,personal:personalMatches(lib,args.task).slice(0,3).map(m=>m.item)}
+      const threshold=lib.policy==='active'?.35:.55
+      const relevant=decision.confidence>=threshold
+      return {...query(args,ctx,exec),decision,relevance:{score:decision.confidence,threshold,relevant,signals:decision.signals||[]},personal:personalMatches(lib,args.task).slice(0,3).map(m=>m.item)}
     }
     if(action==='evolve'){
       const candidates=evolutionReport(io.store.history(space,agent.session.id),lib)

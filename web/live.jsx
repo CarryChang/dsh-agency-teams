@@ -135,7 +135,7 @@ export function Timeline({live,clone,demo,insert,t=(key)=>key}){
 export function Evolution({live,edit,t=(key)=>key}){
   const {library:lib,act}=live
   const backupInput=useRef(null)
-  const change=patch=>act('settings',{policy:lib.policy,learning:lib.learning,...patch})
+  const change=patch=>act('settings',{policy:lib.policy,proactive:lib.proactive!==false,learning:lib.learning,...patch})
   async function exportBackup(){
     const backup=await act('export')
     if(!backup) return
@@ -167,6 +167,8 @@ export function Evolution({live,edit,t=(key)=>key}){
     <label className="field">对话协作<select value={lib.policy} onChange={e=>change({policy:e.target.value})}>
       <option value="smart">智能 · 匹配明确任务</option><option value="active">积极 · 也提示弱匹配</option><option value="recommend">只推荐 · 不启动调度</option><option value="manual">手动 · 仅响应明确点名</option>
     </select></label>
+    <label className="row heading"><input type="checkbox" checked={lib.proactive!==false} onChange={e=>change({proactive:e.target.checked})}/>在当前会话主动显示相关专家建议</label>
+    <p>关闭后仍可手动打开专家团队，也不会影响明确点名的专家协作。</p>
     <label className="row heading"><input type="checkbox" checked={lib.learning} onChange={e=>change({learning:e.target.checked})}/>根据评价调整推荐，返工后生成改进草案</label>
     <p>评分只在相近匹配中生效。关闭后保留原评分，停止使用和更新评分。</p>
     <button disabled={!Object.keys(lib.scores).length} onClick={()=>window.confirm('清空本工作区的推荐评分？')&&act('clearScores')}>清空评分</button>

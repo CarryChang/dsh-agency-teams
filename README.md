@@ -1,6 +1,6 @@
 # DSH Agency Teams
 
-**[Chinese guide](README.zh-CN.md) · [Try the interactive demo](https://carrychang.github.io/dsh-agency-teams/) · [Install package](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams-3.3.0.tgz) · [Offline demo](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams.html) · [Release & checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.3.0)**
+**[Chinese guide](README.zh-CN.md) · [Try the interactive demo](https://carrychang.github.io/dsh-agency-teams/) · [Install package](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz) · [Offline demo](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams.html) · [Release & checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.3.1)**
 
 Turn a request in DeepSeek Harness into a team, a sequence of tasks and a record of what passed review. The plugin works from chat. Open **Agency Teams** beside the composer when you want to change the plan, watch a handoff or build your own specialists.
 
@@ -12,10 +12,10 @@ State a goal in a DSH conversation, assemble a team as needed, collaborate in pa
 
 ## Install in DSH Web
 
-Use DeepSeek Harness 0.4.0-rc.1. Download the [tarball](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams-3.3.0.tgz) and [SHA-256](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.0/dsh-agency-teams-3.3.0.tgz.sha256) into a stable directory. Run this command there and restart Web.
+Use DeepSeek Harness 0.4.0-rc.1. Download the [tarball](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz) and [SHA-256](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz.sha256) into a stable directory. Run this command there and restart Web.
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-3.3.0.tgz
+dsh plugin --profile web add ./dsh-agency-teams-3.3.1.tgz
 ```
 
 **Upgrading from 1.0** · Use the composer button for the full workspace. The sidebar entry has been removed. Existing browser favorites and named rosters stay available on the same origin. Version 3 adds host-enforced write scopes, self/peer/lead verification, cross-tab subscriptions, localized controls, `/experts`, and a no-side-effect trial run. Select **Evolution → Manual** for explicit team requests only.
@@ -37,6 +37,7 @@ dsh plugin --profile web add ./dsh-agency-teams-3.3.0.tgz
 - **Direct start.** When the panel is opened from DSH Web, **Confirm and start** creates the run directly through the host. Copying or inserting a chat command remains available as a fallback for planning-only or disconnected contexts.
 - **Session-linked workspace.** Team selection, trial runs, starts and feedback are recorded as plugin-owned Session records. Reopening the panel restores the selected team for the current conversation while the workspace library remains shared across sessions.
 - **Proactive recommendations.** When the current composer draft strongly matches a team, a session-aware suggestion appears beside the composer with its reason. Accepting it opens a prefilled team workspace, while dismiss and snooze controls prevent repeated interruptions.
+- **Recommendation controls.** In **Evolution**, enable or disable proactive suggestions independently from smart, active, recommend-only and manual routing. The card shows its match evidence and respects the current conversation's running task.
 - **Visible handoffs.** The lead checks evidence before advancing. Failed work can return to the responsible role up to three times. Acknowledgment, return and acceptance have separate states. Pause and cancel affect future scheduling. Manage running children in DSH.
 - **Local improvements.** Confirmed feedback helps order close matches. Rework can produce a draft with an additional review or a revised personal checklist. The owner approves changes. Turn learning off or clear scores in **Evolution**.
 
