@@ -1,7 +1,9 @@
 /** Recorded chat and native lifecycle cases. No model key required. */
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync,readdirSync,rmSync} from 'node:fs'
+import {mkdtempSync,readdirSync,readFileSync,rmSync} from 'node:fs'
+import {createRequire} from 'node:module'
+import {runInNewContext} from 'node:vm'
 import {DatabaseSync} from 'node:sqlite'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -10,7 +12,8 @@ import {AgencyStore} from '../src/store.js'
 import {route} from '../src/intent.js'
 import {createRun,review} from '../src/run.js'
 import {teams,plan} from '../src/core.js'
-import {readFileSync} from 'node:fs'
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
 
 function rig(t){
   const hooks={},children=[],calls=[]
@@ -281,12 +284,31 @@ test('all scenarios reach acceptance, attempts stop at the retry ceiling',()=>{
   assert.equal(route('只要方案，检查 Excel',lib).intent,'recommend')
 })
 
-test('composer and blank-home entries stay inside the conversation surfaces',()=>{
-  const src=readFileSync('web/panel.jsx','utf8')
-  assert.match(src,/conversation\.input\.left/)
-  assert.match(src,/conversation\.hero\.headline/)
-  assert.match(src,/uiWorkspace\.startSession/)
-  assert.match(src,/sessionStorage/)
-  assert.doesNotMatch(src,/sidebar\.panellist|slots.inject\('main'/)
+test('the Web client renders one composer shortcut and reads the current session draft',()=>{
+  const entries=[]
+  let messages
+  const t=key=>messages.zh[key]
+  const ctx={
+    effect:setup=>setup(),
+    inject:(_deps,setup)=>setup(ctx),
+    slots:{
+      inject:(_name,setup)=>setup(),
+      register:(entry,component)=>entries.push({...entry,component}),
+    },
+    locale:{register:(_ns,dict)=>{messages=dict},bind:()=>t},
+  }
+  const loader={load:({factory})=>factory(createRequire(import.meta.url)).apply(ctx)}
+  runInNewContext(readFileSync('lib/client.js','utf8'),{window:{__ModuleLoader__:loader}})
+  assert.deepEqual(entries.map(e=>e.name),['conversation.input.left'])
+  const [entry]=entries
+  assert.equal(entry.order,36)
+  const markup=renderToStaticMarkup(createElement(entry.component,{
+    ...entry.inject(),t,sessionId:'session-1',useInput:select=>select({draft:'Review my draft'}),
+  }))
+  const shortcut=markup.split('<dialog')[0]
+  assert.match(shortcut,/aria-label="专家团队"/)
+  assert.match(shortcut,/data-hint="专家团队 \(Alt\+E\)"/)
+  assert.match(shortcut,/<button [^>]*><svg.*?<\/svg><\/button>/)
+  assert.match(markup,/<textarea [^>]*>Review my draft<\/textarea>/)
   assert.ok(!JSON.parse(readFileSync('package.json')).files.includes('docs'))
 })

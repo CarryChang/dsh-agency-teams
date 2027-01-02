@@ -36,7 +36,6 @@ function ExpertCard({r,favorite,selected,toggle,star,full}) {
 }
 
 const ns = 'dsh-agency-teams'
-const pendingOpenKey = ns + '.pending-open.v1'
 const storageKey = ns + '.preferences.v1'
 const pageSize = 12
 function read() {
@@ -397,26 +396,6 @@ function writeSuggestionMemory(value){
   try { localStorage.setItem('dsh-agency-teams.suggestions.v1',JSON.stringify(value)) } catch {}
 }
 
-function requestPendingOpen(){
-  try { sessionStorage.setItem(pendingOpenKey,JSON.stringify({at:Date.now()})) } catch {}
-}
-
-function consumePendingOpen(){
-  try {
-    const value=JSON.parse(sessionStorage.getItem(pendingOpenKey)||'null')
-    sessionStorage.removeItem(pendingOpenKey)
-    return value&&typeof value.at==='number'&&Date.now()-value.at<10000
-  } catch { return false }
-}
-
-function HeroHeadline({children,t,uiWorkspace}){
-  function openAgency(){
-    requestPendingOpen()
-    uiWorkspace.startSession(undefined,{clearPreviousDraft:false})
-  }
-  return <span className="agency-hero-headline">{children}<button type="button" className="agency-hero-entry" onClick={openAgency}><UsersRound size={15}/>{t('title')}</button></span>
-}
-
 function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
   const call=useCallback(async(method,p,signal)=>{
     const result=await rpc(method,{...p,sessionId},signal)
@@ -424,28 +403,24 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
     return result.value
   },[sessionId,rpc])
   const live=useLibrary(call)
-  const input=useInput()
+  const draft=useInput(input=>input.draft)
   const dialog = useRef(null)
   const [opened,set] = useState(false)
+  const [hintDismissed,dismissHint] = useState(false)
   const [suggestion,setSuggestion] = useState(null)
   const [pendingRecommendation,setPendingRecommendation] = useState(null)
   const lastSuggestion=useRef('')
   const openDialog=useCallback(()=>{set(true);if(!dialog.current?.open) dialog.current?.showModal()},[])
   useEffect(()=>{
     const onKeyDown=event=>{
+      if(event.key==='Escape') dismissHint(true)
       if(event.altKey&&event.key.toLowerCase()==='e'&&!event.repeat){event.preventDefault();openDialog()}
     }
     window.addEventListener('keydown',onKeyDown)
     return ()=>window.removeEventListener('keydown',onKeyDown)
   },[openDialog])
   useEffect(()=>{
-    if(!consumePendingOpen()) return undefined
-    set(true)
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!dialog.current?.open) dialog.current?.showModal()}))
-    return undefined
-  },[])
-  useEffect(()=>{
-    const task=typeof input.draft==='string'?input.draft.trim():''
+    const task=draft.trim()
     setSuggestion(null)
     if(task.length<12||live.current&&['running','paused'].includes(live.current.state)) return undefined
     const controller=new AbortController()
@@ -469,7 +444,7 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
       } catch(error) { if(!controller.signal.aborted) setSuggestion(null) }
     },650)
     return ()=>{clearTimeout(timer);controller.abort()}
-  },[input.draft,live.current?.id,live.current?.state,rpc,sessionId])
+  },[draft,live.current?.id,live.current?.state,rpc,sessionId])
   function dismissSuggestion(kind='dismissed'){
     if(!suggestion) return
     const key=suggestionMemoryKey(suggestion.task)
@@ -487,25 +462,28 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
     setSuggestion(null)
   }
   const active=live.current&&['running','paused'].includes(live.current.state)
+  const label=active ? t('title')+' · '+t(live.current.state) : t('title')
   return <div className="agency-entry">{suggestion&&<div className="agency-suggestion" role="status">
     <div><strong><Sparkles size={14}/>{t('recommendTitle')}</strong><span>{suggestion.name} · {suggestion.reason||suggestion.goal}</span></div>
     <div className="agency-suggestion-actions"><button className="primary" onClick={acceptSuggestion}>{t('recommendAccept')}</button><button onClick={()=>dismissSuggestion('snoozed')}>{t('recommendSnooze')}</button><button className="icon" aria-label={t('recommendDismiss')} onClick={()=>dismissSuggestion()}><X/></button></div>
   </div>}
-  <button aria-label="专家团队" title="专家团队（Alt+E）" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={openDialog}><UsersRound size={16}/>专家团队{active&&<small aria-label="有进行中的协作"> · 协作中</small>}</button>
-    <dialog key={sessionId} ref={dialog} aria-label="专家团队" className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
-      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} initialTask={input.draft} initialRecommendation={pendingRecommendation} t={t}/>
+  <button type="button" className="agency-shortcut" aria-label={label} aria-haspopup="dialog" aria-keyshortcuts="Alt+E"
+    data-hint={opened||hintDismissed ? undefined : label+' (Alt+E)'}
+    onPointerEnter={()=>dismissHint(false)} onFocus={()=>dismissHint(false)} onClick={openDialog}>
+    <UsersRound size={16} aria-hidden="true"/>
+  </button>
+    <dialog key={sessionId} ref={dialog} aria-label={t('title')} className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
+      <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} initialTask={draft} initialRecommendation={pendingRecommendation} t={t}/>
     </dialog></div>
 }
 
-export const inject = ['slots','connection','locale','uiWorkspace']
+export const inject = ['slots','connection','locale']
 
 /** @param {object} ctx DSH Web client registration scope. */
 export function apply(ctx) {
   const {slots,connection,locale}=ctx
   ctx.effect(()=>locale.register(ns,{zh,en,ja:fallback,fr:fallback,es:fallback,de:fallback,ru:fallback,pt:fallback}))
-  const t=locale.bind(ns)
   const rpc=(method,p,signal)=>connection.rpc.call('/agency-teams',method,p,signal)
   const slot='conversation.input.left'
-  slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns,inject:()=>({rpc,t})},Shortcut))
-  ctx.inject(['uiWorkspace'],scope=>scope.effect(()=>slots.inject('conversation.hero.headline',()=>slots.register({name:'conversation.hero.headline',id:ns,order:36,locale:ns,inject:()=>({t,uiWorkspace:scope.uiWorkspace})},HeroHeadline))))
+  ctx.effect(()=>slots.inject(slot,()=>slots.register({name:slot,id:ns,order:36,locale:ns,inject:()=>({rpc})},Shortcut)))
 }

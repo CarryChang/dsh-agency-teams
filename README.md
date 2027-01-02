@@ -2,7 +2,7 @@
 
 **[Chinese guide](README.zh-CN.md) · [Try the interactive demo](https://carrychang.github.io/dsh-agency-teams/) · [Install package](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams-3.3.1.tgz) · [Offline demo](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.3.1/dsh-agency-teams.html) · [Release & checksum](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.3.1)**
 
-Turn a request in DeepSeek Harness into a team, a sequence of tasks and a record of what passed review. The plugin works from chat. Open **Agency Teams** beside the composer when you want to change the plan, watch a handoff or build your own specialists.
+Turn a request in DeepSeek Harness into a team, a sequence of tasks and a record of what passed review. Click the group icon at the bottom left of the composer or press **Alt+E**. Hover over the icon to see **Expert teams**. If prompted, choose a workspace first.
 
 State a goal in a DSH conversation, assemble a team as needed, collaborate in parallel, review each stage and save useful assignments as reusable workflows. The built-in roles and interface follow the selected locale.
 
