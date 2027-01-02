@@ -109,6 +109,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   function guidance() {
     if(!task.trim()) return '填写目标，获取本地推荐。'
     if(custom) return "将使用当前工作区已发布的最新版本。"
+    if(ready && live.library && !advisory) return t('directHint')
     if(!ids.length) return '采用推荐团队或手动添加专家。'
     return '可展开阶段查看分工与验收要求。'
   }
@@ -340,10 +341,12 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
             <textarea readOnly aria-label="任务预览" rows={9} ref={output} value={text || '填写任务并选择专家后可预览。'} onFocus={e=>e.target.select()}/></details>
         </div>
         <div className="actions"><p role="status">{message || guidance()}</p>
-          <div className="row"><button className={inputActions?'':'primary'} disabled={!ready} onClick={copy}><Copy/>{t('copy')}</button>
+          <div className="row">
+          {!demo&&live.library&&<button className="primary" disabled={!ready||advisory||['running','paused'].includes(live.current?.state)} onClick={startFromPanel}>{t('start')}<ArrowRight/></button>}
           {!demo&&live.library&&<button disabled={!ready} onClick={trialFromPanel}>{t('trial')}</button>}
-          {!demo&&live.library&&<button className="primary" disabled={!ready||advisory||['running','paused'].includes(live.current?.state)} onClick={startFromPanel}>{t('start')}</button>}
-          {inputActions && <button className="primary" disabled={!ready} onClick={insert}>{t('insert')}<ArrowRight/></button>}</div></div>
+          {inputActions && <button disabled={!ready} onClick={insert}>{t('insert')}</button>}
+          <button className={!demo&&live.library?'':'primary'} disabled={!ready} onClick={copy}><Copy/>{t('copy')}</button>
+          </div></div>
       </aside>
     </div>
   </div>

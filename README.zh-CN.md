@@ -1,6 +1,6 @@
 # DSH 专家团队
 
-**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.1/dsh-agency-teams-3.0.1.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.1/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.0.1) · [English](README.md)**
+**[在线体验](https://carrychang.github.io/dsh-agency-teams/) · [下载插件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.1.0/dsh-agency-teams-3.1.0.tgz) · [下载离线体验页](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.1.0/dsh-agency-teams.html) · [更新说明与校验值](https://github.com/CarryChang/dsh-agency-teams/releases/tag/v3.1.0) · [English](README.md)**
 
 在 DeepSeek Harness 里直接说出目标。专家团队会根据会话内容推荐分工，按阶段安排协作，把验收结果和返工记录留在当前会话。想调整分工时，点输入框旁的「专家团队」。
 
@@ -10,10 +10,10 @@
 
 ## 安装
 
-适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.1/dsh-agency-teams-3.0.1.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.0.1/dsh-agency-teams-3.0.1.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
+适用于 DSH Web 0.4.0-rc.1。将[插件安装包](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.1.0/dsh-agency-teams-3.1.0.tgz)和 [SHA-256 校验文件](https://github.com/CarryChang/dsh-agency-teams/releases/download/v3.1.0/dsh-agency-teams-3.1.0.tgz.sha256)放到固定目录，在该目录运行以下命令，然后重启 DSH Web。
 
 ```sh
-dsh plugin --profile web add ./dsh-agency-teams-3.0.1.tgz
+dsh plugin --profile web add ./dsh-agency-teams-3.1.0.tgz
 ```
 
 **从 1.0 升级**　侧栏入口已移除，全部功能集中在输入框旁的「专家团队」。同一站点的原有收藏和名单继续可用。3.0 新增宿主级写入范围拦截、self/peer/lead 验证分级、跨标签订阅、字典化界面、`/experts` 和零副作用试跑。习惯手动组队时，在「进化」里选择「手动」。
@@ -38,6 +38,8 @@ dsh plugin --profile web add ./dsh-agency-teams-3.0.1.tgz
 5. 在「进化」选择智能、积极、只推荐或手动。开启学习后，评分会影响相近候选的排序。返工可能产生增加复核步骤或调整自建角色自检要求的草案。采纳后生效，可恢复历史版本、清空评分或关闭学习。
 
 选择专家或已有流程时，任务目标会根据职责和验收要求自动生成。创建专家、流程或本机名单时，名称、验收标准、阶段和团队名称也会先生成可编辑草稿。通常只需点击确认，必要时再做少量修改。
+
+从 DSH Web 打开面板后，点击「确认并开始」即可由宿主直接创建协作任务，不需要复制命令或来回粘贴。只看方案、未连接宿主或需要保留文本时，仍可使用插入和复制备用任务。
 
 当前升级迭代还增强了任务识别和面板操作。只说「评审」时会先询问评审对象，明确代码变更后才进入协作。打开面板后可以直接启动当前团队，关闭再打开会保留编辑内容。进度页会显示匹配依据，并在专家状态异常时提供让主 Agent 核对的入口。
 
