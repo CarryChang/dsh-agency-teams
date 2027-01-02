@@ -1,6 +1,6 @@
 {
   "name": "dsh-agency-teams",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Build Chinese expert teams in DeepSeek Harness with reusable rosters, task plans and review handoffs.",
   "license": "MIT",

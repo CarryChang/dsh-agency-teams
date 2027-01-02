@@ -11,6 +11,38 @@ export function field(value,limit=300){
   return value.trim()
 }
 
+function shortGoal(value, fallback='当前任务') {
+  const text=typeof value==='string' ? value.trim().replace(/\s+/g,' ') : ''
+  return (text||fallback).slice(0,36)
+}
+
+/** Build an editable specialist draft from the current task.
+ * @param {string} task Current task goal.
+ * @returns {object} A role definition suitable for the workspace editor.
+ */
+export function roleDraft(task='') {
+  const goal=shortGoal(task)
+  return {
+    kind:'role',name:(goal+' 专家').slice(0,40),terms:goal,
+    description:`围绕「${goal}」整理输入、完成交付并保留可复查证据。发现信息不足时先列出待确认项，不替用户扩大范围。`,
+    check:`提交与「${goal}」对应的产物、验证依据、未解决风险和下一步建议。`,skills:[],writes:[],verification:'self',
+  }
+}
+
+/** Build an editable workflow draft from the current task and selected roles.
+ * @param {string} task Current task goal.
+ * @param {string[]} ids Selected specialist ids.
+ * @returns {object} A flow definition suitable for the workspace editor.
+ */
+export function flowDraft(task='',ids=[]) {
+  const goal=shortGoal(task)
+  const owners=ids.length ? [...ids] : ['product-manager']
+  return {
+    kind:'flow',name:(goal+' 流程').slice(0,40),terms:goal,
+    steps:[{title:'执行与验收',check:`完成「${goal}」，提交产物、验证依据和未决风险。`,ids:owners}],
+  }
+}
+
 function writeScopes(value){
   const scopes=value??[]
   if(!Array.isArray(scopes)||scopes.length>8||!scopes.every(scope=>typeof scope==='string'&&scope.trim()&&

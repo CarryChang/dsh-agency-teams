@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { roles,byId,teams,departments,search,plan,recommend,preferences,validRoster } from '../src/core.js'
 import { query } from '../src/tool.js'
+import { flowDraft, roleDraft } from '../src/personal.js'
 
 test('the source inventory is complete with distinct, usable role cards',()=>{
   assert.equal(roles.length,357)
@@ -59,4 +60,17 @@ test('stored preferences discard corrupt records and removed ids',()=>{
   assert.deepEqual(preferences(null),{saved:[],favorites:[]})
   const data={favorites:['bad','product-manager','product-manager'],saved:[{},null,{name:'a',ids:['bad']},{name:'b',ids:teams[0].ids}]}
   assert.deepEqual(preferences(data),{favorites:['product-manager'],saved:[data.saved[3]]})
+})
+
+test('workspace editors start with generated drafts from the current task',()=>{
+  const role=roleDraft('核对 PDF 发票并导出异常清单')
+  assert.equal(role.kind,'role')
+  assert.match(role.name,/核对 PDF 发票/)
+  assert.match(role.description,/核对 PDF 发票/)
+  assert.match(role.check,/可复查证据|产物/)
+  const flow=flowDraft('评审代码兼容性',['dsh-verification'])
+  assert.equal(flow.kind,'flow')
+  assert.equal(flow.steps[0].ids[0],'dsh-verification')
+  assert.match(flow.steps[0].check,/评审代码兼容性/)
+  assert.deepEqual(flowDraft('新流程').steps[0].ids,['product-manager'])
 })

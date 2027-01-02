@@ -11,6 +11,7 @@ import { workflow } from '../src/workflow.js'
 import { catalog, library } from '../src/catalog.js'
 import { methods as practices, applications } from '../src/methods.js'
 import { zh, en, fallback } from './locales.js'
+import { flowDraft, roleDraft } from '../src/personal.js'
 
 const examples=[
   ['发票核对','核对 PDF 发票，导出可复算的 Excel 明细和异常清单'],
@@ -52,7 +53,11 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   function selectPersonal(item){
     choose([],null)
     select(item)
-    notify('已选择「'+item.name+'」，请填写任务目标。')
+    const generated=item.kind==='flow'
+      ? [item.name,...(item.steps||[]).map(step=>step.check)].filter(Boolean).join('，')
+      : `请由${item.name}完成${item.description||item.name}，并按「${item.check||'提交可复查证据'}」验收。`
+    if(!task.trim()) setTask(generated.slice(0,4000))
+    notify('已生成任务草稿，可直接确认或少量修改。')
   }
   const [prefs,setPrefs] = useState(read)
   const [tab,setTab] = useState(demo?'live':'hall')
@@ -128,7 +133,13 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
   }
   function toggle(id) {
     if (ids.includes(id)) choose(ids.filter(x => x!==id),template)
-    else if (ids.length < maxMembers) choose([...ids,id],template)
+    else if (ids.length < maxMembers) {
+      if(!task.trim()) {
+        const role=byId.get(id)
+        if(role) setTask(`请由${role.name}完成${role.description||role.name}，并提交${role.check||role.output||'可复查证据'}。`)
+      }
+      choose([...ids,id],template)
+    }
     else notify('已选 8 位，请先移除一位。')
   }
   function switchTab(next) {
@@ -146,6 +157,12 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
     persist({...prefs,saved:[...prefs.saved,{name,ids,recipe:template?.id,mode,parallel}]})
     save(false)
     setLabel('')
+  }
+  function beginSave() {
+    const suggested=(template?.name||recommendation?.team.name||task.trim().slice(0,32)||'我的团队').slice(0,40)
+    setLabel(suggested)
+    save(true)
+    notify('已生成团队名称，可直接保存或少量修改。')
   }
   async function copy() {
     try { await navigator.clipboard.writeText(text); notify('已复制。粘贴到 DSH 对话中即可使用。') }
@@ -211,7 +228,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
           {demo&&tab==='live'&&<p>以下为示例进度。可切换「大厅」体验组队，或在「我的团队」试建角色。自建内容刷新即重置。</p>}
           {tab==='live' && <Timeline demo={demo} live={live} clone={clone} insert={insertText} t={t}/>}
           {tab==='learn' && live.library && <Evolution live={live} edit={edit} t={t}/>}
-          {tab==='mine' && live.library && <Studio live={live} draft={draft} edit={edit} choose={selectPersonal} t={t}/>}
+          {tab==='mine' && live.library && <Studio live={live} draft={draft} edit={edit} choose={selectPersonal} task={task} ids={ids.length?ids:(recommendation?.ids||[])} t={t}/>}
           {['learn','mine'].includes(tab)&&!live.library&&!live.error&&<p>正在连接工作区…</p>}
           {directory && <>
             <h2>{directory.total} 项{external?'应用参考':'工作方法'}</h2>
@@ -296,7 +313,7 @@ export function Panel({ close, inputActions, call, demo=false, live:sharedLive, 
             </button>)}</div>}
           <div className="chips">{ids.map(id=><button key={id} title={template?.assignments[id] || byId.get(id).description} aria-label={'移除'+byId.get(id).name} onClick={()=>toggle(id)}>{byId.get(id).name}<X/></button>)}
             <button disabled={ids.length>=maxMembers} onClick={()=>switchTab('roles')}><Plus/>{ids.length>=maxMembers?'已满 8 人':'添加专家'}</button></div>
-          {ids.length>0 && !saving && <button onClick={()=>{save(true);notify('')}}><Bookmark/>保存名单</button>}
+          {ids.length>0 && !saving && <button onClick={beginSave}><Bookmark/>保存名单</button>}
           {saving && <form className="row" onSubmit={e=>{e.preventDefault();storeTeam()}}><input autoFocus maxLength={40} aria-label="团队名称" placeholder="团队名称" value={label} onChange={e=>setLabel(e.target.value)}/><button disabled={!label.trim()}>保存</button></form>}
           <label className="field">协作流程<select value={mode} onChange={e=>setMode(e.target.value)}>{Object.entries(modes).map(([key,[value]])=><option key={key} value={key}>{value}</option>)}</select></label>
           <p>{modes[mode][1]}</p>

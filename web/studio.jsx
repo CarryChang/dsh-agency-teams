@@ -1,9 +1,10 @@
 /** Compose versioned local roles and ordered workflows without granting permissions. */
 import React,{useState,useEffect} from 'react'
 import { roles } from '../src/core.js'
+import { flowDraft, roleDraft } from '../src/personal.js'
 import { Plus, X, ChevronUp, ChevronDown } from 'lucide-react'
 
-const step=()=>({title:'',check:'',ids:[]})
+const step=(task='')=>({title:task?'执行与验收':'',check:task?`完成「${task.slice(0,36)}」，提交产物、验证依据和未决风险。`:'',ids:[]})
 const blank=kind=>({kind,name:'',terms:'',...(kind==='role'?{description:'',check:'',skills:[]}:{steps:[step()]})})
 export function fromStages(stages,name){
   return {...blank('flow'),name:(name+' · 副本').slice(0,40),steps:stages.filter(s=>s.jobs.length).map(s=>({title:s.title,check:s.check,ids:s.jobs.map(j=>j.id)}))}
@@ -31,7 +32,7 @@ function Stage({data,index,people,change,drop,move,count}){
   </article>
 }
 
-export function Studio({live,draft,edit,choose,t=(key)=>key}){
+export function Studio({live,draft,edit,choose,task='',ids=[],t=(key)=>key}){
   const {act,library:lib}=live
   const [native,set]=useState()
   const [q,filter]=useState('')
@@ -52,8 +53,8 @@ export function Studio({live,draft,edit,choose,t=(key)=>key}){
     if(ok) edit()
   }
   if(!item) return <>
-    <div className="row wrap heading"><h2>{t('workspaceExperts')||'工作区专家与流程'}</h2><button className="end" onClick={()=>edit(blank('role'))}><Plus/>{t('createExpert')||'创建专家'}</button><button className="primary" onClick={()=>edit(blank('flow'))}><Plus/>{t('createFlow')||'创建流程'}</button></div>
-    <p>专家可绑定 DSH 原生 Skill。将多位专家放在同一阶段即可安排并行工作。</p>
+    <div className="row wrap heading"><h2>{t('workspaceExperts')||'工作区专家与流程'}</h2><button className="end" onClick={()=>edit(roleDraft(task))}><Plus/>{t('createExpert')||'创建专家'}</button><button className="primary" onClick={()=>edit(flowDraft(task,ids))}><Plus/>{t('createFlow')||'创建流程'}</button></div>
+    <p>已根据当前任务生成草稿，打开后可直接确认或少量修改。专家可绑定 DSH 原生 Skill，将多位专家放在同一阶段即可安排并行工作。</p>
     {[...lib.flows,...lib.roles].map(r=><article key={r.id} className="saved">
       <strong>{r.name} · v{r.version}</strong>
       <p>{r.description||r.steps.map(s=>s.title).join(' → ')}</p>
@@ -90,7 +91,7 @@ export function Studio({live,draft,edit,choose,t=(key)=>key}){
       {item.steps.map((s,i)=><Stage key={i} index={i} count={item.steps.length} data={s} people={people}
         change={data=>steps(rows=>{rows[i]={...s,...data}})} drop={()=>steps(rows=>rows.splice(i,1))}
         move={d=>steps(rows=>rows.splice(i+d,0,...rows.splice(i,1)))}/>)}
-      <button className="saved" disabled={item.steps.length>=20} onClick={()=>steps(rows=>rows.push(step()))}><Plus/>添加阶段</button>
+      <button className="saved" disabled={item.steps.length>=20} onClick={()=>steps(rows=>rows.push(step(task)))}><Plus/>添加阶段</button>
     </>}
     <div className="commit"><button disabled={saving} className="primary" onClick={save}>{draft.key?'保存并采纳':draft.from?'恢复为新版本':role?'保存专家':'保存流程'}</button></div>
   </>
