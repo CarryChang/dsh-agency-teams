@@ -1,6 +1,7 @@
+.agency-entry {position:relative;display:inline-flex;align-items:center;min-width:0}
 .agency-suggestion {
-  display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:min(720px,calc(100vw - 24px));
-  margin:6px 8px;padding:8px 10px;border:1px solid color-mix(in srgb,#209377 35%,transparent);border-radius:10px;
+  position:absolute;right:0;bottom:calc(100% + 8px);z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(520px,80vw);
+  margin:0;padding:8px 10px;border:1px solid color-mix(in srgb,#209377 35%,transparent);border-radius:10px;
   background:color-mix(in srgb,#209377 8%,Canvas);color:CanvasText;font-size:12px;box-shadow:0 5px 18px #00000012;
 }
 .agency-suggestion strong,.agency-suggestion span {display:flex;align-items:center;gap:5px}
@@ -12,7 +13,7 @@
 .agency-suggestion button.icon {padding:5px;border:0}
 .agency-suggestion button svg {width:14px;height:14px}
 @media (max-width:600px) {
-  .agency-suggestion {align-items:flex-start;flex-direction:column}
+  .agency-suggestion {right:-8px;align-items:flex-start;flex-direction:column;width:min(340px,calc(100vw - 24px))}
   .agency-suggestion-actions {width:100%}
   .agency-suggestion-actions button {flex:1}
 }

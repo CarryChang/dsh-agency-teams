@@ -460,14 +460,14 @@ function Shortcut({sessionId,inputActions,rpc,t,useInput}) {
     setSuggestion(null)
   }
   const active=live.current&&['running','paused'].includes(live.current.state)
-  return <>{suggestion&&<div className="agency-suggestion" role="status">
+  return <div className="agency-entry">{suggestion&&<div className="agency-suggestion" role="status">
     <div><strong><Sparkles size={14}/>{t('recommendTitle')}</strong><span>{suggestion.name} · {suggestion.reason||suggestion.goal}</span></div>
     <div className="agency-suggestion-actions"><button className="primary" onClick={acceptSuggestion}>{t('recommendAccept')}</button><button onClick={()=>dismissSuggestion('snoozed')}>{t('recommendSnooze')}</button><button className="icon" aria-label={t('recommendDismiss')} onClick={()=>dismissSuggestion()}><X/></button></div>
   </div>}
   <button aria-label="专家团队" title="专家团队（Alt+E）" style={{display:'inline-flex',alignItems:'center',gap:5,padding:'5px 8px',color:'inherit',fontSize:12,background:'transparent',border:0,cursor:'pointer',whiteSpace:'nowrap'}} onClick={openDialog}><UsersRound size={16}/>专家团队{active&&<small aria-label="有进行中的协作"> · 协作中</small>}</button>
     <dialog key={sessionId} ref={dialog} aria-label="专家团队" className="dat-dialog" onClose={()=>set(false)} onKeyDown={e=>e.stopPropagation()}>
       <Panel call={call} key={sessionId} close={()=>dialog.current.close()} inputActions={inputActions} live={live} open={opened} initialTask={input.draft} initialRecommendation={pendingRecommendation} t={t}/>
-    </dialog></>
+    </dialog></div>
 }
 
 export const inject = ['slots','connection','locale']
